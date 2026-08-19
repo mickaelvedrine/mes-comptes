@@ -1,0 +1,3685 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes comptes</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#1a2129; --panel-2:#212b35; --line:#2d3a47;
+    --ink:#e8edf2; --ink-soft:#9aa9b8; --ink-faint:#647082;
+    --green:#3dd68c; --green-soft:#1d3a2c; --red:#ff6b6b; --red-soft:#3a1d1d;
+    --amber:#f4c95d; --blue:#5b9bd5; --accent:#6ee7b7;
+    --radius:10px; --mono:"SF Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    font-size:14px; padding:0 0 60px;
+  }
+  .topbar{
+    position:sticky; top:0; z-index:50; background:rgba(15,20,25,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:12px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .topbar h1{font-size:16px; font-weight:600; letter-spacing:.3px}
+  .topbar .file-state{font-size:12px; color:var(--ink-faint); font-family:var(--mono)}
+  .topbar .spacer{flex:1}
+  button{
+    font-family:inherit; font-size:13px; cursor:pointer; border:1px solid var(--line);
+    background:var(--panel-2); color:var(--ink); padding:7px 12px; border-radius:7px;
+    transition:.12s; white-space:nowrap;
+  }
+  button:hover{border-color:var(--ink-faint); background:#283440}
+  button.primary{background:var(--green-soft); border-color:var(--green); color:var(--accent)}
+  button.primary:hover{background:#234a37}
+  button.ghost{background:transparent}
+  button.tiny{padding:3px 8px; font-size:12px}
+  button.danger:hover{border-color:var(--red); color:var(--red)}
+  .wrap{max-width:1240px; margin:0 auto; padding:22px 20px}
+  .scroll-sec{scroll-margin-top:70px}
+
+  /* Opérations programmées au-delà de la période affichée */
+  #txBody .hf-item{display:none}
+  .hf-toggle{width:100%; text-align:left; background:var(--panel-2); border:none; cursor:pointer;
+    color:var(--ink-soft); font-family:inherit; font-size:12px; padding:9px 12px;
+    display:flex; align-items:center; gap:8px}
+  .hf-toggle:hover{color:var(--ink)}
+  .hf-caret{color:var(--ink-faint); font-size:10px; width:10px}
+  .hf-total{margin-left:auto; font-family:var(--mono); font-weight:600}
+  .hf-total.pos{color:var(--accent)} .hf-total.neg{color:var(--red)}
+
+  /* Cours des devises */
+  .fx{margin-top:34px}
+  .fx-head{display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid var(--line)}
+  .fx-head h2{font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink); font-weight:700; position:relative; padding-left:12px}
+  .fx-head h2::before{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:4px; height:16px; background:var(--blue); border-radius:2px}
+  .fx-sub{font-size:12px; color:var(--ink-faint)}
+  .fx-add{margin-left:auto; display:flex; align-items:center; gap:6px}
+  .fx-add select{background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:5px 9px; border-radius:7px; font-family:inherit; font-size:12px}
+  .fx-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
+  .fx-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .fx-card-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:4px}
+  .fx-card-name{font-size:13px; font-weight:600; color:var(--ink)}
+  .fx-card-rm{background:none; border:none; color:var(--ink-faint); cursor:pointer; font-size:13px; padding:0 2px; line-height:1}
+  .fx-card-rm:hover{color:var(--red)}
+  .fx-card-rate{font-family:var(--mono); font-size:22px; font-weight:600; color:var(--ink); letter-spacing:-.5px}
+  .fx-card-rate .unit{font-size:12px; color:var(--ink-faint); font-weight:400; margin-left:4px}
+  .fx-card-meta{font-size:10.5px; color:var(--ink-faint); margin:2px 0 10px}
+  .fx-card-chg{font-family:var(--mono); font-size:12px; font-weight:600}
+  .fx-card-chg.up{color:var(--green)} .fx-card-chg.down{color:var(--red)}
+  .fx-spark{height:90px; position:relative}
+  .fx-empty{color:var(--ink-faint); font-size:13px; padding:10px 2px}
+
+  /* Menu latéral de navigation */
+  .sidenav{
+    position:fixed; top:66px; left:16px; width:158px; z-index:45;
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:10px 8px; display:flex; flex-direction:column; gap:2px;
+    box-shadow:0 6px 24px rgba(0,0,0,.28);
+  }
+  .sidenav-title{
+    font-size:10px; text-transform:uppercase; letter-spacing:1.5px;
+    color:var(--ink-faint); padding:4px 10px 8px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .sidenav-close{display:none; background:none; border:none; color:var(--ink-faint);
+    padding:0 4px; font-size:15px; cursor:pointer; line-height:1}
+  .sidenav-link{
+    display:block; padding:8px 11px; border-radius:8px; cursor:pointer;
+    font-size:13px; color:var(--ink-soft); text-decoration:none;
+    border-left:2px solid transparent; transition:.12s;
+  }
+  .sidenav-link:hover{background:var(--panel-2); color:var(--ink)}
+  .sidenav-link.active{
+    background:var(--panel-2); color:var(--ink); border-left-color:var(--blue); font-weight:600;
+  }
+  /* bouton d'ouverture (affiché quand le rail fixe ne tient pas) */
+  .sidenav-toggle{display:none}
+  #sidenavBackdrop{display:none}
+  /* la navigation n'apparaît qu'une fois un fichier ouvert */
+  body:not(.app-ready) .sidenav{display:none !important}
+  body:not(.app-ready) .sidenav-toggle{display:none !important}
+
+  /* Rail fixe seulement si la fenêtre est assez large pour ne pas chevaucher le contenu */
+  @media(max-width:1600px){
+    body.app-ready .sidenav{
+      top:0; left:0; height:100vh; width:210px; border-radius:0;
+      transform:translateX(-100%); transition:transform .2s ease;
+    }
+    .sidenav.open{transform:translateX(0)}
+    .sidenav-close{display:block}
+    body.app-ready .sidenav-toggle{display:inline-flex; align-items:center; gap:6px}
+    #sidenavBackdrop.open{display:block; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:44}
+  }
+
+  /* ---- Synthèse ---- */
+  .synth-head{display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid var(--line)}
+  .synth-head h2{font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink); font-weight:700; position:relative; padding-left:12px}
+  .synth-head h2::before{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:4px; height:16px; background:var(--blue); border-radius:2px}
+  .totals{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:18px}
+  .total-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
+  .total-card .lbl{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint); margin-bottom:6px}
+  .total-card .val{font-size:26px; font-weight:600; font-family:var(--mono); letter-spacing:-.5px}
+  .total-card .sub{font-size:12px; color:var(--ink-soft); margin-top:4px; font-family:var(--mono)}
+  .total-card.actuel{border-left:3px solid var(--blue)}
+  .total-card.prev{border-left:3px solid var(--amber)}
+  .total-card.epargne{border-left:3px solid var(--accent)}
+
+  .synth-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:18px; align-items:start}
+  @media(max-width:900px){.synth-grid{grid-template-columns:1fr}}
+
+  .accounts-table{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .accounts-table table{width:100%; border-collapse:collapse}
+  .accounts-table th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-faint); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line)}
+  .accounts-table td{padding:9px 14px; border-bottom:1px solid var(--panel-2); font-size:13px}
+  .accounts-table tr:last-child td{border-bottom:none}
+  .accounts-table tr.group-head td{background:var(--panel-2); font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft); font-weight:600; padding:7px 14px}
+  .accounts-table tr.indicatif-head td{color:var(--ink-faint); background:transparent; border-top:1px dashed var(--line); font-weight:500; font-style:italic}
+  .accounts-table tr.indicatif-row td{color:var(--ink-faint); font-size:13px; padding-top:7px; padding-bottom:7px}
+  .accounts-table tr.indicatif-row td.num{opacity:.75; font-size:15px}
+  .accounts-table .num{text-align:right; font-family:var(--mono); font-size:15px}
+  .acc-hist{margin-left:10px; font-size:11px; padding:2px 8px; border-radius:5px; background:transparent; border:1px solid var(--line); color:var(--ink-faint); cursor:pointer; opacity:.55; transition:.12s; vertical-align:middle}
+  .accounts-table tr.acc-row:hover .acc-hist{opacity:1}
+  .acc-hist:hover{border-color:var(--blue); color:var(--blue)}
+  /* comptes courants : solde actuel (2e colonne) mis en avant, prévisionnel (3e colonne) au niveau de l'épargne */
+  .accounts-table tr.courant-row td{padding-top:7px; padding-bottom:7px; vertical-align:middle}
+  .accounts-table tr.courant-row td.num:nth-child(2){font-size:18px; font-weight:600; letter-spacing:-.4px}
+  .accounts-table tr.courant-row td.num:nth-child(3){font-size:15px}
+  .accounts-table tr.acc-row{cursor:pointer; transition:.1s}
+  .accounts-table tr.acc-row:hover td{background:var(--panel-2)}
+  .accounts-table tr.acc-row.active td{background:#243140}
+  .dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:9px; vertical-align:middle}
+  .chart-box{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; height:340px; position:relative}
+
+  .pos{color:var(--green)} .neg{color:var(--red)}
+
+  /* ---- Détail compte ---- */
+  .detail{margin-top:30px}
+  .detail-head{display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+  .detail-head h2{font-size:18px; font-weight:600}
+  /* recherche d'opérations dans le compte affiché */
+  .tx-search{display:flex; align-items:center; gap:8px; margin-bottom:12px;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px}
+  .tx-search:focus-within{border-color:var(--blue)}
+  .tx-search-ico{color:var(--ink-faint); font-size:16px}
+  .tx-search input{flex:1; background:none; border:none; color:var(--ink);
+    font-family:inherit; font-size:14px; outline:none}
+  .tx-search input::placeholder{color:var(--ink-faint)}
+  .tx-search-clear{background:none; border:none; color:var(--ink-faint); cursor:pointer; font-size:13px; padding:2px 4px}
+  .tx-search-clear:hover{color:var(--red)}
+  .tx-search-info{font-size:12px; color:var(--ink-faint); padding:2px 2px 10px}
+  .gs-info{font-size:12px; color:var(--ink-faint); padding:2px 2px 10px; min-height:14px}
+  .detail-balances{display:flex; gap:20px; margin-left:auto; flex-wrap:wrap; align-items:center}
+  .detail-balances .b{font-family:var(--mono)}
+  .detail-balances .b .l{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint); display:block}
+  .detail-balances .b .v{font-size:26px; font-weight:600; letter-spacing:-.5px; white-space:nowrap}
+  .horizon-pick{display:flex; align-items:center; gap:7px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; flex-wrap:wrap}
+  .horizon-pick label{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint)}
+  .horizon-pick input[type=date]{background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:5px 8px; border-radius:6px; font-family:inherit; font-size:13px}
+  .horizon-pick .chips{display:flex; gap:5px}
+  .horizon-pick .chip{font-size:11px; padding:3px 8px; border-radius:5px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-soft); cursor:pointer}
+  .horizon-pick .chip:hover{border-color:var(--amber); color:var(--amber)}
+  .horizon-pick .chip.on{background:var(--amber); color:#1a2129; border-color:var(--amber); font-weight:600}
+  tr.future td.date::after{content:" ↗"; color:var(--ink-faint)}
+
+  .tx-table{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+  .tx-table table{width:100%; border-collapse:collapse}
+  .tx-table th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:var(--ink-faint); font-weight:600; padding:10px 12px; border-bottom:1px solid var(--line)}
+  .tx-table td{padding:8px 12px; border-bottom:1px solid var(--panel-2); font-size:13px; vertical-align:middle}
+  .tx-table tr:last-child td{border-bottom:none}
+  .tx-table tr.pending td{color:var(--ink-soft)}
+  .tx-table tr.pending td.date::before{content:"○ "; color:var(--amber)}
+  .tx-table tr.cleared td.date::before{content:"● "; color:var(--green)}
+  /* date cliquable : ouvre les opérations du compte pour ce jour */
+  .date-link{background:none; border:none; padding:0; margin:0; cursor:pointer;
+    font-family:inherit; font-size:inherit; color:inherit; border-bottom:1px dotted transparent}
+  .date-link:hover{color:var(--blue); border-bottom-color:var(--blue)}
+  .tx-table .num{text-align:right; font-family:var(--mono)}
+  .tx-table tr:hover td{background:var(--panel-2)}
+  .tx-table .recur-badge{font-size:10px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-soft); padding:1px 6px; border-radius:4px; margin-left:7px; vertical-align:middle}
+  .checkbox{width:17px; height:17px; cursor:pointer; accent-color:var(--green)}
+  .cat-tag{font-size:11px; padding:2px 8px; border-radius:5px; background:var(--panel-2); color:var(--ink-soft)}
+  .cat-row{display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid var(--panel-2)}
+  .cat-row:last-child{border-bottom:none}
+  .cat-name{flex:1; font-size:14px}
+  .cat-count{font-size:11px; color:var(--ink-soft); font-family:var(--mono); white-space:nowrap}
+  .cat-acts{display:flex; gap:3px}
+  .cur-tag{font-size:10px; padding:1px 6px; border-radius:4px; background:var(--amber); color:#1a2129; font-weight:600; vertical-align:middle; font-family:var(--mono)}
+
+  .empty{padding:40px; text-align:center; color:var(--ink-faint)}
+  .empty button{margin-top:12px}
+
+  /* ---- Modale ---- */
+  .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:100; padding:20px}
+  .modal-bg.show{display:flex}
+  .modal{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); width:100%; max-width:480px; padding:22px; max-height:90vh; overflow:auto}
+  .modal h3{font-size:16px; margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block; font-size:12px; color:var(--ink-soft); margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px}
+  .field input,.field select,.field textarea{
+    width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink);
+    padding:9px 11px; border-radius:7px; font-family:inherit; font-size:14px;
+  }
+  .field input:focus,.field select:focus{outline:none; border-color:var(--blue)}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .seg{display:flex; gap:8px}
+  .seg button{flex:1}
+  .seg button.on{background:var(--green-soft); border-color:var(--green); color:var(--accent)}
+  .seg button.on.exp{background:var(--red-soft); border-color:var(--red); color:var(--red)}
+  .seg button.on.xfer{background:#1d2f3a; border-color:var(--blue); color:var(--blue)}
+  .modal-actions{display:flex; gap:10px; justify-content:flex-end; margin-top:8px}
+  .recur-fields{display:none}
+  .recur-fields.show{display:block}
+  .hint{font-size:11px; color:var(--ink-faint); margin-top:5px}
+  .welcome{max-width:560px; margin:80px auto; text-align:center; padding:0 20px}
+  .welcome h1{font-size:24px; margin-bottom:10px}
+  .welcome p{color:var(--ink-soft); margin-bottom:22px}
+  .welcome .btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+  .toast{position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--panel-2); border:1px solid var(--line); padding:11px 18px; border-radius:8px; font-size:13px; z-index:200; opacity:0; transition:.25s; pointer-events:none}
+  .toast.show{opacity:1}
+  .toast.warn{border-color:var(--amber); color:var(--amber)}
+
+  /* ---- Liste des récurrences ---- */
+  .recur-list{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .recur-section{margin-bottom:18px}
+  .recur-section:last-child{margin-bottom:0}
+  .recur-section-head{font-size:12px; font-weight:700; color:var(--ink); text-transform:uppercase;
+    letter-spacing:1px; padding:0 2px 7px; display:flex; align-items:center; gap:8px}
+  .recur-section-head::before{content:""; width:3px; height:13px; background:var(--blue); border-radius:2px}
+  .recur-item{background:var(--panel); padding:12px 14px; display:flex; align-items:center; gap:12px}
+  .recur-item .meta{flex:1; min-width:0}
+  .recur-item .lib{font-size:14px; font-weight:500; margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .recur-item .det{font-size:12px; color:var(--ink-soft); font-family:var(--mono)}
+  .recur-item .det .freq{color:var(--blue)}
+  .recur-item .amt{font-family:var(--mono); font-weight:600; font-size:14px; white-space:nowrap}
+  .recur-item .acts{display:flex; gap:6px}
+  .recur-empty{padding:30px; text-align:center; color:var(--ink-faint)}
+
+  /* ---- Projection 6 mois ---- */
+  .projection{margin-top:34px}
+  .proj-head{display:flex; align-items:baseline; gap:12px; margin-bottom:14px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid var(--line)}
+  .proj-head h2{font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink); font-weight:700; position:relative; padding-left:12px}
+  .proj-head h2::before{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:4px; height:16px; background:var(--blue); border-radius:2px}
+  .proj-sub{font-size:12px; color:var(--ink-faint); font-family:var(--mono)}
+  .proj-range{display:flex; gap:5px}
+  .proj-range .chip{font-size:11px; padding:3px 10px; border-radius:5px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-soft); cursor:pointer}
+  .proj-range .chip:hover{border-color:var(--amber); color:var(--amber)}
+  .proj-range .chip.on{background:var(--amber); color:#1a2129; border-color:var(--amber); font-weight:600}
+  .proj-box{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px; height:300px; position:relative}
+  .proj-alert{display:flex; align-items:center; gap:12px; background:var(--red-soft); border:1px solid var(--red); border-left:4px solid var(--red); border-radius:var(--radius); padding:13px 16px; margin-bottom:14px}
+  .proj-alert .pa-ico{font-size:20px; line-height:1}
+  .proj-alert .pa-txt{flex:1}
+  .proj-alert .pa-title{font-weight:600; color:var(--red); font-size:14px}
+  .proj-alert .pa-detail{font-size:12px; color:var(--ink-soft); font-family:var(--mono); margin-top:2px}
+
+  /* ---- Crédit hypothécaire ---- */
+  .credit{margin-top:34px}
+  .credit-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid var(--line)}
+  .credit-head h2{font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink); font-weight:700; position:relative; padding-left:12px}
+  .credit-head h2::before{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:4px; height:16px; background:var(--blue); border-radius:2px}
+  .credit-ref{font-size:12px; color:var(--ink-faint); font-family:var(--mono)}
+  .credit-actions{display:flex; gap:6px}
+  .credit-select{background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:5px 9px; border-radius:7px; font-family:inherit; font-size:13px; font-weight:600}
+  button.tiny.danger{border-color:var(--line); color:var(--ink-faint)}
+  button.tiny.danger:hover{border-color:var(--red); color:var(--red)}
+  .credit-link{margin-left:auto; display:flex; align-items:center; gap:8px}
+  .credit-link label{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint)}
+  .credit-link select{background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:6px 9px; border-radius:7px; font-family:inherit; font-size:13px}
+  .credit-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:18px}
+  .credit-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:15px 17px}
+  .credit-card .lbl{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint); margin-bottom:6px}
+  .credit-card .val{font-size:22px; font-weight:600; font-family:var(--mono); letter-spacing:-.4px}
+  .credit-card .sub{font-size:12px; color:var(--ink-soft); margin-top:4px; font-family:var(--mono)}
+  .credit-card.reste{border-left:3px solid var(--amber)}
+  .credit-card.rembourse{border-left:3px solid var(--green)}
+  .credit-card.interets{border-left:3px solid var(--red)}
+  .credit-card.fin{border-left:3px solid var(--blue)}
+  .credit-grid{display:grid; grid-template-columns:1fr 280px; gap:18px; align-items:start}
+  @media(max-width:900px){.credit-grid{grid-template-columns:1fr}}
+  .credit-chartbox{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .credit-range{display:flex; gap:5px; flex-wrap:wrap; margin-bottom:12px}
+  .credit-range .chip{font-size:11px; padding:3px 10px; border-radius:5px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-soft); cursor:pointer}
+  .credit-range .chip:hover{border-color:var(--amber); color:var(--amber)}
+  .credit-range .chip.on{background:var(--amber); color:#1a2129; border-color:var(--amber); font-weight:600}
+  .credit-canvas{height:300px; position:relative}
+  .credit-next{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .credit-next h3{font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint); margin-bottom:12px; font-weight:600}
+  .credit-ech{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--panel-2); font-size:13px}
+  .credit-ech:last-child{border-bottom:none}
+  .credit-ech .ce-date{font-family:var(--mono); font-size:12px; color:var(--ink-soft); min-width:62px}
+  .credit-ech .ce-amt{font-family:var(--mono); margin-left:auto; text-align:right}
+  .credit-ech .ce-amt .cap{color:var(--green)} .credit-ech .ce-amt .int{color:var(--red); font-size:11px}
+  .credit-ech.paid{opacity:.5}
+  .credit-ech input{accent-color:var(--green); width:16px; height:16px; cursor:pointer}
+
+  /* ---- Répartition des dépenses ---- */
+  .repart{margin-top:34px}
+  .repart-head{display:flex; align-items:center; gap:14px; margin-bottom:12px; flex-wrap:wrap; padding-bottom:9px; border-bottom:1px solid var(--line)}
+  .repart-head h2{font-size:14px; text-transform:uppercase; letter-spacing:1.5px; color:var(--ink); font-weight:700; position:relative; padding-left:12px}
+  .repart-head h2::before{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:4px; height:16px; background:var(--blue); border-radius:2px}
+  .repart-period{display:flex; align-items:center; gap:7px}
+  .repart-period label{font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint)}
+  .repart-period input{background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:5px 8px; border-radius:7px; font-family:inherit; font-size:12px}
+  .repart-chips{display:flex; gap:5px; flex-wrap:wrap; margin-left:auto}
+  .repart-chips .chip{font-size:11px; padding:3px 10px; border-radius:5px; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-soft); cursor:pointer}
+  .repart-chips .chip:hover{border-color:var(--amber); color:var(--amber)}
+  .repart-chips .chip.on{background:var(--amber); color:#1a2129; border-color:var(--amber); font-weight:600}
+  .repart-opts{display:flex; align-items:center; gap:18px; margin-bottom:14px; flex-wrap:wrap}
+  .repart-opts .opt{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--ink-soft); cursor:pointer}
+  .repart-total{margin-left:auto; font-family:var(--mono); font-size:14px; color:var(--ink)}
+  .repart-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:900px){.repart-grid{grid-template-columns:1fr}}
+  .repart-box{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px}
+  .repart-canvas{height:340px; position:relative}
+  /* camembert : légende rendue en HTML sous le graphique (colonnes au nombre d'entrées égal) */
+  .repart-pie{height:250px}
+  .pie-legend{margin-top:12px}
+  .pie-legend .pl-item{display:flex; align-items:center; gap:7px; padding:2px 0; font-size:11px; color:#fff}
+  .pie-legend .pl-dot{width:10px; height:10px; border-radius:2px; flex:0 0 10px}
+  .pie-legend .pl-name{flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#fff}
+  .pie-legend .pl-pct{font-family:var(--mono); color:#fff; white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="ghost tiny sidenav-toggle" id="sidenavToggle" title="Navigation">☰ Menu</button>
+  <h1>Mes comptes</h1>
+  <span class="file-state" id="fileState">— aucun fichier —</span>
+  <div class="spacer"></div>
+  <button class="ghost tiny" id="btnSearch" style="display:none">⌕ Rechercher</button>
+  <button class="ghost tiny" id="btnRecurrences" style="display:none">⟳ Récurrences</button>
+  <button class="ghost tiny" id="btnCategories" style="display:none">🏷 Catégories</button>
+  <button class="ghost tiny" id="btnBackup" style="display:none">⤓ Sauvegarde</button>
+  <button class="ghost tiny" id="btnRestore" style="display:none">⤒ Restaurer</button>
+  <button class="ghost tiny" id="btnAddAccount" style="display:none">+ Compte</button>
+  <button class="ghost tiny danger" id="btnDelAccount" style="display:none" title="Supprimer le compte sélectionné">− Compte</button>
+  <button id="btnSave" class="primary" style="display:none">Enregistrer</button>
+  <button id="btnReconnect" style="display:none">Reconnecter le fichier</button>
+</div>
+
+<div id="welcome" class="welcome">
+  <h1>Mes comptes</h1>
+  <p>Tes données vivent dans un fichier <code>comptes.json</code> de ton dossier Dropbox.<br>
+     Crée-le, ou ouvre-le s'il existe déjà.</p>
+  <div class="btns">
+    <button class="primary" id="btnCreate">Créer un nouveau fichier</button>
+    <button id="btnOpen">Ouvrir un fichier existant</button>
+  </div>
+  <p class="hint" style="margin-top:18px">Chrome ou Edge requis. Premier lancement : un jeu de comptes par défaut sera proposé.</p>
+</div>
+
+<!-- MENU LATÉRAL DE NAVIGATION -->
+<div id="sidenavBackdrop"></div>
+<nav id="sidenav" class="sidenav">
+  <div class="sidenav-title">Navigation <button class="sidenav-close" id="sidenavClose" title="Fermer">✕</button></div>
+  <a class="sidenav-link" data-target="sec-synthese">Synthèse</a>
+  <a class="sidenav-link" data-target="detail">Détail du compte</a>
+  <a class="sidenav-link" data-target="projection">Trésorerie</a>
+  <a class="sidenav-link" data-target="fxSection">Cours des devises</a>
+  <a class="sidenav-link" data-target="creditSection">Crédits</a>
+  <a class="sidenav-link" data-target="repartSection">Dépenses</a>
+</nav>
+
+<div id="app" class="wrap" style="display:none">
+
+  <!-- SYNTHÈSE -->
+  <div class="synth-head scroll-sec" id="sec-synthese">
+    <h2>Synthèse</h2>
+    <div class="horizon-pick" id="horizonPick" style="margin-left:auto">
+      <label>Prévisionnel au</label>
+      <input type="date" id="horizonDate">
+      <div class="chips" id="horizonChips">
+        <span class="chip" data-days="7">+7 j</span>
+        <span class="chip" data-days="30">+30 j</span>
+        <span class="chip" data-days="60">+60 j</span>
+        <span class="chip" data-days="all">tout</span>
+      </div>
+    </div>
+  </div>
+  <div class="totals" id="totals"></div>
+
+  <div class="synth-grid">
+    <div class="accounts-table">
+      <table>
+        <thead><tr><th>Compte</th><th class="num">Solde actuel</th><th class="num">Prévisionnel</th></tr></thead>
+        <tbody id="accountsBody"></tbody>
+      </table>
+    </div>
+    <div class="chart-box"><canvas id="chart"></canvas></div>
+  </div>
+
+  <!-- DÉTAIL -->
+  <div class="detail scroll-sec" id="detail">
+    <div class="detail-head">
+      <h2 id="detailTitle">—</h2>
+      <button class="tiny" id="btnAddTx">+ Transaction</button>
+      <button class="tiny ghost" id="btnHistorique">Historique</button>
+      <div class="detail-balances" id="detailBalances"></div>
+    </div>
+    <div class="tx-search" id="txSearch">
+      <span class="tx-search-ico">⌕</span>
+      <input type="text" id="txSearchInput" placeholder="Rechercher : intitulé, ou montant (100, 50-80, >100, <50)…" autocomplete="off">
+      <button class="tx-search-clear" id="txSearchClear" title="Effacer" style="display:none">✕</button>
+    </div>
+    <div class="tx-table">
+      <table>
+        <thead><tr>
+          <th style="width:34px">✓</th><th style="width:110px">Date</th>
+          <th>Libellé</th><th id="txCol4">Catégorie</th><th class="num">Montant</th><th style="width:70px"></th>
+        </tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PROJECTION 6 MOIS -->
+  <div class="projection scroll-sec" id="projection">
+    <div class="proj-head">
+      <h2>Trésorerie prévisionnelle</h2>
+      <div class="proj-range" id="projRange">
+        <span class="chip" data-m="3">3 mois</span>
+        <span class="chip on" data-m="6">6 mois</span>
+        <span class="chip" data-m="12">12 mois</span>
+      </div>
+      <span class="proj-sub" id="projSub">ING · LBP · Total des avoirs</span>
+    </div>
+    <div class="proj-alert" id="projAlert" style="display:none"></div>
+    <div class="proj-box"><canvas id="projChart"></canvas></div>
+  </div>
+
+  <!-- COURS DES DEVISES -->
+  <div class="fx scroll-sec" id="fxSection">
+    <div class="fx-head">
+      <h2>Cours des devises</h2>
+      <span class="fx-sub" id="fxSub"></span>
+      <div class="fx-add">
+        <select id="fxAddSelect"></select>
+        <button class="ghost tiny" id="fxAddBtn">+ Suivre</button>
+      </div>
+    </div>
+    <div class="fx-grid" id="fxGrid"></div>
+  </div>
+
+  <!-- CRÉDIT HYPOTHÉCAIRE -->
+  <div class="credit scroll-sec" id="creditSection">
+    <div class="credit-head">
+      <h2>Crédits</h2>
+      <select id="creditSelect" class="credit-select"></select>
+      <span class="credit-ref" id="creditRef"></span>
+      <div class="credit-actions">
+        <button class="ghost tiny" id="btnCreditNew">+ Crédit</button>
+        <button class="ghost tiny" id="btnCreditEdit">✎ Ajuster</button>
+        <button class="ghost tiny" id="btnCreditImport">↑ Importer PDF</button>
+        <button class="ghost tiny danger" id="btnCreditDelete">✕ Supprimer</button>
+      </div>
+      <div class="credit-link">
+        <label>Payé depuis</label>
+        <select id="creditAccount"></select>
+      </div>
+    </div>
+    <div id="creditEmpty" style="display:none"></div>
+    <div id="creditBody">
+      <div class="credit-cards" id="creditCards"></div>
+      <div class="credit-grid">
+        <div class="credit-chartbox">
+          <div class="credit-range" id="creditRange"></div>
+          <div class="credit-canvas"><canvas id="creditChart"></canvas></div>
+        </div>
+        <div class="credit-next" id="creditNext"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÉPARTITION DES DÉPENSES PAR CATÉGORIE -->
+  <div class="repart scroll-sec" id="repartSection">
+    <div class="repart-head">
+      <h2>Répartition des dépenses</h2>
+      <div class="repart-period">
+        <label>Du</label><input type="date" id="repDu">
+        <label>au</label><input type="date" id="repAu">
+      </div>
+      <div class="repart-chips" id="repChips">
+        <span class="chip" data-p="30">30 j</span>
+        <span class="chip on" data-p="90">3 mois</span>
+        <span class="chip" data-p="180">6 mois</span>
+        <span class="chip" data-p="365">12 mois</span>
+        <span class="chip" data-p="ytd">Année en cours</span>
+      </div>
+    </div>
+    <div class="repart-opts">
+      <label class="opt"><input type="checkbox" id="repExclVir" class="checkbox" checked> Exclure les virements internes</label>
+      <label class="opt" title="Mensualités et remboursements anticipés : sorties d'argent, mais pas des dépenses de consommation"><input type="checkbox" id="repExclCred" class="checkbox" checked> Exclure le crédit (mensualités et remboursements)</label>
+      <span class="repart-total" id="repTotal"></span>
+    </div>
+    <div class="repart-grid">
+      <div class="repart-box">
+        <div class="repart-canvas"><canvas id="repBar"></canvas></div>
+      </div>
+      <div class="repart-box">
+        <div class="repart-canvas repart-pie"><canvas id="repPie"></canvas></div>
+        <div class="pie-legend" id="repPieLegend"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE TRANSACTION -->
+<div class="modal-bg" id="txModal">
+  <div class="modal">
+    <h3 id="txModalTitle">Nouvelle transaction</h3>
+    <div class="field">
+      <label>Type</label>
+      <div class="seg" id="txTypeSeg">
+        <button data-type="depense" class="exp on">Dépense</button>
+        <button data-type="revenu">Revenu</button>
+        <button data-type="virement">Virement</button>
+      </div>
+    </div>
+    <div class="field"><label id="txAccountLabel">Compte</label><select id="txAccount"></select></div>
+    <div class="field" id="txDestField" style="display:none">
+      <label>Vers le compte</label><select id="txDestAccount"></select>
+      <p class="hint" id="txDestHint" style="display:none"></p>
+    </div>
+    <div class="field"><label>Libellé</label><input id="txLabel" placeholder="ex. Courses, Salaire…"></div>
+    <div class="field-row">
+      <div class="field"><label id="txAmountLabel">Montant (€)</label><input id="txAmount" type="number" step="0.01" min="0" placeholder="0,00"></div>
+      <div class="field"><label>Date</label><input id="txDate" type="date"></div>
+    </div>
+    <div class="field" id="txCategoryField"><label>Catégorie</label>
+      <input id="txCategory" list="catList" placeholder="ex. Alimentation">
+      <datalist id="catList"></datalist>
+    </div>
+    <div class="field" id="txRecurField">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink)">
+        <input type="checkbox" id="txRecur" class="checkbox"> Transaction récurrente
+      </label>
+    </div>
+    <div class="recur-fields" id="recurFields">
+      <div class="field-row">
+        <div class="field"><label>Fréquence</label>
+          <select id="txFreq">
+            <option value="mensuel">Mensuelle</option>
+            <option value="hebdo">Hebdomadaire</option>
+            <option value="annuel">Annuelle</option>
+            <option value="trimestriel">Trimestrielle</option>
+          </select>
+        </div>
+        <div class="field"><label>Fin (option.)</label><input id="txRecurEnd" type="date"></div>
+      </div>
+      <p class="hint">Les échéances passées et à venir (jusqu'à 60 j) sont générées automatiquement à l'ouverture.</p>
+    </div>
+    <div class="field">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink)">
+        <input type="checkbox" id="txCleared" class="checkbox"> Déjà liquidée (pointée)
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="txCancel">Annuler</button>
+      <button class="primary" id="txSave">Ajouter</button>
+    </div>
+  </div>
+</div>
+<!-- (la modale sert à créer ET modifier) -->
+
+<!-- MODALE COMPTE -->
+<div class="modal-bg" id="accModal">
+  <div class="modal">
+    <h3 id="accModalTitle">Nouveau compte</h3>
+    <div class="field"><label>Nom</label><input id="accName" placeholder="ex. Compte joint"></div>
+    <div class="field-row">
+      <div class="field"><label>Type</label>
+        <select id="accType">
+          <option value="courant">Compte courant</option>
+          <option value="epargne">Épargne</option>
+        </select>
+      </div>
+      <div class="field"><label>Devise</label>
+        <select id="accDevise"></select>
+      </div>
+    </div>
+    <div class="field"><label id="accInitialLabel">Solde initial (€)</label><input id="accInitial" type="number" step="0.01" value="0"></div>
+    <div class="field">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink)">
+        <input type="checkbox" id="accPrev" class="checkbox"> Suivre le solde prévisionnel
+      </label>
+      <p class="hint">Affiche un solde prévisionnel (transactions à venir + récurrences) en plus du solde actuel.</p>
+    </div>
+    <div class="field">
+      <label style="display:flex; align-items:center; gap:8px; text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink)">
+        <input type="checkbox" id="accIndic" class="checkbox"> Compte indicatif (hors totaux)
+      </label>
+    </div>
+    <div class="modal-actions" style="justify-content:space-between">
+      <button class="ghost danger" id="accDelete" style="display:none">Supprimer</button>
+      <div style="display:flex; gap:10px; margin-left:auto">
+        <button class="ghost" id="accCancel">Annuler</button>
+        <button class="primary" id="accSave">Créer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE LISTE DES RÉCURRENCES -->
+<div class="modal-bg" id="recurListModal">
+  <div class="modal" style="max-width:640px">
+    <h3>Transactions récurrentes</h3>
+    <div id="recurListBody"></div>
+    <div class="modal-actions" style="margin-top:18px">
+      <button class="ghost" id="recurListClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE ÉDITION D'UNE RÉCURRENCE -->
+<div class="modal-bg" id="recurEditModal">
+  <div class="modal">
+    <h3>Modifier la récurrence</h3>
+    <div class="field">
+      <label>Type</label>
+      <div class="seg" id="reTypeSeg">
+        <button data-type="depense" class="exp on">Dépense</button>
+        <button data-type="revenu">Revenu</button>
+      </div>
+    </div>
+    <div class="field"><label>Compte</label><select id="reAccount"></select></div>
+    <div class="field"><label>Libellé</label><input id="reLabel" placeholder="ex. Loyer, Abonnement…"></div>
+    <div class="field-row">
+      <div class="field"><label>Montant (€)</label><input id="reAmount" type="number" step="0.01" min="0"></div>
+      <div class="field"><label>Fréquence</label>
+        <select id="reFreq">
+          <option value="mensuel">Mensuelle</option>
+          <option value="hebdo">Hebdomadaire</option>
+          <option value="trimestriel">Trimestrielle</option>
+          <option value="annuel">Annuelle</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Catégorie</label>
+      <input id="reCategory" list="catList" placeholder="ex. Logement">
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Première échéance</label><input id="reStart" type="date"></div>
+      <div class="field"><label>Fin (option.)</label><input id="reEnd" type="date"></div>
+    </div>
+    <p class="hint">Les occurrences non pointées seront régénérées avec ces nouvelles valeurs. Les échéances déjà pointées (rapprochées) sont conservées intactes.</p>
+    <div class="modal-actions">
+      <button class="ghost" id="reCancel">Annuler</button>
+      <button class="primary" id="reSave">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE NOUVEAU CRÉDIT -->
+<div class="modal-bg" id="creditNewModal">
+  <div class="modal" style="max-width:560px">
+    <h3>Nouveau crédit</h3>
+    <div class="field">
+      <label>Méthode</label>
+      <div class="seg" id="creditNewSeg">
+        <button data-mode="manuel" class="on">Saisie manuelle</button>
+        <button data-mode="pdf">Importer un PDF</button>
+      </div>
+    </div>
+    <div class="field"><label>Nom du crédit</label>
+      <input id="cnNom" placeholder="ex. Crédit hypothécaire, Prêt auto…">
+    </div>
+
+    <div id="cnManuel">
+      <div class="field-row">
+        <div class="field"><label>Montant emprunté (€)</label>
+          <input id="cnMontant" type="number" step="0.01" min="0" placeholder="200000"></div>
+        <div class="field"><label>Durée (mois)</label>
+          <input id="cnDuree" type="number" step="1" min="1" placeholder="240"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Taux annuel (%)</label>
+          <input id="cnTaux" type="number" step="0.01" min="0" placeholder="2.61"></div>
+        <div class="field"><label>1re échéance</label>
+          <input id="cnDebut" type="date"></div>
+      </div>
+      <div class="field"><label>Référence (facultatif)</label>
+        <input id="cnRef" placeholder="n° de dossier"></div>
+      <p class="hint" id="cnApercu">L'application calculera l'échéancier complet (mensualités constantes).</p>
+    </div>
+
+    <div id="cnPdf" style="display:none">
+      <div class="field">
+        <input type="file" id="cnPdfInput" accept="application/pdf"
+          style="width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:9px; border-radius:7px; font-family:inherit; font-size:13px">
+        <p class="hint">Tableau d'amortissement avec colonnes n°, date, mensualité, capital, intérêts, capital restant.</p>
+      </div>
+      <div id="cnPdfStatus" style="font-size:13px; margin:8px 0; color:var(--ink-soft)"></div>
+      <div id="cnPdfPreview" style="display:none"></div>
+    </div>
+
+    <div class="field">
+      <label>Payé depuis (facultatif)</label>
+      <select id="cnCompte"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="cnCancel">Annuler</button>
+      <button class="primary" id="cnSave">Créer le crédit</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE AJUSTEMENT CRÉDIT -->
+<div class="modal-bg" id="creditEditModal">
+  <div class="modal">
+    <h3>Ajuster le crédit</h3>
+    <div class="field">
+      <label>Méthode</label>
+      <div class="seg" id="creditAdjSeg">
+        <button data-mode="solde" class="on">Par capital restant</button>
+        <button data-mode="echeance">Par n° d'échéance</button>
+      </div>
+    </div>
+    <div id="creditAdjSolde">
+      <div class="field"><label>Nouveau capital restant dû (€)</label>
+        <input id="creditNewSolde" type="number" step="0.01" min="0">
+      </div>
+      <p class="hint">L'échéance dont le « reste » est le plus proche de ce montant sera considérée comme la dernière payée, et les précédentes seront marquées payées.</p>
+    </div>
+    <div id="creditAdjEch" style="display:none">
+      <div class="field"><label>N° de la dernière échéance payée</label>
+        <input id="creditLastPaid" type="number" step="1" min="0" placeholder="ex. 24">
+      </div>
+      <p class="hint">Toutes les échéances jusqu'à ce numéro seront marquées payées (et inversement au-delà).</p>
+    </div>
+    <div class="modal-actions">
+      <button class="ghost" id="creditEditCancel">Annuler</button>
+      <button class="primary" id="creditEditSave">Appliquer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE IMPORT PDF CRÉDIT -->
+<div class="modal-bg" id="creditImportModal">
+  <div class="modal" style="max-width:560px">
+    <h3>Importer un échéancier PDF</h3>
+    <div class="field">
+      <input type="file" id="creditPdfInput" accept="application/pdf"
+        style="width:100%; background:var(--bg); border:1px solid var(--line); color:var(--ink); padding:9px; border-radius:7px; font-family:inherit; font-size:13px">
+      <p class="hint">Format attendu : tableau d'amortissement avec colonnes n°, date, mensualité, capital, intérêts, capital restant.</p>
+    </div>
+    <div id="creditImportStatus" style="font-size:13px; margin:10px 0; color:var(--ink-soft)"></div>
+    <div id="creditImportPreview" style="display:none"></div>
+    <div class="modal-actions">
+      <button class="ghost" id="creditImportCancel">Annuler</button>
+      <button class="primary" id="creditImportApply" style="display:none">Remplacer l'échéancier</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE HISTORIQUE (transactions liquidées) -->
+<!-- MODALE OPÉRATIONS D'UN JOUR -->
+<!-- RECHERCHE GLOBALE (tous les comptes) -->
+<div class="modal-bg" id="searchModal">
+  <div class="modal" style="max-width:760px">
+    <h3>Rechercher une opération</h3>
+    <div class="tx-search" style="margin:6px 0 4px">
+      <span class="tx-search-ico">⌕</span>
+      <input type="text" id="gsInput" placeholder="Intitulé, ou montant (100, 50-80, >100, <50)…" autocomplete="off">
+      <button class="tx-search-clear" id="gsClear" title="Effacer" style="display:none">✕</button>
+    </div>
+    <div class="gs-info" id="gsInfo"></div>
+    <div id="gsBody" style="max-height:56vh; overflow:auto"></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="ghost" id="gsClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="jourModal">
+  <div class="modal" style="max-width:620px">
+    <h3 id="jourTitle">Opérations du jour</h3>
+    <div id="jourBody" style="max-height:60vh; overflow:auto"></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="ghost" id="jourClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="histModal">
+  <div class="modal" style="max-width:680px">
+    <h3 id="histTitle">Historique</h3>
+    <div id="histBody" style="max-height:60vh; overflow:auto"></div>
+    <div class="modal-actions" style="margin-top:16px">
+      <button class="ghost" id="histClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE CATÉGORIES -->
+<div class="modal-bg" id="catModal">
+  <div class="modal" style="max-width:560px">
+    <h3>Catégories</h3>
+    <div class="field-row" style="align-items:flex-end">
+      <div class="field" style="flex:1"><label>Nouvelle catégorie</label>
+        <input id="catNew" placeholder="ex. Abonnements">
+      </div>
+      <button class="primary" id="catAdd" style="margin-bottom:2px">Ajouter</button>
+    </div>
+    <div id="catListBody" style="max-height:50vh; overflow:auto; margin-top:6px"></div>
+    <p class="hint">Renommer ✎ · Fusionner ⇄ · Supprimer ✕. Les modifications sont répercutées sur toutes les transactions et récurrences.</p>
+    <div class="modal-actions">
+      <button class="ghost" id="catClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ============================================================
+   ÉTAT & PERSISTANCE (File System Access + IndexedDB pour le handle)
+   ============================================================ */
+const SCHEMA = 2;
+let state = null;        // {comptes, transactions, recurrences, meta}
+let fileHandle = null;
+let selectedAccountId = null;
+let dirty = false;
+let editingTxId = null;   // id de la transaction en cours d'édition (null = création)
+let horizonDate = null;   // date ISO jusqu'à laquelle calculer le prévisionnel (null = toutes)
+let txQuery = "";         // texte de recherche d'opérations dans le détail (vide = pas de recherche)
+
+// ============================================================
+//   DEVISES
+//   L'euro est la devise de référence (tous les totaux sont en euros).
+//   Chaque devise étrangère a un taux "combien d'euros vaut 1 unité".
+//   Les taux sont récupérés à l'ouverture ; en cas d'échec réseau,
+//   on retombe sur les derniers taux enregistrés dans le fichier.
+// ============================================================
+const DEVISES = {
+  EUR: { nom:"Euro",                        symbole:"€",   code:"eur" },
+  EGP: { nom:"Livre égyptienne",            symbole:"£E",  code:"egp" },
+  USD: { nom:"Dollar américain",            symbole:"$",   code:"usd" },
+  GBP: { nom:"Livre sterling",              symbole:"£",   code:"gbp" },
+  PLN: { nom:"Zloty polonais",              symbole:"zł",  code:"pln" },
+  AED: { nom:"Dirham des Émirats arabes unis", symbole:"AED", code:"aed" },
+};
+// taux[devise] = combien d'euros vaut 1 unité de cette devise (EUR = 1)
+let rates = { EUR: 1 };
+let ratesDate = null;     // date des taux (ISO)
+let ratesLive = false;    // true si récupérés en ligne cette session
+
+const PALETTE = ["#5b9bd5","#3dd68c","#f4c95d","#ff6b6b","#a78bfa","#6ee7b7","#fb923c","#38bdf8","#f472b6","#facc15"];
+
+// Échéancier du crédit hypothécaire (rangées : [n, date, capital, intérêt, reste]) — échéances 18 à 168
+const ECHEANCIER_CREDIT=[[18,"2026-06-30",1796.31,688.09,318249.41],[19,"2026-07-30",1800.17,684.23,316449.24],[20,"2026-08-30",1804.04,680.36,314645.2],[21,"2026-09-30",1807.92,676.48,312837.28],[22,"2026-10-30",1811.8,672.6,311025.48],[23,"2026-11-30",1815.7,668.7,309209.78],[24,"2026-12-30",1819.6,664.8,307390.18],[25,"2027-01-30",1823.52,660.88,305566.66],[26,"2027-02-28",1827.44,656.96,303739.22],[27,"2027-03-30",1831.37,653.03,301907.85],[28,"2027-04-30",1835.3,649.1,300072.55],[29,"2027-05-30",1839.25,645.15,298233.3],[30,"2027-06-30",1843.2,641.2,296390.1],[31,"2027-07-30",1847.17,637.23,294542.93],[32,"2027-08-30",1851.14,633.26,292691.79],[33,"2027-09-30",1855.12,629.28,290836.67],[34,"2027-10-30",1859.11,625.29,288977.56],[35,"2027-11-30",1863.1,621.3,287114.46],[36,"2027-12-30",1867.11,617.29,285247.35],[37,"2028-01-30",1871.12,613.28,283376.23],[38,"2028-02-29",1875.15,609.25,281501.08],[39,"2028-03-30",1879.18,605.22,279621.9],[40,"2028-04-30",1883.22,601.18,277738.68],[41,"2028-05-30",1887.27,597.13,275851.41],[42,"2028-06-30",1891.32,593.08,273960.09],[43,"2028-07-30",1895.39,589.01,272064.7],[44,"2028-08-30",1899.47,584.93,270165.23],[45,"2028-09-30",1903.55,580.85,268261.68],[46,"2028-10-30",1907.64,576.76,266354.04],[47,"2028-11-30",1911.74,572.66,264442.3],[48,"2028-12-30",1915.85,568.55,262526.45],[49,"2029-01-30",1919.97,564.43,260606.48],[50,"2029-02-28",1924.1,560.3,258682.38],[51,"2029-03-30",1928.24,556.16,256754.14],[52,"2029-04-30",1932.38,552.02,254821.76],[53,"2029-05-30",1936.54,547.86,252885.22],[54,"2029-06-30",1940.7,543.7,250944.52],[55,"2029-07-30",1944.87,539.53,248999.65],[56,"2029-08-30",1949.06,535.34,247050.59],[57,"2029-09-30",1953.25,531.15,245097.34],[58,"2029-10-30",1957.45,526.95,243139.89],[59,"2029-11-30",1961.65,522.75,241178.24],[60,"2029-12-30",1965.87,518.53,239212.37],[61,"2030-01-30",1970.1,514.3,237242.27],[62,"2030-02-28",1974.33,510.07,235267.94],[63,"2030-03-30",1978.58,505.82,233289.36],[64,"2030-04-30",1982.83,501.57,231306.53],[65,"2030-05-30",1987.1,497.3,229319.43],[66,"2030-06-30",1991.37,493.03,227328.06],[67,"2030-07-30",1995.65,488.75,225332.41],[68,"2030-08-30",1999.94,484.46,223332.47],[69,"2030-09-30",2004.24,480.16,221328.23],[70,"2030-10-30",2008.55,475.85,219319.68],[71,"2030-11-30",2012.87,471.53,217306.81],[72,"2030-12-30",2017.2,467.2,215289.61],[73,"2031-01-30",2021.53,462.87,213268.08],[74,"2031-02-28",2025.88,458.52,211242.2],[75,"2031-03-30",2030.23,454.17,209211.97],[76,"2031-04-30",2034.6,449.8,207177.37],[77,"2031-05-30",2038.97,445.43,205138.4],[78,"2031-06-30",2043.36,441.04,203095.04],[79,"2031-07-30",2047.75,436.65,201047.29],[80,"2031-08-30",2052.15,432.25,198995.14],[81,"2031-09-30",2056.57,427.83,196938.57],[82,"2031-10-30",2060.99,423.41,194877.58],[83,"2031-11-30",2065.42,418.98,192812.16],[84,"2031-12-30",2069.86,414.54,190742.3],[85,"2032-01-30",2074.31,410.09,188667.99],[86,"2032-02-29",2078.77,405.63,186589.22],[87,"2032-03-30",2083.24,401.16,184505.98],[88,"2032-04-30",2087.72,396.68,182418.26],[89,"2032-05-30",2092.21,392.19,180326.05],[90,"2032-06-30",2096.7,387.7,178229.35],[91,"2032-07-30",2101.21,383.19,176128.14],[92,"2032-08-30",2105.73,378.67,174022.41],[93,"2032-09-30",2110.26,374.14,171912.15],[94,"2032-10-30",2114.79,369.61,169797.36],[95,"2032-11-30",2119.34,365.06,167678.02],[96,"2032-12-30",2123.9,360.5,165554.12],[97,"2033-01-30",2128.46,355.94,163425.66],[98,"2033-02-28",2133.04,351.36,161292.62],[99,"2033-03-30",2137.63,346.77,159154.99],[100,"2033-04-30",2142.22,342.18,157012.77],[101,"2033-05-30",2146.83,337.57,154865.94],[102,"2033-06-30",2151.44,332.96,152714.5],[103,"2033-07-30",2156.07,328.33,150558.43],[104,"2033-08-30",2160.7,323.7,148397.73],[105,"2033-09-30",2165.35,319.05,146232.38],[106,"2033-10-30",2170.01,314.39,144062.37],[107,"2033-11-30",2174.67,309.73,141887.7],[108,"2033-12-30",2179.35,305.05,139708.35],[109,"2034-01-30",2184.03,300.37,137524.32],[110,"2034-02-28",2188.73,295.67,135335.59],[111,"2034-03-30",2193.43,290.97,133142.16],[112,"2034-04-30",2198.15,286.25,130944.01],[113,"2034-05-30",2202.88,281.52,128741.13],[114,"2034-06-30",2207.61,276.79,126533.52],[115,"2034-07-30",2212.36,272.04,124321.16],[116,"2034-08-30",2217.11,267.29,122104.05],[117,"2034-09-30",2221.88,262.52,119882.17],[118,"2034-10-30",2226.66,257.74,117655.51],[119,"2034-11-30",2231.45,252.95,115424.06],[120,"2034-12-30",2236.24,248.16,113187.82],[121,"2035-01-30",2241.05,243.35,110946.77],[122,"2035-02-28",2245.87,238.53,108700.9],[123,"2035-03-30",2250.7,233.7,106450.2],[124,"2035-04-30",2255.54,228.86,104194.66],[125,"2035-05-30",2260.39,224.01,101934.27],[126,"2035-06-30",2265.25,219.15,99669.02],[127,"2035-07-30",2270.12,214.28,97398.9],[128,"2035-08-30",2275.0,209.4,95123.9],[129,"2035-09-30",2279.89,204.51,92844.01],[130,"2035-10-30",2284.79,199.61,90559.22],[131,"2035-11-30",2289.7,194.7,88269.52],[132,"2035-12-30",2294.63,189.77,85974.89],[133,"2036-01-30",2299.56,184.84,83675.33],[134,"2036-02-29",2304.5,179.9,81370.83],[135,"2036-03-30",2309.46,174.94,79061.37],[136,"2036-04-30",2314.42,169.98,76746.95],[137,"2036-05-30",2319.4,165.0,74427.55],[138,"2036-06-30",2324.39,160.01,72103.16],[139,"2036-07-30",2329.38,155.02,69773.78],[140,"2036-08-30",2334.39,150.01,67439.39],[141,"2036-09-30",2339.41,144.99,65099.98],[142,"2036-10-30",2344.44,139.96,62755.54],[143,"2036-11-30",2349.48,134.92,60406.06],[144,"2036-12-30",2354.53,129.87,58051.53],[145,"2037-01-30",2359.59,124.81,55691.94],[146,"2037-02-28",2364.67,119.73,53327.27],[147,"2037-03-30",2369.75,114.65,50957.52],[148,"2037-04-30",2374.85,109.55,48582.67],[149,"2037-05-30",2379.95,104.45,46202.72],[150,"2037-06-30",2385.07,99.33,43817.65],[151,"2037-07-30",2390.2,94.2,41427.45],[152,"2037-08-30",2395.34,89.06,39032.11],[153,"2037-09-30",2400.49,83.91,36631.62],[154,"2037-10-30",2405.65,78.75,34225.97],[155,"2037-11-30",2410.82,73.58,31815.15],[156,"2037-12-30",2416.0,68.4,29399.15],[157,"2038-01-30",2421.2,63.2,26977.95],[158,"2038-02-28",2426.4,58.0,24551.55],[159,"2038-03-30",2431.62,52.78,22119.93],[160,"2038-04-30",2436.85,47.55,19683.08],[161,"2038-05-30",2442.09,42.31,17240.99],[162,"2038-06-30",2447.34,37.06,14793.65],[163,"2038-07-30",2452.6,31.8,12341.05],[164,"2038-08-30",2457.87,26.53,9883.18],[165,"2038-09-30",2463.16,21.24,7420.02],[166,"2038-10-30",2468.45,15.95,4951.57],[167,"2038-11-30",2473.76,10.64,2477.81],[168,"2038-12-30",2477.81,6.59,0.0]];
+const CREDIT_META={
+  ref:"209813-95", montant:450000, duree:168, taux:2.61,
+  mensualite:2484.40
+};
+
+const $ = s => document.querySelector(s);
+// formate un montant en euros
+const fmt = n => (n<0?"−":"") + Math.abs(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+// formate un montant dans la devise d'un compte
+const fmtCur = (n,devise) => {
+  const d = DEVISES[devise];
+  if(!d || devise==="EUR") return fmt(n);
+  // espaces insécables (séparateur de milliers et avant le symbole) pour que
+  // le montant et son symbole ne soient jamais coupés en fin de ligne
+  const nombre = Math.abs(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/\u202F|\s/g,"\u00A0");
+  return (n<0?"−":"") + nombre + "\u00A0" + d.symbole;
+};
+// convertit un montant depuis la devise d'un compte vers l'euro
+const toEur = (n,devise) => {
+  if(!devise || devise==="EUR") return n;
+  const r = rates[devise];
+  return r ? n*r : 0;      // 0 si le taux n'est pas encore connu
+};
+const todayISO = () => new Date().toISOString().slice(0,10);
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---- IndexedDB : mémoriser le handle pour reconnexion 1-clic ---- */
+const idb = {
+  db:null,
+  open(){return new Promise((res)=>{const r=indexedDB.open("comptes-app",1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+    r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>res();});},
+  async set(k,v){await this.open();return new Promise(r=>{const t=this.db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=r;});},
+  async get(k){await this.open();return new Promise(r=>{const t=this.db.transaction("kv","readonly");const q=t.objectStore("kv").get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);});}
+};
+
+function toast(msg,warn=false){const t=$("#toast");t.textContent=msg;t.className="toast show"+(warn?" warn":"");setTimeout(()=>t.className="toast",2200);}
+
+/* ============================================================
+   TAUX DE CHANGE (devises étrangères -> EUR)
+   Source : API gratuite sans clé (fawazahmed0/exchange-api),
+   servie par jsDelivr avec repli Cloudflare. Met à jour à l'ouverture.
+   Le fichier eur donne EUR -> autres ; on inverse pour obtenir
+   "combien d'euros vaut 1 unité". En cas d'échec réseau, on retombe
+   sur les derniers taux enregistrés dans le fichier.
+   ============================================================ */
+const RATE_SOURCES = [
+  "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json",
+  "https://latest.currency-api.pages.dev/v1/currencies/eur.min.json"
+];
+// devises étrangères effectivement utilisées (hors EUR)
+function devisesUtilisees(){
+  return [...new Set((state?.comptes||[]).map(c=>c.devise||"EUR"))].filter(d=>d!=="EUR" && DEVISES[d]);
+}
+async function fetchRates(){
+  for(const url of RATE_SOURCES){
+    try{
+      const r=await fetch(url,{cache:"no-store"});
+      if(!r.ok)continue;
+      const d=await r.json();
+      const table=d?.eur;                       // { usd: 1.08, gbp: 0.85, ... }
+      if(table && typeof table==="object"){
+        return {table, date:d.date||todayISO()};
+      }
+    }catch(e){ /* on tente la source suivante */ }
+  }
+  return null;
+}
+// Met à jour les taux : cache du fichier d'abord, puis tentative réseau.
+async function refreshRates(){
+  // 1) cache éventuel dans le fichier
+  if(state?.meta?.rates){
+    rates = { EUR:1, ...state.meta.rates };
+    ratesDate = state.meta.rates_date||null; ratesLive=false;
+  }
+  // 2) tentative réseau
+  const live=await fetchRates();
+  if(live){
+    const nouveau = { EUR:1 };
+    for(const code of Object.keys(DEVISES)){
+      if(code==="EUR")continue;
+      const parEuro = live.table[DEVISES[code].code];   // unités de ccy pour 1 €
+      if(typeof parEuro==="number" && parEuro>0) nouveau[code]=1/parEuro;  // € pour 1 unité
+    }
+    rates = { ...rates, ...nouveau };
+    ratesDate = live.date; ratesLive=true;
+    if(state){
+      state.meta.rates = {}; for(const k in rates) if(k!=="EUR") state.meta.rates[k]=rates[k];
+      state.meta.rates_date = live.date; markDirty();
+    }
+    return true;
+  }
+  return false;
+}
+function hasForeignAccount(){ return devisesUtilisees().length>0; }
+
+/* ---- Migration douce d'un fichier existant ---- */
+function migrate(data){
+  if(!data.meta)data.meta={schema:SCHEMA};
+  if(!data.recurrences)data.recurrences=[];
+  // Devises : l'ancien cache de taux (egp_eur) devient une entrée du registre rates.
+  if(!data.meta.rates){
+    data.meta.rates = {};
+    if(typeof data.meta.egp_eur==="number"){
+      data.meta.rates.EGP = data.meta.egp_eur;
+      data.meta.rates_date = data.meta.egp_eur_date || null;
+    }
+  }
+  // Catégories : liste gérée explicitement. À la première ouverture, on la construit
+  // à partir des catégories déjà utilisées dans les transactions et récurrences.
+  if(!Array.isArray(data.categories)){
+    const set=new Set();
+    for(const t of (data.transactions||[])) if(t.categorie) set.add(t.categorie);
+    for(const r of (data.recurrences||[])) if(r.categorie) set.add(r.categorie);
+    data.categories=[...set].sort((a,b)=>a.localeCompare(b,"fr",{sensitivity:"base"}));
+  }
+  for(const c of data.comptes){
+    if(c.indicatif===undefined){
+      c.indicatif = /elliot|maya/i.test(c.nom);
+    }
+    // Drapeau "previsionnel" : par défaut, on suit le prévisionnel des comptes
+    // courants (comportement historique). L'épargne démarre sans, sauf choix de l'utilisateur.
+    if(c.previsionnel===undefined){
+      c.previsionnel = (c.type==="courant");
+    }
+    if(c.devise===undefined){
+      c.devise = "EUR";
+    }
+    // Renommage des libellés longs vers les formes courtes.
+    c.nom = c.nom
+      .replace(/La Banque Postale/gi,"LBP")
+      .replace(/Livret A/gi,"LA");
+  }
+  /* ---- CRÉDITS : passage d'un crédit unique à une liste ----
+     Ancien format : data.credit  = { ...meta, echeances:[...] }
+     Nouveau format : data.credits = [ { id, nom, ...meta, echeances:[...] }, ... ]
+     Les transactions d'échéance sont désormais identifiées par credit_id + credit_ech. */
+  if(!Array.isArray(data.credits)){
+    data.credits = [];
+    if(data.credit){
+      // reprise du crédit existant, sans perte
+      const anc = data.credit;
+      const cid = anc.id || uid();
+      data.credits.push({
+        id: cid,
+        nom: anc.nom || "Crédit hypothécaire",
+        ref: anc.ref, montant: anc.montant, duree: anc.duree, taux: anc.taux,
+        mensualite: anc.mensualite, compte_id: anc.compte_id ?? null,
+        echeances: anc.echeances || []
+      });
+      // rattacher les transactions d'échéance existantes à ce crédit
+      for(const t of (data.transactions||[])){
+        if(t.credit_ech!=null && t.credit_id==null) t.credit_id = cid;
+      }
+    }else{
+      // première ouverture : on propose le crédit intégré
+      data.credits.push({
+        id: uid(), nom: "Crédit hypothécaire",
+        ...CREDIT_META, compte_id: null,
+        echeances: ECHEANCIER_CREDIT.map(r=>({n:r[0],date:r[1],capital:r[2],interet:r[3],reste:r[4],paye:false}))
+      });
+    }
+    delete data.credit;
+  }
+  // Réparation : une échéance datée dans le futur ne peut pas être "payée".
+  // (Cas d'un import d'échéancier renuméroté, apparié par n° au lieu de la date.)
+  {
+    const today=new Date().toISOString().slice(0,10);
+    let repaired=0;
+    for(const cr of data.credits){
+      for(const e of (cr.echeances||[])){
+        if(e.paye && e.date>today){ e.paye=false; repaired++; }
+      }
+    }
+    if(repaired) data._repaired = repaired;   // signalé à l'ouverture
+  }
+  return data;
+}
+
+/* ---- Jeu de comptes par défaut ---- */
+function defaultState(){
+  const mk=(nom,type,init=0,indicatif=false)=>({id:uid(),nom,type,solde_initial:init,indicatif,previsionnel:type==="courant",devise:"EUR"});
+  return {
+    meta:{schema:SCHEMA, derniere_maj:new Date().toISOString()},
+    comptes:[
+      mk("ING — Compte courant","courant"),
+      mk("LBP — Courant","courant"),
+      mk("LA — Mickaël","epargne"),
+      mk("LA — Valérie","epargne"),
+      mk("LDDS — Mickaël","epargne"),
+      mk("LDDS — Valérie","epargne"),
+      mk("ING Tempo Savings","epargne"),
+      mk("ING Savings","epargne"),
+      mk("LA — Elliot","epargne",0,true),
+      mk("LA — Maya","epargne",0,true),
+    ],
+    transactions:[],
+    recurrences:[]
+  };
+}
+
+/* ============================================================
+   MOTEUR DE RÉCURRENCES
+   Génère les occurrences dues (passées + 60j à venir) sans doublon.
+   ============================================================ */
+function addInterval(dateStr,freq,anchorDay){
+  // Calcul en UTC pour éviter tout décalage de fuseau/heure d'été
+  // (sinon "T00:00:00" local + toISOString UTC peut reculer d'un jour -> j+6).
+  const d=new Date(dateStr+"T00:00:00Z");
+  if(freq==="hebdo"){
+    d.setUTCDate(d.getUTCDate()+7);
+    return d.toISOString().slice(0,10);
+  }
+  // mensuel / trimestriel / annuel : on préserve le jour du mois, mais sans déborder.
+  // anchorDay (jour de la 1re échéance) évite la dérive : 31/01 -> 28/02 -> 31/03…
+  // Sans débordement : 31/01 + 1 mois -> 28/02 (et non 03/03) ; 29/02 + 1 an -> 28/02.
+  const step = freq==="mensuel" ? {m:1} : freq==="trimestriel" ? {m:3} : {y:1};
+  const day = anchorDay || d.getUTCDate();
+  let y=d.getUTCFullYear(), mo=d.getUTCMonth();
+  if(step.y) y+=step.y; else mo+=step.m;
+  y+=Math.floor(mo/12); mo=((mo%12)+12)%12;
+  const lastDay=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+  const safeDay=Math.min(day,lastDay);
+  return new Date(Date.UTC(y,mo,safeDay)).toISOString().slice(0,10);
+}
+// Écart minimal (en jours) en-deçà duquel deux occurrences d'une même récurrence
+// sont considérées comme la MÊME échéance. Sert à ne pas régénérer un "fantôme"
+// quand une occurrence a été déplacée de quelques jours à la liquidation
+// (salaire prévu le 25, reçu le 23), tout en autorisant deux prélèvements
+// légitimes bien espacés dans le même mois (ex. frais bancaires le 1er et le 30).
+function minGapDays(freq){
+  if(freq==="hebdo")       return 4;
+  if(freq==="mensuel")     return 15;
+  if(freq==="trimestriel") return 45;
+  if(freq==="annuel")      return 180;
+  return 3;
+}
+function daysBetween(aISO, bISO){
+  return Math.abs((new Date(aISO+"T00:00:00Z") - new Date(bISO+"T00:00:00Z")) / 86400000);
+}
+// vrai si une date d'occurrence existante est assez proche de `d` pour être la même échéance
+function nearExisting(d, dates, freq){
+  const gap=minGapDays(freq);
+  for(const x of dates) if(daysBetween(d,x) < gap) return true;
+  return false;
+}
+function materializeRecurrences(){
+  const horizon=new Date(todayISO()+"T00:00:00Z");horizon.setUTCDate(horizon.getUTCDate()+60);
+  const horizonISO=horizon.toISOString().slice(0,10);
+  let added=0;
+  for(const r of state.recurrences){
+    const anchorDay=parseInt((r.date_debut||"").slice(8,10),10)||undefined;
+    // dates des occurrences déjà présentes (déplacées ou non). On ne régénère pas
+    // d'échéance trop proche de l'une d'elles (fantôme), mais on autorise deux
+    // prélèvements légitimes bien espacés dans le même mois.
+    const seen=state.transactions.filter(t=>t.recur_id===r.id).map(t=>t.date);
+    // on balaie depuis la 1re échéance pour combler d'éventuels trous, jusqu'à l'horizon
+    let d=r.date_debut, guard=0;
+    while(d<=horizonISO && guard++<600){
+      if(r.date_fin && d>r.date_fin)break;
+      // ne matérialiser que les échéances À VENIR et pas trop proches d'une existante
+      if(d>todayISO() && !nearExisting(d, seen, r.freq)){
+        state.transactions.push({
+          id:uid(), compte_id:r.compte_id, date:d, montant:r.montant,
+          libelle:r.libelle, categorie:r.categorie, type:r.type,
+          pointe:false, recur_id:r.id
+        });
+        seen.push(d);
+        added++;
+      }
+      d=addInterval(d,r.freq,anchorDay);
+    }
+    r.prochaine_date=d;
+  }
+  if(added) markDirty();
+  return added;
+}
+
+/* Régénère les occurrences d'UNE règle après modification.
+   Supprime toutes les occurrences non pointées (le nouveau montant/la nouvelle
+   fréquence s'y applique), conserve les occurrences pointées (verrouillées car
+   déjà rapprochées de la banque), réinitialise le curseur, puis re-matérialise. */
+function regenerateRecurrence(ruleId){
+  const r=state.recurrences.find(x=>x.id===ruleId);
+  if(!r)return;
+  state.transactions=state.transactions.filter(t=>
+    !(t.recur_id===ruleId && !t.pointe));
+  r.prochaine_date=r.date_debut;
+  materializeRecurrences();
+  markDirty();
+}
+
+/* ============================================================
+   CALCULS DE SOLDES
+   actuel = initial + Σ transactions pointées
+   prévisionnel = initial + Σ toutes transactions
+   ============================================================ */
+function signed(t){return t.type==="revenu"?t.montant:-t.montant;}
+function balances(accId){
+  const acc=state.comptes.find(c=>c.id===accId);
+  let actuel=acc.solde_initial, prev=acc.solde_initial;
+  for(const t of state.transactions){
+    if(t.compte_id!==accId)continue;
+    const v=signed(t);
+    if(t.pointe){
+      actuel+=v; prev+=v;            // déjà liquidée : compte dans les deux
+    }else if(!horizonDate || t.date<=horizonDate){
+      prev+=v;                       // à venir, dans l'horizon : prévisionnel seulement
+    }
+  }
+  return {actuel,prev};
+}
+// soldes convertis en euros (pour les totaux et le graphique multi-devises)
+function balancesEur(accId){
+  const acc=state.comptes.find(c=>c.id===accId);
+  const b=balances(accId);
+  return {actuel:toEur(b.actuel,acc.devise), prev:toEur(b.prev,acc.devise)};
+}
+
+/* ============================================================
+   RENDU
+   ============================================================ */
+let chart=null, projChart=null, creditChart=null, repBarChart=null, repPieChart=null;
+let fxCharts={};             // graphiques sparkline par code devise
+// devises suivies dans la section "Cours des devises" (par défaut USD et EGP)
+let fxTracked=["USD","EGP"];
+let fxHistory={};            // { CODE: [{date, rate(€ pour 1 unité)}, ...] } sur ~6 mois
+let fxLoading=false;
+// période de la répartition des dépenses (null = calculée depuis le chip actif)
+let repDuIso=null, repAuIso=null, repPreset=90;
+let projMonths=6;   // durée de la projection : 3, 6 ou 12 mois
+let creditMonths=12; // horizon du graphique crédit (en mois ; null = fin du crédit)
+let selectedCreditId=null;   // crédit affiché dans la section (null = le premier)
+// Renvoie le crédit actuellement affiché, ou null s'il n'y en a aucun.
+function currentCredit(){
+  const list=state?.credits||[];
+  if(!list.length) return null;
+  return list.find(c=>c.id===selectedCreditId) || list[0];
+}
+function render(){
+  renderTotals();
+  renderAccounts();
+  renderChart();
+  renderDetail();
+  renderProjection();
+  renderFx();
+  renderCredit();
+  renderRepartition();
+  // liste de suggestions : catégories gérées, triées alphabétiquement (fr, insensible à la casse/accents)
+  const cats=[...(state.categories||[])].sort((a,b)=>a.localeCompare(b,"fr",{sensitivity:"base"}));
+  $("#catList").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+}
+function esc(s){return (s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
+
+/* ============================================================
+   GESTION DES CATÉGORIES
+   Les catégories sont stockées dans state.categories et utilisées
+   par les transactions et les récurrences (champ "categorie").
+   ============================================================ */
+const catSort=(a,b)=>a.localeCompare(b,"fr",{sensitivity:"base"});
+// ajoute une catégorie si elle n'existe pas déjà (comparaison insensible casse/accents)
+function registerCategory(nom){
+  if(!nom)return;
+  if(!Array.isArray(state.categories))state.categories=[];
+  const exists=state.categories.some(c=>catSort(c,nom)===0);
+  if(!exists){ state.categories.push(nom); state.categories.sort(catSort); }
+}
+// nombre d'utilisations d'une catégorie (transactions + récurrences)
+function categoryUsage(nom){
+  const t=state.transactions.filter(x=>x.categorie===nom).length;
+  const r=state.recurrences.filter(x=>x.categorie===nom).length;
+  return {tx:t, rec:r, total:t+r};
+}
+// renomme une catégorie et répercute partout
+function renameCategory(ancien, nouveau){
+  nouveau=(nouveau||"").trim();
+  if(!nouveau || ancien===nouveau)return false;
+  // Une autre catégorie porte-t-elle déjà ce nom ? (on s'exclut soi-même :
+  // sinon un simple ajout d'accent, "Impots" -> "Impôts", serait vu comme une fusion sur soi.)
+  const cible=state.categories.find(c=>c!==ancien && catSort(c,nouveau)===0);
+  const destination = cible || nouveau;
+  for(const t of state.transactions) if(t.categorie===ancien) t.categorie=destination;
+  for(const r of state.recurrences) if(r.categorie===ancien) r.categorie=destination;
+  state.categories=state.categories.filter(c=>c!==ancien);
+  if(!state.categories.includes(destination)) state.categories.push(destination);
+  state.categories.sort(catSort);
+  markDirty();
+  return true;
+}
+// fusionne source dans cible
+function mergeCategories(source, cible){
+  if(!source||!cible||source===cible)return false;
+  for(const t of state.transactions) if(t.categorie===source) t.categorie=cible;
+  for(const r of state.recurrences) if(r.categorie===source) r.categorie=cible;
+  state.categories=state.categories.filter(c=>c!==source);
+  state.categories.sort(catSort);
+  markDirty();
+  return true;
+}
+// supprime une catégorie (les transactions concernées perdent leur catégorie)
+function deleteCategory(nom){
+  for(const t of state.transactions) if(t.categorie===nom) t.categorie="";
+  for(const r of state.recurrences) if(r.categorie===nom) r.categorie="";
+  state.categories=state.categories.filter(c=>c!==nom);
+  markDirty();
+}
+
+function openCatModal(){
+  renderCatList();
+  $("#catModal").classList.add("show");
+}
+function renderCatList(){
+  const cats=[...(state.categories||[])].sort(catSort);
+  const box=$("#catListBody");
+  if(!cats.length){
+    box.innerHTML=`<div style="padding:24px;text-align:center;color:var(--ink-faint)">Aucune catégorie.</div>`;
+    return;
+  }
+  box.innerHTML=cats.map(c=>{
+    const u=categoryUsage(c);
+    const unused=u.total===0;
+    return `<div class="cat-row" data-cat="${esc(c)}">
+      <span class="cat-name">${esc(c)}</span>
+      <span class="cat-count">${unused?'<span style="color:var(--ink-faint)">inutilisée</span>':`${u.total} usage${u.total>1?'s':''}`}</span>
+      <span class="cat-acts">
+        <button class="tiny ghost cat-ren" data-cat="${esc(c)}" title="Renommer">✎</button>
+        <button class="tiny ghost cat-mrg" data-cat="${esc(c)}" title="Fusionner avec…">⇄</button>
+        <button class="tiny danger ghost cat-del" data-cat="${esc(c)}" title="Supprimer">✕</button>
+      </span>
+    </div>`;
+  }).join("");
+  // renommer
+  box.querySelectorAll(".cat-ren").forEach(b=>b.onclick=()=>{
+    const c=b.dataset.cat;
+    const n=prompt(`Renommer la catégorie « ${c} » en :`, c);
+    if(n===null)return;
+    const cible=state.categories.find(x=>catSort(x,n.trim())===0 && x!==c);
+    if(cible && !confirm(`« ${n.trim()} » existe déjà. Fusionner « ${c} » dedans ?`))return;
+    if(renameCategory(c,n)){ renderCatList(); render(); toast("Catégorie mise à jour"); }
+  });
+  // fusionner
+  box.querySelectorAll(".cat-mrg").forEach(b=>b.onclick=()=>{
+    const src=b.dataset.cat;
+    const autres=state.categories.filter(x=>x!==src);
+    if(!autres.length){toast("Aucune autre catégorie",true);return;}
+    const cible=prompt(`Fusionner « ${src} » dans laquelle ?\n\nCatégories : ${autres.join(", ")}`,"");
+    if(!cible)return;
+    const match=state.categories.find(x=>catSort(x,cible.trim())===0 && x!==src);
+    if(!match){toast("Catégorie cible inconnue",true);return;}
+    const u=categoryUsage(src);
+    if(!confirm(`Déplacer ${u.total} élément(s) de « ${src} » vers « ${match} » ? « ${src} » sera supprimée.`))return;
+    mergeCategories(src,match); renderCatList(); render(); toast("Catégories fusionnées");
+  });
+  // supprimer
+  box.querySelectorAll(".cat-del").forEach(b=>b.onclick=()=>{
+    const c=b.dataset.cat;
+    const u=categoryUsage(c);
+    const msg = u.total
+      ? `« ${c} » est utilisée par ${u.total} élément(s). Les supprimer de cette catégorie (ils resteront, sans catégorie) ?`
+      : `Supprimer la catégorie « ${c} » ?`;
+    if(!confirm(msg))return;
+    deleteCategory(c); renderCatList(); render(); toast("Catégorie supprimée");
+  });
+}
+
+function renderTotals(){
+  // sélecteur d'horizon (à droite du titre Synthèse) : refléter l'état courant
+  const hd=$("#horizonDate"); if(hd) hd.value=horizonDate||"";
+  // calculer à quel raccourci (+7/+30/+60 j) correspond éventuellement la date choisie
+  let matchDays=null;
+  if(horizonDate){
+    for(const n of [7,30,60]){
+      const dt=new Date(todayISO()+"T00:00:00Z");dt.setUTCDate(dt.getUTCDate()+n);
+      if(dt.toISOString().slice(0,10)===horizonDate){matchDays=String(n);break;}
+    }
+  }
+  document.querySelectorAll("#horizonChips .chip").forEach(c=>{
+    const on = c.dataset.days==="all" ? !horizonDate : (c.dataset.days===matchDays);
+    c.classList.toggle("on", on);
+  });
+  let courActuel=0,courPrev=0,epargne=0,patrimoinePrev=0;
+  for(const c of state.comptes){
+    if(c.indicatif)continue;                 // comptes indicatifs : hors totaux
+    const b=balancesEur(c.id);               // converti en euros (EGP -> EUR au taux du jour)
+    patrimoinePrev += c.previsionnel ? b.prev : b.actuel;
+    if(c.type==="courant"){courActuel+=b.actuel;courPrev+=b.prev;}
+    else epargne+=b.actuel;
+  }
+  const totalActuel=courActuel+epargne, totalPrev=patrimoinePrev;
+  const cls=n=>n>=0?"pos":"neg";
+  $("#totals").innerHTML=`
+    <div class="total-card actuel"><div class="lbl">Courants · actuel</div>
+      <div class="val ${cls(courActuel)}">${fmt(courActuel)}</div>
+      <div class="sub">prévisionnel ${fmt(courPrev)}</div></div>
+    <div class="total-card epargne"><div class="lbl">Épargne totale</div>
+      <div class="val pos">${fmt(epargne)}</div>
+      <div class="sub">${state.comptes.filter(c=>c.type==='epargne'&&!c.indicatif).length} livrets</div></div>
+    <div class="total-card actuel"><div class="lbl">Patrimoine · actuel</div>
+      <div class="val ${cls(totalActuel)}">${fmt(totalActuel)}</div>
+      <div class="sub">prévisionnel ${fmt(totalPrev)}</div></div>`;
+}
+
+function renderAccounts(){
+  const body=$("#accountsBody");
+  const courants=state.comptes.filter(c=>c.type==="courant");
+  const epargnes=state.comptes.filter(c=>c.type==="epargne"&&!c.indicatif);
+  const indicatifs=state.comptes.filter(c=>c.indicatif);
+  let html="";
+  const row=(c,i)=>{
+    const b=balances(c.id);
+    const color=PALETTE[i%PALETTE.length];
+    const act=selectedAccountId===c.id?" active":"";
+    const ind=c.indicatif?" indicatif-row":"";
+    const cour=c.type==="courant"?" courant-row":"";
+    const isForeign = c.devise && c.devise!=="EUR" && DEVISES[c.devise];
+    // pour un compte en devise étrangère : valeur principale en euros, montant d'origine dessous
+    const cell=(val)=>{
+      if(isForeign && rates[c.devise]){
+        return `<span style="font-size:11px;color:var(--ink-faint);font-weight:400">(${fmt(toEur(val,c.devise))})</span> ${fmtCur(val,c.devise)}`;
+      }
+      return fmtCur(val,c.devise);
+    };
+    const prevCell=c.previsionnel
+      ? `<td class="num ${b.prev<0?'neg':''}">${cell(b.prev)}</td>`
+      : `<td class="num" style="color:var(--ink-faint)">—</td>`;
+    const dotStyle=c.indicatif?"background:transparent;border:1px solid var(--ink-faint)":`background:${color}`;
+    const egpTag=isForeign?` <span class="cur-tag">${DEVISES[c.devise].symbole}</span>`:"";
+    return `<tr class="acc-row${act}${ind}${cour}" data-id="${c.id}">
+      <td><span class="dot" style="${dotStyle}"></span>${esc(c.nom)}${egpTag}<button class="acc-hist" data-hist="${c.id}" title="Voir l'historique liquidé">Historique</button></td>
+      <td class="num ${b.actuel<0?'neg':''}">${cell(b.actuel)}</td>
+      ${prevCell}</tr>`;
+  };
+  html+=`<tr class="group-head"><td colspan="3">Comptes courants</td></tr>`;
+  courants.forEach((c)=>html+=row(c,state.comptes.indexOf(c)));
+  html+=`<tr class="group-head"><td colspan="3">Épargne</td></tr>`;
+  epargnes.forEach((c)=>html+=row(c,state.comptes.indexOf(c)));
+  if(indicatifs.length){
+    html+=`<tr class="group-head indicatif-head"><td colspan="3">Pour information · hors totaux</td></tr>`;
+    indicatifs.forEach((c)=>html+=row(c,state.comptes.indexOf(c)));
+  }
+  body.innerHTML=html;
+  body.querySelectorAll(".acc-row").forEach(r=>r.onclick=()=>{selectedAccountId=r.dataset.id;txQuery="";render();});
+  // bouton historique : ne pas déclencher la sélection de ligne
+  body.querySelectorAll(".acc-hist").forEach(btn=>btn.onclick=e=>{
+    e.stopPropagation();
+    openHistorique(btn.dataset.hist);
+  });
+}
+
+function renderChart(){
+  const ctx=$("#chart");
+  // Graphique : état actuel uniquement, comptes indicatifs exclus.
+  const shown=state.comptes.filter(c=>!c.indicatif);
+  // diminutif : abrège le type de livret et n'garde que l'initiale du prénom
+  const diminutif=c=>{
+    let n=c.nom.replace(/—/g,"").replace(/\s+/g," ").trim();
+    // raccourcis de prénoms : "Mickaël" -> "M.", "Valérie" -> "V.", etc.
+    n=n.replace(/\b(Mickaël|Mickael)\b/gi,"M.")
+       .replace(/\bValérie\b/gi,"V.")
+       .replace(/\bElliot\b/gi,"E.")
+       .replace(/\bMaya\b/gi,"Ma.")
+       .replace(/Compte courant/gi,"courant")
+       .replace(/ING Tempo Savings/gi,"Tempo")
+       .replace(/ING Savings/gi,"Savings");
+    return n.slice(0,14);
+  };
+  const labels=shown.map(diminutif);
+  const actuels=shown.map(c=>balancesEur(c.id).actuel);   // tout en euros pour un axe homogène
+  const colors=shown.map(c=>PALETTE[state.comptes.indexOf(c)%PALETTE.length]);
+  if(chart)chart.destroy();
+  chart=new Chart(ctx,{
+    type:"bar",
+    data:{labels,datasets:[{data:actuels,backgroundColor:colors,borderRadius:4,barThickness:"flex",maxBarThickness:48}]},
+    options:{
+      indexAxis:"x", responsive:true, maintainAspectRatio:false,
+      layout:{padding:{bottom:6}},
+      plugins:{legend:{display:false},title:{display:true,text:"Soldes actuels par compte (en €)",color:"#9aa9b8",font:{size:12}},
+        tooltip:{callbacks:{
+          title:items=>shown[items[0].dataIndex].nom,
+          label:c=>{
+            const acc=shown[c.dataIndex];
+            if(acc.devise && acc.devise!=="EUR" && DEVISES[acc.devise]){
+              const nat=balances(acc.id).actuel;
+              return `${fmtCur(nat,acc.devise)}  (≈ ${fmt(c.raw)})`;
+            }
+            return fmt(c.raw);
+          }
+        }}},
+      scales:{
+        x:{ticks:{color:"#9aa9b8",font:{size:10},maxRotation:90,minRotation:90,autoSkip:false},grid:{display:false}},
+        y:{ticks:{color:"#647082",callback:v=>v.toLocaleString("fr-FR")+" €",font:{size:10}},grid:{color:"#212b35"}}
+      }
+    }
+  });
+}
+
+/* ============================================================
+   PROJECTION TRÉSORERIE 6 MOIS — 3 courbes
+   ING · LBP · Total des avoirs (hors indicatifs)
+   Lecture seule : récurrences matérialisées virtuellement.
+   ============================================================ */
+function projectSet(ids,endISO){
+  // renvoie {base, events[]} pour un ensemble de comptes, le tout converti en euros
+  const devOf=id=>state.comptes.find(c=>c.id===id)?.devise||"EUR";
+  let base=0;
+  for(const id of ids) base+=balancesEur(id).actuel;
+  const events=[];
+  for(const t of state.transactions){
+    if(t.pointe||!ids.has(t.compte_id))continue;
+    if(t.date>todayISO() && t.date<=endISO) events.push({date:t.date,delta:toEur(signed(t),devOf(t.compte_id))});
+  }
+  for(const r of state.recurrences){
+    if(!ids.has(r.compte_id))continue;
+    const dev=devOf(r.compte_id);
+    const anchorDay=parseInt((r.date_debut||"").slice(8,10),10)||undefined;
+    // dates déjà présentes pour cette récurrence (cf. materializeRecurrences)
+    const seen=state.transactions.filter(t=>t.recur_id===r.id).map(t=>t.date);
+    let d=r.date_debut,g=0;
+    while(d<=endISO&&g++<2000){
+      if(r.date_fin&&d>r.date_fin)break;
+      if(d>todayISO() && !nearExisting(d, seen, r.freq)){
+        events.push({date:d,delta:toEur(r.type==="revenu"?r.montant:-r.montant, dev)});
+        seen.push(d);
+      }
+      d=addInterval(d,r.freq,anchorDay);
+    }
+  }
+  events.sort((a,b)=>a.date.localeCompare(b.date));
+  return {base,events};
+}
+
+function buildProjection(months){
+  const today=todayISO();
+  const courants=state.comptes.filter(c=>c.type==="courant"&&!c.indicatif);
+  if(!courants.length)return null;
+  const avoirsIds=new Set(state.comptes.filter(c=>!c.indicatif).map(c=>c.id));
+  const end=new Date(today+"T00:00:00Z");end.setUTCMonth(end.getUTCMonth()+months);
+  const endISO=end.toISOString().slice(0,10);
+
+  // une série par compte courant + une série "avoirs"
+  const series=[];
+  courants.forEach((c,idx)=>series.push({
+    key:c.id, label:c.nom.split("—")[0].trim(),
+    color:["#5b9bd5","#3dd68c","#a78bfa","#fb923c"][idx%4],
+    proj:projectSet(new Set([c.id]),endISO)
+  }));
+  series.push({
+    key:"avoirs", label:"Total des avoirs",
+    color:"#f4c95d", dashed:true,
+    proj:projectSet(avoirsIds,endISO)
+  });
+
+  // axe commun = union de toutes les dates d'évènements
+  const dates=new Set([today,endISO]);
+  series.forEach(s=>s.proj.events.forEach(e=>dates.add(e.date)));
+  const axis=[...dates].sort();
+
+  // courbe en escalier : solde à chaque date de l'axe
+  series.forEach(s=>{
+    let run=s.proj.base,i=0;
+    const ev=s.proj.events;
+    s.values=axis.map(d=>{while(i<ev.length&&ev[i].date<=d){run+=ev[i].delta;i++;}return run;});
+  });
+
+  const allVals=series.flatMap(s=>s.values);
+  return {axis, series, min:Math.min(...allVals)};
+}
+
+function renderProjection(){
+  const ctx=$("#projChart");
+  const proj=buildProjection(projMonths);
+  if(!proj){$("#projection").style.display="none";return;}
+  $("#projection").style.display="block";
+
+  // synchroniser l'état visuel du sélecteur de durée
+  document.querySelectorAll("#projRange .chip").forEach(c=>
+    c.classList.toggle("on", parseInt(c.dataset.m,10)===projMonths));
+
+  // point bas sur les comptes COURANTS uniquement (le risque de découvert)
+  const courantsVals=proj.series.filter(s=>s.key!=="avoirs").flatMap(s=>s.values);
+  const minCour=Math.min(...courantsVals);
+  $("#projSub").innerHTML = minCour<0
+    ? `<span style="color:var(--red)">Découvert prévu sur un compte courant : ${esc(fmt(minCour))} ⚠</span>`
+    : `Point bas des comptes courants : ${esc(fmt(minCour))}`;
+
+  // alerte remboursement anticipé : total des avoirs prévisionnel > 120 000 €
+  const SEUIL=120000;
+  const avoirs=proj.series.find(s=>s.key==="avoirs");
+  const alertEl=$("#projAlert");
+  let crossIdx=-1;   // index sur l'axe où les avoirs franchissent 120 000 € (-1 = jamais)
+  if(avoirs){
+    let peak=-Infinity, peakIdx=-1;
+    avoirs.values.forEach((v,i)=>{if(v>peak){peak=v;peakIdx=i;}});
+    if(peak>SEUIL){
+      crossIdx=avoirs.values.findIndex(v=>v>SEUIL);
+      const quand = crossIdx>=0 ? frDate(proj.axis[crossIdx]) : frDate(proj.axis[peakIdx]);
+      alertEl.style.display="flex";
+      alertEl.innerHTML=`
+        <span class="pa-ico">⚠</span>
+        <div class="pa-txt">
+          <div class="pa-title">Remboursement anticipé à prévoir</div>
+          <div class="pa-detail">Total des avoirs prévisionnel franchit 120 000 € le ${quand} · point haut ${fmt(peak)}</div>
+        </div>`;
+    }else{
+      alertEl.style.display="none";
+    }
+  }else{
+    alertEl.style.display="none";
+  }
+
+  const labels=proj.axis.map(frDate);
+  const datasets=proj.series.map(s=>({
+    label:s.label,
+    data:s.values,
+    borderColor:s.color,
+    backgroundColor:s.color,
+    borderWidth:s.dashed?2.5:2,
+    borderDash:s.dashed?[6,4]:[],
+    // point rouge visible uniquement là où la valeur est négative (prévisionnel à découvert)
+    pointRadius:s.values.map(v=>v<0?4:0),
+    pointBackgroundColor:s.values.map(v=>v<0?"#ff6b6b":s.color),
+    pointBorderColor:s.values.map(v=>v<0?"#ff6b6b":"transparent"),
+    pointHoverRadius:4,
+    cubicInterpolationMode:"monotone",  // lissage doux sans dépasser les soldes réels entre deux points
+    fill:false,
+    stepped:false
+  }));
+
+  // plugin local : barre verticale à la date de franchissement des 120 000 €
+  const thresholdLine={
+    id:"thresholdLine",
+    afterDatasetsDraw(chart){
+      if(crossIdx<0)return;
+      const{ctx:c,chartArea,scales}=chart;
+      const x=scales.x.getPixelForValue(crossIdx);
+      if(x==null)return;
+      c.save();
+      c.beginPath();
+      c.setLineDash([5,4]);
+      c.lineWidth=1.5;
+      c.strokeStyle="#f4c95d";
+      c.moveTo(x,chartArea.top);
+      c.lineTo(x,chartArea.bottom);
+      c.stroke();
+      // étiquette "120 000 €" en haut de la barre
+      c.setLineDash([]);
+      c.fillStyle="#f4c95d";
+      c.font="600 10px ui-monospace, monospace";
+      c.textAlign = x>chartArea.right-70 ? "right" : "left";
+      const tx = x>chartArea.right-70 ? x-5 : x+5;
+      c.fillText("⚠ 120 000 €", tx, chartArea.top+11);
+      c.restore();
+    }
+  };
+
+  if(projChart)projChart.destroy();
+  projChart=new Chart(ctx,{
+    type:"line",
+    data:{labels,datasets},
+    plugins:[thresholdLine],
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{intersect:false,mode:"index"},
+      plugins:{
+        legend:{display:true, position:"top", align:"end",
+          labels:{color:"#9aa9b8",font:{size:11},boxWidth:14,boxHeight:2,padding:14,usePointStyle:false}},
+        tooltip:{callbacks:{
+          title:items=>items[0].label,
+          label:c=>`${c.dataset.label} : ${fmt(c.raw)}`
+        }}
+      },
+      scales:{
+        x:{ticks:{color:"#647082",font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"#212b35"}},
+        y:{ticks:{color:"#9aa9b8",callback:v=>v.toLocaleString("fr-FR")+" €",font:{size:10}},
+           grid:{color:c=>c.tick.value===0?"#ff6b6b55":"#212b35"}}
+      }
+    }
+  });
+}
+
+/* ============================================================
+   CRÉDIT HYPOTHÉCAIRE
+   Graphique combiné : capital restant dû (courbe) + capital/intérêts (barres).
+   Horizon réglable de 1 an jusqu'à la fin du crédit.
+   ============================================================ */
+/* ============================================================
+   RÉPARTITION DES DÉPENSES PAR CATÉGORIE
+   Deux graphiques sur une période choisie :
+   - barres horizontales avec les montants affichés
+   - camembert avec les pourcentages affichés
+   Ne comptent que les DÉPENSES (les revenus sont exclus).
+   ============================================================ */
+const REPART_PALETTE=["#5b9bd5","#3dd68c","#f4c95d","#ff6b6b","#a78bfa","#6ee7b7","#fb923c","#38bdf8",
+  "#f472b6","#facc15","#34d399","#c084fc","#fca5a5","#60a5fa","#fdba74","#4ade80","#e879f9","#22d3ee"];
+
+// Détermine la période courante (depuis les champs date, ou depuis le préréglage actif)
+function repartPeriode(){
+  if(repDuIso && repAuIso) return {du:repDuIso, au:repAuIso};
+  const au=todayISO();
+  if(repPreset==="ytd"){
+    return {du:au.slice(0,4)+"-01-01", au};
+  }
+  const d=new Date(au+"T00:00:00Z");
+  d.setUTCDate(d.getUTCDate()-Number(repPreset));
+  return {du:d.toISOString().slice(0,10), au};
+}
+// Agrège les dépenses par catégorie sur la période
+function repartData(){
+  const {du,au}=repartPeriode();
+  const exclVir=$("#repExclVir")?.checked;
+  const exclCred=$("#repExclCred")?.checked;
+  // "lié au crédit" = échéance de l'échéancier OU transaction rangée dans une catégorie de crédit
+  // (couvre les remboursements anticipés de capital, qui ne sont pas des dépenses de consommation)
+  const estCredit=t=>t.credit_ech!=null || /^cr[ée]dits?$/i.test((t.categorie||"").trim());
+  const sommes=new Map();
+  for(const t of state.transactions){
+    if(t.type!=="depense")continue;               // dépenses uniquement
+    if(t.date<du || t.date>au)continue;           // dans la période
+    if(exclVir && t.virement_id)continue;         // virements internes exclus
+    if(exclCred && estCredit(t))continue;         // crédit exclu (échéances + remboursements)
+    const acc=state.comptes.find(c=>c.id===t.compte_id);
+    const montant=toEur(t.montant, acc?.devise||"EUR");   // tout converti en euros
+    const cat=t.categorie || "Sans catégorie";
+    sommes.set(cat,(sommes.get(cat)||0)+montant);
+  }
+  // tri décroissant par montant
+  const rows=[...sommes.entries()].map(([cat,montant])=>({cat,montant}))
+    .sort((a,b)=>b.montant-a.montant);
+  const total=rows.reduce((s,r)=>s+r.montant,0);
+  return {rows,total,du,au};
+}
+
+// Plugin : écrit le montant au bout de chaque barre
+const barValuePlugin={
+  id:"barValue",
+  afterDatasetsDraw(chart){
+    const{ctx}=chart;
+    const meta=chart.getDatasetMeta(0);
+    ctx.save();
+    ctx.font="600 11px ui-monospace, monospace";
+    ctx.fillStyle="#e6edf3";
+    ctx.textBaseline="middle";
+    meta.data.forEach((bar,i)=>{
+      const v=chart.data.datasets[0].data[i];
+      if(v==null)return;
+      const txt=fmt(v);
+      const x=bar.x+6, y=bar.y;
+      // si l'étiquette dépasse à droite, on l'écrit à l'intérieur de la barre
+      if(x+ctx.measureText(txt).width > chart.chartArea.right){
+        ctx.textAlign="right"; ctx.fillStyle="#0d1117";
+        ctx.fillText(txt, bar.x-6, y);
+      }else{
+        ctx.textAlign="left"; ctx.fillStyle="#e6edf3";
+        ctx.fillText(txt, x, y);
+      }
+    });
+    ctx.restore();
+  }
+};
+// Plugin : écrit le pourcentage au centre de chaque part
+const piePercentPlugin={
+  id:"piePercent",
+  afterDatasetsDraw(chart){
+    const{ctx}=chart;
+    const meta=chart.getDatasetMeta(0);
+    const data=chart.data.datasets[0].data;
+    const total=data.reduce((s,v)=>s+v,0);
+    if(!total)return;
+    ctx.save();
+    ctx.font="600 11px ui-monospace, monospace";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    meta.data.forEach((arc,i)=>{
+      const pct=data[i]/total*100;
+      if(pct<4)return;                       // trop petit : on n'écrit rien (illisible)
+      const pos=arc.tooltipPosition();
+      ctx.fillStyle="#0d1117";
+      ctx.fillText(pct.toFixed(1)+" %", pos.x, pos.y);
+    });
+    ctx.restore();
+  }
+};
+
+function renderRepartition(){
+  const {rows,total,du,au}=repartData();
+  // champs de date synchronisés avec la période effective
+  if($("#repDu")) $("#repDu").value=du;
+  if($("#repAu")) $("#repAu").value=au;
+  $("#repTotal").innerHTML = total
+    ? `Total des dépenses : <strong>${fmt(total)}</strong> · ${rows.length} catégorie${rows.length>1?'s':''}`
+    : `<span style="color:var(--ink-faint)">Aucune dépense sur la période</span>`;
+
+  const labels=rows.map(r=>r.cat);
+  const values=rows.map(r=>r.montant);
+  const colors=rows.map((_,i)=>REPART_PALETTE[i%REPART_PALETTE.length]);
+
+  // --- Barres horizontales, avec les montants écrits ---
+  if(repBarChart)repBarChart.destroy();
+  repBarChart=new Chart($("#repBar"),{
+    type:"bar",
+    data:{labels,datasets:[{data:values,backgroundColor:colors,borderRadius:3,barThickness:"flex",maxBarThickness:26}]},
+    plugins:[barValuePlugin],
+    options:{
+      indexAxis:"y",                       // barres horizontales : les noms de catégories restent lisibles
+      responsive:true, maintainAspectRatio:false,
+      layout:{padding:{right:70}},         // place pour les montants au bout des barres
+      plugins:{
+        legend:{display:false},
+        title:{display:true,text:"Montants par catégorie",color:"#9aa9b8",font:{size:12}},
+        tooltip:{callbacks:{label:c=>`${fmt(c.raw)} · ${(c.raw/total*100).toFixed(1)} %`}}
+      },
+      scales:{
+        x:{ticks:{color:"#647082",font:{size:9},callback:v=>(v>=1000?(v/1000).toFixed(0)+"k":v)+" €"},grid:{color:"#212b35"}},
+        y:{ticks:{color:"#9aa9b8",font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  // --- Camembert, avec les pourcentages écrits ---
+  if(repPieChart)repPieChart.destroy();
+  repPieChart=new Chart($("#repPie"),{
+    type:"pie",
+    data:{labels,datasets:[{data:values,backgroundColor:colors,borderColor:"#0d1117",borderWidth:1.5}]},
+    plugins:[piePercentPlugin],
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},   // remplacée par une légende HTML (colonnes équilibrées, texte blanc)
+        title:{display:true,text:"Part de chaque catégorie",color:"#9aa9b8",font:{size:12}},
+        tooltip:{callbacks:{label:c=>`${c.label} : ${fmt(c.raw)} (${(c.raw/total*100).toFixed(1)} %)`}}
+      }
+    }
+  });
+
+  // Légende HTML : deux colonnes au nombre d'entrées égal (l'entrée en trop va à gauche).
+  // Le remplissage se fait colonne par colonne, pas ligne par ligne.
+  const leg=$("#repPieLegend");
+  if(!rows.length){ leg.innerHTML=""; return; }
+  const nCols = rows.length>1 ? 2 : 1;
+  const parCol = Math.ceil(rows.length/nCols);
+  const colonnes=[];
+  for(let c=0;c<nCols;c++) colonnes.push(rows.slice(c*parCol,(c+1)*parCol));
+  leg.style.display="grid";
+  leg.style.gridTemplateColumns=`repeat(${nCols},minmax(0,1fr))`;
+  leg.style.columnGap="18px";
+  leg.innerHTML=colonnes.map(col=>`<div>`+col.map(r=>{
+    const i=rows.indexOf(r);
+    const pct=total? (r.montant/total*100).toFixed(1) : "0.0";
+    return `<div class="pl-item" title="${esc(r.cat)} · ${esc(fmt(r.montant))}">
+      <span class="pl-dot" style="background:${REPART_PALETTE[i%REPART_PALETTE.length]}"></span>
+      <span class="pl-name">${esc(r.cat)}</span>
+      <span class="pl-pct">${pct} %</span>
+    </div>`;
+  }).join("")+`</div>`).join("");
+}
+
+/* ============================================================
+   COURS DES DEVISES
+   Section affichant, pour chaque devise suivie, le cours actuel
+   (euros pour 1 unité) et un historique sur 6 mois : un point par jour
+   sur le dernier mois, puis un point par semaine au-delà.
+   L'historique est échantillonné une fois par jour (~30 points)
+   depuis l'API datée fawazahmed0, puis mis en cache dans le fichier.
+   ============================================================ */
+const FX_HIST_SOURCES = (dateIso)=>[
+  `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${dateIso}/v1/currencies/eur.min.json`,
+  `https://${dateIso}.currency-api.pages.dev/v1/currencies/eur.min.json`
+];
+// Dates d'échantillonnage de l'historique des devises.
+// Résolution fine récente + vue d'ensemble : un point par jour sur les 31 derniers
+// jours, puis un point par semaine en remontant jusqu'à 6 mois (~183 jours).
+function fxSampleDates(){
+  const set=new Set();
+  const base=new Date(todayISO()+"T00:00:00Z");
+  // 1) quotidien sur le dernier mois (jours 0 à 30)
+  for(let i=0;i<=30;i++){
+    const d=new Date(base); d.setUTCDate(d.getUTCDate()-i);
+    set.add(d.toISOString().slice(0,10));
+  }
+  // 2) hebdomadaire au-delà, jusqu'à 6 mois
+  for(let i=35;i<=183;i+=7){
+    const d=new Date(base); d.setUTCDate(d.getUTCDate()-i);
+    set.add(d.toISOString().slice(0,10));
+  }
+  return [...set].sort();   // du plus ancien au plus récent
+}
+// récupère la table eur->autres pour une date donnée (ou null)
+async function fetchEurTableAt(dateIso){
+  for(const url of FX_HIST_SOURCES(dateIso)){
+    try{
+      const r=await fetch(url,{cache:"force-cache"});
+      if(!r.ok)continue;
+      const d=await r.json();
+      if(d?.eur && typeof d.eur==="object") return d.eur;
+    }catch(e){/* source suivante */}
+  }
+  return null;
+}
+// construit/complète l'historique des devises suivies
+async function loadFxHistory(){
+  if(fxLoading)return;
+  fxLoading=true;
+  // repartir du cache
+  fxHistory = { ...(state?.meta?.fx_history||{}) };
+  const dates=fxSampleDates();
+  // dates déjà connues (pour au moins une devise) : on évite de refetch
+  const known=new Set();
+  for(const code of fxTracked)
+    (fxHistory[code]||[]).forEach(p=>known.add(p.date));
+  let changed=false;
+  for(const date of dates){
+    // si toutes les devises suivies ont déjà ce point, on saute
+    const manque=fxTracked.some(code=>!(fxHistory[code]||[]).some(p=>p.date===date));
+    if(!manque)continue;
+    const table=await fetchEurTableAt(date);
+    if(!table)continue;
+    for(const code of fxTracked){
+      const parEuro=table[DEVISES[code]?.code];
+      if(typeof parEuro==="number" && parEuro>0){
+        fxHistory[code]=fxHistory[code]||[];
+        if(!fxHistory[code].some(p=>p.date===date)){
+          fxHistory[code].push({date, rate:1/parEuro});  // € pour 1 unité
+          changed=true;
+        }
+      }
+    }
+    renderFx();   // affichage progressif au fil des points reçus
+  }
+  // tri + purge (au-delà de la plus ancienne date échantillonnée) + cache
+  const limite=dates[0];
+  for(const code of Object.keys(fxHistory)){
+    fxHistory[code]=fxHistory[code].filter(p=>p.date>=limite).sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  if(changed && state){ state.meta.fx_history=fxHistory; markDirty(); }
+  fxLoading=false;
+  renderFx();
+}
+
+// Trace un repère vertical à l'endroit survolé, pour lire la date/valeur plus facilement.
+const fxCrosshairPlugin = {
+  id:"fxCrosshair",
+  afterDatasetsDraw(chart){
+    const act=chart.tooltip?._active;
+    if(!act || !act.length) return;
+    const x=act[0].element.x;
+    const {top,bottom}=chart.chartArea;
+    const ctx=chart.ctx;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x,top); ctx.lineTo(x,bottom);
+    ctx.lineWidth=1;
+    ctx.strokeStyle="rgba(154,169,184,.45)";
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+function renderFx(){
+  const sec=$("#fxSection"); if(!sec)return;
+  sec.style.display="block";
+  // menu d'ajout : devises gérées non encore suivies
+  const dispo=Object.keys(DEVISES).filter(c=>c!=="EUR" && !fxTracked.includes(c));
+  const sel=$("#fxAddSelect");
+  sel.innerHTML=dispo.map(c=>`<option value="${c}">${DEVISES[c].nom} (${DEVISES[c].symbole})</option>`).join("");
+  $("#fxAddSelect").parentElement.style.display = dispo.length ? "flex" : "none";
+  $("#fxSub").textContent = ratesDate ? (ratesLive?`taux du jour · ${ratesDate}`:`dernier relevé · ${ratesDate}`) : "";
+
+  const grid=$("#fxGrid");
+  if(!fxTracked.length){
+    grid.innerHTML=`<div class="fx-empty">Aucune devise suivie. Ajoutez-en une avec le menu ci-dessus.</div>`;
+    return;
+  }
+  grid.innerHTML=fxTracked.map(code=>{
+    const d=DEVISES[code];
+    const cur=rates[code];
+    const hist=(fxHistory[code]||[]);
+    // Affichage inversé : on montre combien vaut 1 € dans la devise (unités par euro).
+    // Les taux stockés sont "€ pour 1 unité" ; on prend donc l'inverse (1/taux).
+    const inv = v => v ? 1/v : null;
+    // variation sur la période, exprimée dans le sens "unités par euro"
+    let chg="";
+    if(hist.length>=2){
+      const p=(inv(hist[hist.length-1].rate)/inv(hist[0].rate)-1)*100;
+      chg=`<span class="fx-card-chg ${p>=0?'up':'down'}">${p>=0?'▲':'▼'} ${Math.abs(p).toFixed(1)} % / 6 mois</span>`;
+    }
+    const rateTxt = cur
+      ? `${inv(cur).toLocaleString("fr-FR",{maximumFractionDigits:4})}<span class="unit">${d.symbole} pour 1 €</span>`
+      : `<span style="color:var(--amber);font-size:13px">cours indisponible</span>`;
+    return `<div class="fx-card">
+      <div class="fx-card-top">
+        <span class="fx-card-name">${d.nom} (${d.symbole})</span>
+        <button class="fx-card-rm" data-rm="${code}" title="Ne plus suivre">✕</button>
+      </div>
+      <div class="fx-card-rate">${rateTxt}</div>
+      <div class="fx-card-meta">${hist.length?`${hist.length} points · 6 mois`:'historique en cours de chargement…'} ${chg}</div>
+      <div class="fx-spark"><canvas id="fxc_${code}"></canvas></div>
+    </div>`;
+  }).join("");
+
+  // (re)dessiner les sparklines (en unités par euro)
+  for(const code of fxTracked){
+    const cv=$("#fxc_"+code); if(!cv)continue;
+    if(fxCharts[code]){ fxCharts[code].destroy(); delete fxCharts[code]; }
+    const hist=(fxHistory[code]||[]);
+    if(hist.length<2)continue;
+    const sym=DEVISES[code].symbole;
+    fxCharts[code]=new Chart(cv,{
+      type:"line",
+      data:{labels:hist.map(p=>p.date),
+        datasets:[{data:hist.map(p=>p.rate?1/p.rate:null), borderColor:"#5b9bd5", borderWidth:2,
+          fill:true, backgroundColor:"rgba(91,155,213,.12)", tension:.25,
+          pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:"#5b9bd5",
+          pointHoverBorderColor:"#e8edf2", pointHoverBorderWidth:2, spanGaps:true}]},
+      plugins:[fxCrosshairPlugin],
+      options:{responsive:true, maintainAspectRatio:false,
+        // survol : réagit partout, pas seulement pile sur un point
+        interaction:{mode:"index", intersect:false, axis:"x"},
+        hover:{mode:"index", intersect:false},
+        plugins:{legend:{display:false},
+          tooltip:{
+            intersect:false, mode:"index",
+            backgroundColor:"rgba(20,26,33,.96)", borderColor:"#2d3a47", borderWidth:1,
+            titleColor:"#9aa9b8", bodyColor:"#e8edf2", padding:9, cornerRadius:7,
+            titleFont:{size:11}, bodyFont:{size:13, weight:"600"}, displayColors:false,
+            callbacks:{
+              title:it=>frDate(it[0].label),
+              label:c=>`1 € = ${c.raw.toLocaleString("fr-FR",{maximumFractionDigits:4})} ${sym}`}}},
+        scales:{
+          x:{display:false},
+          y:{ticks:{color:"#647082",font:{size:9},maxTicksLimit:4,
+              callback:v=>v.toLocaleString("fr-FR",{maximumFractionDigits:3})},
+             grid:{color:"#212b35"}}}}
+    });
+  }
+  // boutons "ne plus suivre"
+  grid.querySelectorAll(".fx-card-rm").forEach(b=>b.onclick=()=>{
+    fxTracked=fxTracked.filter(c=>c!==b.dataset.rm);
+    if(state){ state.meta.fx_tracked=[...fxTracked]; markDirty(); }
+    renderFx();
+  });
+}
+
+function renderCredit(){
+  const credits=state.credits||[];
+  $("#creditSection").style.display="block";
+
+  // sélecteur de crédit
+  const sel=$("#creditSelect");
+  sel.innerHTML=credits.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join("");
+  const cr=currentCredit();
+  if(cr) sel.value=cr.id;
+  sel.style.display = credits.length ? "inline-block" : "none";
+
+  // aucun crédit : état vide, on masque le corps
+  if(!cr){
+    $("#creditBody").style.display="none";
+    $("#creditRef").textContent="";
+    $("#creditEmpty").style.display="block";
+    $("#creditEmpty").innerHTML=`<div style="background:var(--panel);border:1px solid var(--line);
+      border-radius:var(--radius);padding:26px;text-align:center;color:var(--ink-faint);font-size:13px">
+      Aucun crédit suivi. Cliquez sur <b style="color:var(--ink-soft)">+ Crédit</b> pour en ajouter un
+      (saisie manuelle ou import d'un échéancier PDF).</div>`;
+    ["btnCreditEdit","btnCreditImport","btnCreditDelete"].forEach(id=>$("#"+id).style.display="none");
+    $("#creditAccount").parentElement.style.display="none";
+    if(creditChart){creditChart.destroy();creditChart=null;}
+    return;
+  }
+  $("#creditEmpty").style.display="none";
+  $("#creditBody").style.display="block";
+  ["btnCreditEdit","btnCreditImport","btnCreditDelete"].forEach(id=>$("#"+id).style.display="inline-block");
+  $("#creditAccount").parentElement.style.display="flex";
+
+  const refTxt=[cr.ref?`n° ${cr.ref}`:null, cr.montant?fmt(cr.montant):null,
+    (cr.taux!=null?`${cr.taux}%`:null), (cr.duree?`${cr.duree} mois`:null)]
+    .filter(Boolean).join(" · ");
+  $("#creditRef").textContent=refTxt;
+
+  // sélecteur de compte payeur (comptes courants)
+  const courants=state.comptes.filter(c=>c.type==="courant");
+  $("#creditAccount").innerHTML=`<option value="">— aucun —</option>`+
+    courants.map(c=>`<option value="${c.id}" ${c.id===cr.compte_id?'selected':''}>${esc(c.nom)}</option>`).join("");
+
+  const ech=cr.echeances;
+  const today=todayISO();
+  // capital restant dû "actuel" = reste de la dernière échéance payée, sinon capital au départ de l'échéancier
+  const paidRows=ech.filter(e=>e.paye);
+  const lastPaid=paidRows.length?paidRows[paidRows.length-1]:null;
+  const resteActuel = lastPaid ? lastPaid.reste : (ech[0].reste + ech[0].capital);
+  const capitalDepart = ech[0].reste + ech[0].capital;
+  const totalRembourse = capitalDepart - resteActuel;
+  // intérêts restants = somme des intérêts des échéances non payées
+  const interetsRestants = ech.filter(e=>!e.paye).reduce((s,e)=>s+e.interet,0);
+  const finDate = ech[ech.length-1].date;
+  // prochaine échéance = première non payée
+  const prochaine = ech.find(e=>!e.paye);
+
+  // cartes récap
+  $("#creditCards").innerHTML=`
+    <div class="credit-card reste"><div class="lbl">Capital restant dû</div>
+      <div class="val">${fmt(resteActuel)}</div>
+      <div class="sub">${ech.filter(e=>!e.paye).length} échéances restantes</div></div>
+    <div class="credit-card rembourse"><div class="lbl">Capital remboursé</div>
+      <div class="val pos">${fmt(totalRembourse)}</div>
+      <div class="sub">depuis le suivi (#${ech[0].n})</div></div>
+    <div class="credit-card interets"><div class="lbl">Intérêts restants</div>
+      <div class="val">${fmt(interetsRestants)}</div>
+      <div class="sub">mensualité ${fmt(cr.mensualite)}</div></div>
+    <div class="credit-card fin"><div class="lbl">Fin du crédit</div>
+      <div class="val" style="font-size:18px">${frDate(finDate)}</div>
+      <div class="sub">${prochaine?`prochaine : ${frDate(prochaine.date)}`:'soldé'}</div></div>`;
+
+  // sélecteur d'horizon : 1, 2, 5 ans, et "fin du crédit"
+  const ranges=[{m:12,l:"1 an"},{m:24,l:"2 ans"},{m:60,l:"5 ans"},{m:null,l:"fin du crédit"}];
+  $("#creditRange").innerHTML=ranges.map(r=>
+    `<span class="chip ${(creditMonths===r.m)?'on':''}" data-m="${r.m===null?'all':r.m}">${r.l}</span>`).join("");
+  $("#creditRange").querySelectorAll(".chip").forEach(chip=>chip.onclick=()=>{
+    creditMonths = chip.dataset.m==="all" ? null : parseInt(chip.dataset.m,10);
+    renderCredit();
+  });
+
+  // données du graphique : à partir de la prochaine échéance (ou la 1re), jusqu'à l'horizon
+  const startIdx = prochaine ? ech.indexOf(prochaine) : 0;
+  let endIdx = ech.length-1;
+  if(creditMonths!=null){
+    const horizon=new Date(today+"T00:00:00Z");horizon.setUTCMonth(horizon.getUTCMonth()+creditMonths);
+    const hIso=horizon.toISOString().slice(0,10);
+    const lim=ech.findIndex((e,i)=>i>=startIdx && e.date>hIso);
+    endIdx = lim>0 ? lim-1 : ech.length-1;
+  }
+  const slice=ech.slice(startIdx, endIdx+1);
+  const labels=slice.map(e=>frDate(e.date));
+  const reste=slice.map(e=>e.reste);
+  // intérêts restants à payer à partir de chaque échéance (somme des intérêts de cette échéance jusqu'à la fin)
+  // calcul cumulatif depuis la fin pour rester exact même quand l'horizon tronque l'affichage
+  const interetRestantParN={};
+  let cumInt=0;
+  for(let i=ech.length-1;i>=0;i--){ cumInt+=ech[i].interet; interetRestantParN[ech[i].n]=cumInt; }
+  const interetsRestantsSerie=slice.map(e=>interetRestantParN[e.n]);
+
+  // Plafond FIXE de l'axe Y : reste à payer total au tout début du suivi (capital + intérêts),
+  // indépendant de l'horizon choisi. Arrondi au palier de 50 000 € supérieur.
+  const yCeil = Math.ceil((ech[0].reste + interetRestantParN[ech[0].n]) / 50000) * 50000;
+
+  if(creditChart)creditChart.destroy();
+  creditChart=new Chart($("#creditChart"),{
+    type:"line",
+    data:{labels,datasets:[
+      // base empilée (dataset 0) : capital restant dû. Bord supérieur = courbe du capital restant.
+      {label:"Capital restant dû", data:reste,
+       borderColor:"#f4c95d", borderWidth:2, pointRadius:0, pointHoverRadius:4,
+       backgroundColor:"rgba(244,201,93,.30)", fill:"origin", tension:.2},
+      // empilé au-dessus (dataset 1) : intérêts restants à payer
+      {label:"Intérêts restants", data:interetsRestantsSerie,
+       borderColor:"rgba(255,107,107,.7)", borderWidth:1, pointRadius:0, pointHoverRadius:4,
+       backgroundColor:"rgba(255,107,107,.28)", fill:"-1", tension:.2},
+    ]},
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      interaction:{intersect:false,mode:"index"},
+      plugins:{
+        legend:{display:true, position:"top", align:"end",
+          labels:{color:"#9aa9b8",font:{size:11},boxWidth:14,boxHeight:10,padding:12,usePointStyle:false}},
+        tooltip:{callbacks:{
+          label:c=>`${c.dataset.label} : ${fmt(c.raw)}`,
+          footer:items=>{
+            const cap=items.find(i=>i.datasetIndex===0)?.raw||0;
+            const int=items.find(i=>i.datasetIndex===1)?.raw||0;
+            return `Reste à payer : ${fmt(cap+int)}`;
+          }
+        }}
+      },
+      scales:{
+        x:{ticks:{color:"#647082",font:{size:9},maxRotation:0,autoSkip:true,maxTicksLimit:8},grid:{color:"#212b35"}},
+        y:{stacked:true, min:0, max:yCeil, ticks:{color:"#9aa9b8",callback:v=>(v/1000).toFixed(0)+"k €",font:{size:10}},
+          grid:{color:"#212b35"}, title:{display:true,text:"Reste à payer (capital + intérêts)",color:"#9aa9b8",font:{size:10}}}
+      }
+    }
+  });
+
+  // liste : la dernière échéance payée (décochable) + les prochaines à payer
+  const paidList=ech.filter(e=>e.paye);
+  const lastPaidEch=paidList.length?paidList[paidList.length-1]:null;
+  const upcoming = ech.filter(e=>!e.paye).slice(0,6);
+  const items = (lastPaidEch?[lastPaidEch]:[]).concat(upcoming);
+  $("#creditNext").innerHTML=`<h3>Échéances</h3>`+
+    (items.length? items.map(e=>`
+      <div class="credit-ech ${e.paye?'paid':''}" data-n="${e.n}">
+        <input type="checkbox" class="credit-pay" data-n="${e.n}" ${e.paye?'checked':''}>
+        <span class="ce-date">${frDate(e.date)}</span>
+        <span class="ce-amt"><span class="cap">${fmt(e.capital)}</span> <span class="int">+${fmt(e.interet)} int.</span></span>
+      </div>`).join("")
+    : `<div style="color:var(--ink-faint);font-size:13px">Crédit soldé 🎉</div>`)
+    + (cr.compte_id
+        ? `<p class="hint" style="margin-top:10px">Les échéances à venir apparaissent aussi dans les transactions du compte payeur ; le pointage est synchronisé dans les deux sens.</p>`
+        : `<p class="hint" style="margin-top:10px" >Choisissez un compte « Payé depuis » pour voir les échéances dans ses transactions à venir.</p>`);
+  $("#creditNext").querySelectorAll(".credit-pay").forEach(cb=>cb.onchange=()=>{
+    const n=parseInt(cb.dataset.n,10);
+    if(cb.checked) markEcheancePaid(cr.id, n);
+    else unmarkEcheancePaid(cr.id, n);
+  });
+}
+
+// Marque une échéance comme payée (et toutes les précédentes), enregistre la mensualité
+// sur le compte lié si défini, puis recalcule.
+/* ============================================================
+   SYNCHRONISATION CRÉDIT <-> COMPTE
+   Les échéances (payées ET à venir, dans un horizon) sont matérialisées
+   comme transactions sur le compte payeur, liées par credit_ech.
+   - payée dans l'échéancier  <-> transaction pointée
+   - à venir                  <-> transaction non pointée (visible au prévisionnel)
+   Le pointage peut se faire indifféremment depuis le compte ou l'échéancier.
+   ============================================================ */
+const CREDIT_HORIZON_MOIS=12;   // les échéances à venir sont inscrites jusqu'à 12 mois
+// Synchronise les transactions d'échéance de TOUS les crédits.
+// Chaque transaction porte credit_id (quel crédit) et credit_ech (quelle échéance).
+function syncCreditTransactions(){
+  const credits=state.credits||[];
+  const idsValides=new Set(credits.map(c=>c.id));
+  // purge : transactions rattachées à un crédit qui n'existe plus
+  state.transactions=state.transactions.filter(
+    t=>t.credit_ech==null || idsValides.has(t.credit_id));
+
+  const h=new Date(todayISO()+"T00:00:00Z");
+  h.setUTCMonth(h.getUTCMonth()+CREDIT_HORIZON_MOIS);
+  const hIso=h.toISOString().slice(0,10);
+
+  for(const cr of credits){
+    // pas de compte payeur : on retire les transactions de CE crédit
+    if(!cr.compte_id){
+      state.transactions=state.transactions.filter(
+        t=>t.credit_ech==null || t.credit_id!==cr.id);
+      continue;
+    }
+    const byN=new Map(state.transactions
+      .filter(t=>t.credit_ech!=null && t.credit_id===cr.id)
+      .map(t=>[t.credit_ech,t]));
+    const garder=new Set();
+    for(const e of (cr.echeances||[])){
+      // on matérialise : toutes les échéances payées, + les non payées jusqu'à l'horizon
+      if(!(e.paye || e.date<=hIso)) continue;
+      garder.add(e.n);
+      const lib=`${cr.nom} · éch. ${e.n}`;
+      const ex=byN.get(e.n);
+      if(ex){
+        ex.compte_id=cr.compte_id; ex.date=e.date; ex.montant=cr.mensualite;
+        ex.pointe=e.paye; ex.libelle=lib; ex.categorie="Crédit"; ex.type="depense";
+      }else{
+        state.transactions.push({
+          id:uid(), compte_id:cr.compte_id, date:e.date, montant:cr.mensualite,
+          libelle:lib, categorie:"Crédit", type:"depense",
+          pointe:e.paye, recur_id:null, credit_id:cr.id, credit_ech:e.n
+        });
+      }
+    }
+    // retirer les échéances de CE crédit sorties du périmètre
+    state.transactions=state.transactions.filter(
+      t=>t.credit_ech==null || t.credit_id!==cr.id || garder.has(t.credit_ech));
+  }
+}
+// Retrouve le crédit d'une transaction d'échéance.
+function creditOf(t){ return (state.credits||[]).find(c=>c.id===t.credit_id) || null; }
+
+// Pointage depuis l'ÉCHÉANCIER : marque l'échéance n payée (et les précédentes).
+function markEcheancePaid(creditId, n){
+  const cr=(state.credits||[]).find(c=>c.id===creditId);
+  if(!cr || !cr.echeances.find(e=>e.n===n))return;
+  for(const e of cr.echeances){ if(e.n<=n) e.paye=true; }
+  syncCreditTransactions();
+  markDirty(); render();
+  toast(`Échéance ${n} marquée payée`);
+}
+// Dépointage : l'échéance n et les suivantes redeviennent à payer.
+function unmarkEcheancePaid(creditId, n){
+  const cr=(state.credits||[]).find(c=>c.id===creditId);
+  if(!cr)return;
+  for(const e of cr.echeances){ if(e.n>=n) e.paye=false; }
+  syncCreditTransactions();
+  markDirty(); render();
+}
+// Pointage depuis le COMPTE : la case d'une transaction d'échéance a été (dé)cochée.
+function setCreditEcheanceFromTx(creditId, n, pointe){
+  if(pointe) markEcheancePaid(creditId, n);
+  else unmarkEcheancePaid(creditId, n);
+}
+
+/* ---- Ajustement du crédit ---- */
+// Marque payées toutes les échéances jusqu'à n inclus, et non payées au-delà.
+function setLastPaidEcheance(n){
+  const cr=currentCredit(); if(!cr)return;
+  cr.echeances.forEach(e=>{e.paye = e.n<=n;});
+  syncCreditTransactions();
+  markDirty();render();
+}
+// Ajuste d'après un capital restant cible : trouve l'échéance dont "reste" en est le plus proche.
+function setResteCapital(montant){
+  const cr=currentCredit(); if(!cr||!cr.echeances.length)return;
+  let best=cr.echeances[0], bestDiff=Infinity;
+  for(const e of cr.echeances){
+    const diff=Math.abs(e.reste-montant);
+    if(diff<bestDiff){bestDiff=diff;best=e;}
+  }
+  setLastPaidEcheance(best.n);
+  toast(`Aligné sur l'échéance ${best.n} (reste ${fmt(best.reste)})`);
+}
+
+/* ---- Création / suppression de crédits ---- */
+// Calcule un échéancier d'amortissement classique (mensualités constantes).
+function genererEcheancier(montant, dureeMois, tauxAnnuel, dateDebut){
+  const r = tauxAnnuel/100/12;
+  // mensualité constante ; si taux nul, simple division
+  const M = r>0 ? montant*r/(1-Math.pow(1+r,-dureeMois)) : montant/dureeMois;
+  const rows=[];
+  let solde=montant;
+  const d0=new Date(dateDebut+"T00:00:00Z");
+  const jour=d0.getUTCDate();
+  for(let n=1;n<=dureeMois;n++){
+    const interet = solde*r;
+    let capital = M - interet;
+    if(n===dureeMois) capital = solde;         // dernière échéance : solde le reste exactement
+    solde = Math.max(0, solde - capital);
+    // date de l'échéance n : dateDebut + (n-1) mois, sans débordement de fin de mois
+    let y=d0.getUTCFullYear(), mo=d0.getUTCMonth()+(n-1);
+    y+=Math.floor(mo/12); mo=((mo%12)+12)%12;
+    const dernier=new Date(Date.UTC(y,mo+1,0)).getUTCDate();
+    const iso=new Date(Date.UTC(y,mo,Math.min(jour,dernier))).toISOString().slice(0,10);
+    rows.push({n, date:iso,
+      capital:Math.round(capital*100)/100,
+      interet:Math.round(interet*100)/100,
+      reste:Math.round(solde*100)/100,
+      paye:false});
+  }
+  return {mensualite: Math.round(M*100)/100, echeances: rows};
+}
+function addCredit(cr){
+  if(!Array.isArray(state.credits)) state.credits=[];
+  state.credits.push(cr);
+  selectedCreditId=cr.id;
+  syncCreditTransactions();
+  markDirty(); render();
+}
+function deleteCredit(creditId){
+  const cr=(state.credits||[]).find(c=>c.id===creditId);
+  if(!cr)return;
+  const nTx=state.transactions.filter(t=>t.credit_id===creditId).length;
+  let msg=`Supprimer le crédit « ${cr.nom} » ?`;
+  if(nTx) msg+=`\n\n${nTx} transaction(s) d'échéance seront retirées du compte payeur.`;
+  msg+=`\n\nCette action est irréversible.`;
+  if(!confirm(msg))return;
+  state.transactions=state.transactions.filter(t=>t.credit_id!==creditId);
+  state.credits=state.credits.filter(c=>c.id!==creditId);
+  if(selectedCreditId===creditId) selectedCreditId=state.credits[0]?.id||null;
+  syncCreditTransactions();
+  markDirty(); render();
+  toast(`Crédit « ${cr.nom} » supprimé`);
+}
+
+/* ---- Import d'un échéancier PDF ---- */
+// Charge PDF.js à la demande (évite une dépendance réseau au démarrage).
+let pdfjsLoading=null;
+function loadPdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfjsLoading) return pdfjsLoading;
+  pdfjsLoading=new Promise((resolve,reject)=>{
+    import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.mjs")
+      .then(mod=>{
+        mod.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.mjs";
+        window.pdfjsLib=mod; resolve(mod);
+      })
+      .catch(reject);
+  });
+  return pdfjsLoading;
+}
+async function extractPdfText(file){
+  const lib=await loadPdfJs();
+  const buf=await file.arrayBuffer();
+  const pdf=await lib.getDocument({data:buf}).promise;
+  let text="";
+  for(let p=1;p<=pdf.numPages;p++){
+    const page=await pdf.getPage(p);
+    const content=await page.getTextContent();
+    // regrouper les items par ligne approximative (selon la position verticale)
+    const lines={};
+    for(const it of content.items){
+      const y=Math.round(it.transform[5]);
+      (lines[y]=lines[y]||[]).push(it.str);
+    }
+    const ys=Object.keys(lines).map(Number).sort((a,b)=>b-a);
+    for(const y of ys) text+=lines[y].join(" ")+"\n";
+  }
+  return text;
+}
+function parseEuroAmount(s){
+  // "€318,249.41" / "318,249.41" -> 318249.41
+  return parseFloat(String(s).replace(/[€\s]/g,"").replace(/,/g,""));
+}
+function parseAmortPdf(text){
+  const meta={}; let m;
+  if(m=text.match(/Mortgage Agreement:\s*([^\n]+)/i)) meta.ref=m[1].trim();
+  if(m=text.match(/Credit amount:\s*€?([\d.,]+)/i)) meta.montant=parseEuroAmount(m[1]);
+  if(m=text.match(/Duration:\s*(\d+)\s*months/i)) meta.duree=parseInt(m[1],10);
+  if(m=text.match(/Borrowing rate:\s*([\d.,]+)\s*%/i)) meta.taux=parseFloat(m[1].replace(",","."));
+  const rows=[];
+  const re=/^(\d+)\s+(\d{4}-\d{2}-\d{2})\s+€?([\d.,]+)\s+€?([\d.,]+)\s+€?([\d.,]+)\s+€?([\d.,]+)\s*$/;
+  for(const line of text.split("\n")){
+    const r=line.trim().match(re);
+    if(r) rows.push({n:parseInt(r[1],10),date:r[2],
+      mensualite:parseEuroAmount(r[3]),capital:parseEuroAmount(r[4]),
+      interet:parseEuroAmount(r[5]),reste:parseEuroAmount(r[6])});
+  }
+  return {meta,rows};
+}
+// Applique un échéancier importé au crédit courant, en conservant les échéances déjà payées.
+function applyImportedSchedule(parsed){
+  const cr=currentCredit();
+  if(!cr)return;
+  // IMPORTANT : on conserve les échéances payées par DATE, pas par numéro.
+  // Un nouvel échéancier peut être renuméroté (ex. reprise à 1), auquel cas
+  // faire correspondre les numéros marquerait des échéances futures comme payées.
+  const paidDates=new Set(cr.echeances.filter(e=>e.paye).map(e=>e.date));
+  const mensualite = parsed.rows.length ? parsed.rows[0].mensualite : (parsed.meta.mensualite||0);
+  const today=todayISO();
+  cr.ref       = parsed.meta.ref ?? cr.ref;
+  cr.montant   = parsed.meta.montant ?? cr.montant;
+  cr.duree     = parsed.meta.duree ?? parsed.rows.length;
+  cr.taux      = parsed.meta.taux ?? cr.taux;
+  cr.mensualite= mensualite;
+  cr.echeances = parsed.rows.map(r=>({n:r.n,date:r.date,capital:r.capital,interet:r.interet,reste:r.reste,
+    // payée si cette même date était déjà pointée ; jamais une échéance future
+    paye: paidDates.has(r.date) && r.date<=today}));
+  syncCreditTransactions();
+  markDirty();render();
+}
+
+// Interprète une saisie de montant : "100" (exact), "50-80" (intervalle),
+// ">100", ">=100", "<50", "<=50". Renvoie une fonction test(|montant|) ou null
+// si la saisie n'est pas une expression de montant (donc à traiter comme texte).
+function parseAmountQuery(raw){
+  const s=raw.trim().replace(/\s+/g,"").replace(",",".");
+  if(!s)return null;
+  const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n;};
+  let m;
+  // intervalle a-b
+  if((m=s.match(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/))){
+    const a=num(m[1]),b=num(m[2]); if(a===null||b===null)return null;
+    const lo=Math.min(a,b),hi=Math.max(a,b);
+    return v=>v>=lo-1e-9 && v<=hi+1e-9;
+  }
+  // opérateurs > >= < <=
+  if((m=s.match(/^(>=|<=|>|<)(\d+(?:\.\d+)?)$/))){
+    const n=num(m[2]); if(n===null)return null;
+    const op=m[1];
+    if(op===">") return v=>v>n+1e-9;
+    if(op===">=")return v=>v>=n-1e-9;
+    if(op==="<") return v=>v<n-1e-9;
+    if(op==="<=")return v=>v<=n+1e-9;
+  }
+  // montant exact (nombre seul)
+  if(/^\d+(?:\.\d+)?$/.test(s)){
+    const n=num(s); if(n===null)return null;
+    return v=>Math.abs(v-n)<0.005;   // égalité au centime près
+  }
+  return null;  // pas une expression de montant
+}
+// Une transaction correspond-elle à la requête ? (montant OU intitulé)
+function txMatches(t, query){
+  const q=(query||"").trim();
+  if(!q)return true;
+  const amt=parseAmountQuery(q);
+  if(amt) return amt(Math.abs(t.montant));
+  return (t.libelle||"").toLowerCase().includes(q.toLowerCase());
+}
+
+function renderDetail(){
+  if(!selectedAccountId || !state.comptes.find(c=>c.id===selectedAccountId)){
+    selectedAccountId = state.comptes[0]?.id || null;
+  }
+  const acc=state.comptes.find(c=>c.id===selectedAccountId);
+  if(!acc){$("#detail").style.display="none";return;}
+  $("#detail").style.display="block";
+  $("#detailTitle").textContent=acc.nom;
+  $("#detailTitle").style.cursor="pointer";
+  $("#detailTitle").title="Cliquer pour modifier le compte";
+  $("#detailTitle").onclick=()=>openAccModal(acc.id);
+  const suitPrev=!!acc.previsionnel;
+
+  const b=balances(acc.id);
+  const dev=acc.devise||"EUR";
+  const isForeign = dev!=="EUR" && DEVISES[dev];
+  // pour une devise étrangère : valeur principale dans la devise, équivalent euros en petit devant
+  const mainVal=v=> fmtCur(v,dev);
+  const preEur=v=> isForeign && rates[dev] ? `<span style="font-size:12px;color:var(--ink-faint);font-weight:400;letter-spacing:0;margin-right:6px">(${fmt(toEur(v,dev))})</span>` : "";
+  const horizonLbl = horizonDate ? `au ${frDate(horizonDate)}` : "toutes échéances";
+  const balHtml=suitPrev
+    ? `<div class="b"><span class="l">Solde actuel</span><span class="v ${b.actuel<0?'neg':'pos'}">${preEur(b.actuel)}${mainVal(b.actuel)}</span></div>
+       <div class="b"><span class="l">Prévisionnel ${horizonLbl}</span><span class="v ${b.prev<0?'neg':''}" style="color:var(--amber)">${preEur(b.prev)}${mainVal(b.prev)}</span></div>`
+    : `<div class="b"><span class="l">Solde</span><span class="v pos">${preEur(b.actuel)}${mainVal(b.actuel)}</span></div>`;
+  $("#detailBalances").innerHTML=balHtml;
+
+  const today=todayISO();
+  const allTxs=state.transactions.filter(t=>t.compte_id===acc.id)
+    .sort((a,b)=>b.date.localeCompare(a.date)||0);
+  const body=$("#txBody");
+  if(!allTxs.length){
+    body.innerHTML=`<tr><td colspan="6"><div class="empty">Aucune transaction.<br>
+      <button class="primary tiny" onclick="document.getElementById('btnAddTx').click()">Ajouter la première</button></div></td></tr>`;
+    $("#txSearchInfo")?.remove();
+    return;
+  }
+
+  // --- Recherche d'opérations (intitulé ou montant) dans le compte affiché ---
+  // La barre de recherche reflète l'état courant.
+  const si=$("#txSearchInput"); if(si && si.value!==txQuery) si.value=txQuery;
+  $("#txSearchClear").style.display = txQuery ? "block" : "none";
+  $("#txSearchInfo")?.remove();
+  if(txQuery.trim()){
+    const results=allTxs.filter(t=>txMatches(t, txQuery));
+    // bandeau d'information + résultats
+    const info=document.createElement("div");
+    info.className="tx-search-info"; info.id="txSearchInfo";
+    info.textContent = results.length
+      ? `${results.length} résultat(s) pour « ${txQuery.trim()} »`
+      : `Aucun résultat pour « ${txQuery.trim()} »`;
+    $("#txSearch").after(info);
+    const col4=$("#txCol4"); if(col4) col4.textContent="Compte";
+    body.innerHTML = results.map(t=>{
+      const v=signed(t);
+      const rec=t.recur_id?`<span class="recur-badge">⟳</span>`:"";
+      const vir=t.virement_id?`<span class="recur-badge">⇄</span>`:"";
+      const cre=t.credit_ech!=null?`<span class="recur-badge">crédit</span>`:"";
+      const etat=t.pointe?`<span style="color:var(--green)">●</span>`:`<span style="color:var(--ink-faint)">○</span>`;
+      const montantTxt=(v>=0?'+':'−')+fmtCur(Math.abs(t.montant),dev).replace('−','');
+      return `<tr class="${t.pointe?'cleared':'pending'}">
+        <td style="width:34px">${etat}</td>
+        <td class="date"><button class="date-link" data-jour="${t.date}" title="Voir toutes les opérations de ce jour">${frDate(t.date)}</button></td>
+        <td>${esc(t.libelle)||"<span style='color:var(--ink-faint)'>—</span>"}${rec}${vir}${cre}</td>
+        <td>${esc(acc.nom)}</td>
+        <td class="num ${v>=0?'pos':'neg'}">${montantTxt}</td>
+        <td class="num" style="white-space:nowrap">
+          <button class="tiny ghost tx-edit" data-id="${t.id}" title="Modifier">✎</button>
+          <button class="tiny danger ghost tx-del" data-id="${t.id}" title="Supprimer">✕</button>
+        </td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="6"><div class="empty" style="padding:24px">Aucune opération ne correspond.</div></td></tr>`;
+    // listeners sur les résultats
+    body.querySelectorAll(".date-link").forEach(b=>b.onclick=()=>openJour(acc.id,b.dataset.jour));
+    body.querySelectorAll(".tx-edit").forEach(b=>b.onclick=()=>openTxModal(b.dataset.id));
+    body.querySelectorAll(".tx-del").forEach(b=>b.onclick=()=>deleteTx(b.dataset.id));
+    return;
+  }
+
+  // (hors recherche) rétablir l'en-tête de la 4e colonne
+  const col4n=$("#txCol4"); if(col4n) col4n.textContent="Catégorie";
+  // Limite d'affichage : au-delà de MAX_TX_DISPLAY, on ne montre que la fenêtre -30j/+30j autour d'aujourd'hui.
+  const MAX_TX_DISPLAY=40;
+  let txs=allTxs, windowed=false, hiIso=null;
+  if(allTxs.length>MAX_TX_DISPLAY){
+    const d=new Date(today+"T00:00:00Z");
+    const lo=new Date(d); lo.setUTCDate(lo.getUTCDate()-30);
+    const hi=new Date(d); hi.setUTCDate(hi.getUTCDate()+30);
+    const loIso=lo.toISOString().slice(0,10); hiIso=hi.toISOString().slice(0,10);
+    txs=allTxs.filter(t=>t.date>=loIso && t.date<=hiIso);
+    windowed=true;
+  }
+  // Opérations UNIQUES (non récurrentes) à venir, programmées au-delà de la fenêtre affichée :
+  // sinon elles resteraient invisibles jusqu'à ce que leur date approche.
+  const horsFenetre = windowed
+    ? allTxs.filter(t=>!t.pointe && !t.recur_id && t.date>hiIso)
+            .sort((a,b)=>a.date.localeCompare(b.date))
+    : [];
+  const noticeRow = windowed
+    ? `<tr><td colspan="6" style="background:var(--panel-2);color:var(--ink-soft);font-size:12px;padding:8px 12px">
+        ${allTxs.length} transactions au total · affichage limité à la période du ${frDate(txs.length?txs[txs.length-1].date:today)} au ${frDate(txs.length?txs[0].date:today)} (±30 j).
+        <span style="color:var(--ink-faint)">Tout l'historique liquidé est accessible via « Historique ».</span>
+      </td></tr>`
+    : "";
+  if(windowed && !txs.length){
+    body.innerHTML=`<tr><td colspan="6" style="background:var(--panel-2);color:var(--ink-soft);font-size:12px;padding:10px 12px">
+      ${allTxs.length} transactions, aucune dans la période ±30 j autour d'aujourd'hui.
+      <span style="color:var(--ink-faint)">Consultez « Historique » pour les transactions liquidées.</span></td></tr>`;
+    return;
+  }
+  // rendu d'une ligne de transaction (réutilisé pour la liste et le bloc "hors fenêtre")
+  const rowHtml=t=>{
+    const v=signed(t);
+    const rec=t.recur_id?`<span class="recur-badge">⟳ récur.</span>`:"";
+    const future=(!t.pointe && t.date>today)?" future":"";
+    const montantTxt=(v>=0?'+':'−')+fmtCur(Math.abs(t.montant),dev).replace('−','');
+    return `<tr class="${t.pointe?'cleared':'pending'}${future}">
+      <td><input type="checkbox" class="checkbox tx-check" data-id="${t.id}" ${t.pointe?'checked':''}></td>
+      <td class="date"><button class="date-link" data-jour="${t.date}" title="Voir toutes les opérations de ce jour">${frDate(t.date)}</button></td>
+      <td>${esc(t.libelle)||"<span style='color:var(--ink-faint)'>—</span>"}${rec}</td>
+      <td>${t.categorie?`<span class="cat-tag">${esc(t.categorie)}</span>`:""}</td>
+      <td class="num ${v>=0?'pos':'neg'}">${montantTxt}</td>
+      <td class="num" style="white-space:nowrap">
+        <button class="tiny ghost tx-edit" data-id="${t.id}" title="Modifier">✎</button>
+        <button class="tiny danger ghost tx-del" data-id="${t.id}" title="Supprimer">✕</button>
+      </td>
+    </tr>`;
+  };
+  // bloc dépliable des opérations uniques programmées au-delà de la fenêtre
+  let horsFenetreRows="";
+  if(horsFenetre.length){
+    const total=horsFenetre.reduce((s,t)=>s+signed(t),0);
+    const totalTxt=(total>=0?'+':'−')+fmtCur(Math.abs(total),dev).replace('−','');
+    horsFenetreRows=`<tr class="hf-toggle-row"><td colspan="6" style="padding:0">
+      <button id="hfToggle" class="hf-toggle">
+        <span class="hf-caret">▸</span>
+        ${horsFenetre.length} opération(s) programmée(s) au-delà de la période
+        <span class="hf-total ${total>=0?'pos':'neg'}">${totalTxt}</span>
+      </button></td></tr>` +
+      horsFenetre.map(t=>rowHtml(t).replace('<tr class="','<tr class="hf-item ')).join("");
+  }
+  body.innerHTML=noticeRow + horsFenetreRows + txs.map(rowHtml).join("");
+  // repli/dépli du bloc hors fenêtre
+  const hfToggle=$("#hfToggle");
+  if(hfToggle){
+    hfToggle.onclick=()=>{
+      const open=hfToggle.classList.toggle("open");
+      hfToggle.querySelector(".hf-caret").textContent = open?"▾":"▸";
+      document.querySelectorAll("#txBody .hf-item").forEach(el=>el.style.display = open?"table-row":"none");
+    };
+  }
+  body.querySelectorAll(".date-link").forEach(btn=>btn.onclick=()=>{
+    openJour(acc.id, btn.dataset.jour);
+  });
+  body.querySelectorAll(".tx-check").forEach(cb=>cb.onchange=()=>{
+    const t=state.transactions.find(x=>x.id===cb.dataset.id);
+    // transaction issue du crédit : on répercute sur l'échéancier (qui resynchronise tout)
+    if(t.credit_ech!=null){
+      setCreditEcheanceFromTx(t.credit_id, t.credit_ech, cb.checked);
+      return;
+    }
+    t.pointe=cb.checked;
+    // un virement : on pointe les deux côtés ensemble
+    if(t.virement_id){
+      state.transactions.forEach(x=>{if(x.virement_id===t.virement_id)x.pointe=cb.checked;});
+    }
+    markDirty();render();
+  });
+  body.querySelectorAll(".tx-edit").forEach(btn=>btn.onclick=()=>openTxModal(btn.dataset.id));
+  body.querySelectorAll(".tx-del").forEach(btn=>btn.onclick=()=>deleteTx(btn.dataset.id));
+}
+// Supprime une transaction (gère virements liés, échéances de crédit et occurrences de récurrence).
+function deleteTx(id){
+  const t=state.transactions.find(x=>x.id===id);
+  if(!t)return;
+  if(t.credit_ech!=null){
+    toast("Échéance de crédit : gérez-la depuis la section Crédit hypothécaire",true);
+    return;
+  }
+  if(t.virement_id){
+    if(!confirm("Supprimer ce virement ? Les deux écritures (débit et crédit) seront supprimées."))return;
+    state.transactions=state.transactions.filter(x=>x.virement_id!==t.virement_id);
+    markDirty();render();return;
+  }
+  if(t.recur_id && !confirm("Supprimer cette occurrence ? (la règle de récurrence est conservée)"))return;
+  state.transactions=state.transactions.filter(x=>x.id!==id);markDirty();render();
+}
+function frDate(iso){const[y,m,d]=iso.split("-");return `${d}/${m}/${y.slice(2)}`;}
+
+/* ---- Recherche globale : opérations de TOUS les comptes ---- */
+let gsQuery="";
+function openGlobalSearch(){
+  $("#searchModal").classList.add("show");
+  renderGlobalSearch();
+  setTimeout(()=>$("#gsInput").focus(),30);
+}
+function renderGlobalSearch(){
+  const q=gsQuery.trim();
+  $("#gsClear").style.display = q ? "block" : "none";
+  const info=$("#gsInfo"), body=$("#gsBody");
+  if(!q){
+    info.textContent="Saisissez un intitulé ou un montant.";
+    body.innerHTML="";
+    return;
+  }
+  // toutes les transactions de tous les comptes, filtrées, plus récentes d'abord
+  const results=state.transactions
+    .filter(t=>txMatches(t, q))
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  info.textContent = results.length
+    ? `${results.length} résultat(s) pour « ${q} »`
+    : `Aucun résultat pour « ${q} »`;
+  if(!results.length){ body.innerHTML=""; return; }
+  const accName=id=>{const c=state.comptes.find(x=>x.id===id);return c?c.nom:"compte supprimé";};
+  const accDev =id=>{const c=state.comptes.find(x=>x.id===id);return (c&&c.devise)||"EUR";};
+  const rows=results.map(t=>{
+    const dev=accDev(t.compte_id);
+    const v=signed(t);
+    const rec=t.recur_id?`<span class="recur-badge">⟳</span>`:"";
+    const vir=t.virement_id?`<span class="recur-badge">⇄</span>`:"";
+    const cre=t.credit_ech!=null?`<span class="recur-badge">crédit</span>`:"";
+    const etat=t.pointe?`<span style="color:var(--green)">●</span>`:`<span style="color:var(--ink-faint)">○</span>`;
+    const montantTxt=(v>=0?'+':'−')+fmtCur(Math.abs(t.montant),dev).replace('−','');
+    return `<tr class="${t.pointe?'cleared':'pending'}">
+      <td style="width:26px">${etat}</td>
+      <td class="date">${frDate(t.date)}</td>
+      <td>${esc(accName(t.compte_id))}</td>
+      <td>${esc(t.libelle)||"<span style='color:var(--ink-faint)'>—</span>"}${rec}${vir}${cre}</td>
+      <td class="num ${v>=0?'pos':'neg'}">${montantTxt}</td>
+    </tr>`;
+  }).join("");
+  body.innerHTML=`<div class="tx-table"><table>
+    <thead><tr><th></th><th style="width:96px">Date</th><th>Compte</th><th>Libellé</th><th class="num">Montant</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---- Historique : transactions liquidées (pointées) d'un compte, depuis le début ---- */
+/* ---- Opérations d'un compte pour un jour donné ---- */
+// Ouverte en cliquant sur la date d'une transaction.
+function openJour(accId, dateIso){
+  const acc=state.comptes.find(c=>c.id===accId);
+  if(!acc)return;
+  const dev=acc.devise||"EUR";
+  const txs=state.transactions
+    .filter(t=>t.compte_id===accId && t.date===dateIso)
+    .sort((a,b)=>Math.abs(b.montant)-Math.abs(a.montant));
+
+  $("#jourTitle").textContent=`${frDateLong(dateIso)} — ${acc.nom}`;
+  const body=$("#jourBody");
+  if(!txs.length){
+    body.innerHTML=`<div style="padding:26px;text-align:center;color:var(--ink-faint)">Aucune opération ce jour-là.</div>`;
+  }else{
+    // solde du jour : somme signée des opérations, et cumul pointé à cette date
+    const solde=txs.reduce((s,t)=>s+signed(t),0);
+    const nPointees=txs.filter(t=>t.pointe).length;
+    const rows=txs.map(t=>{
+      const v=signed(t);
+      const badges=[
+        t.recur_id?`<span class="recur-badge">⟳</span>`:"",
+        t.virement_id?`<span class="recur-badge">⇄</span>`:"",
+        t.credit_ech!=null?`<span class="recur-badge">crédit</span>`:""
+      ].join("");
+      const etat=t.pointe
+        ? `<span style="color:var(--green)">●</span>`
+        : `<span style="color:var(--ink-faint)">○</span>`;
+      return `<tr>
+        <td style="width:22px">${etat}</td>
+        <td>${esc(t.libelle)||"<span style='color:var(--ink-faint)'>—</span>"}${badges}</td>
+        <td>${t.categorie?`<span class="cat-tag">${esc(t.categorie)}</span>`:""}</td>
+        <td class="num ${v>=0?'pos':'neg'}">${v>=0?'+':'−'}${fmtCur(Math.abs(t.montant),dev).replace('−','')}</td>
+      </tr>`;
+    }).join("");
+    body.innerHTML=`
+      <div style="font-size:12px;color:var(--ink-soft);font-family:var(--mono);margin-bottom:10px">
+        ${txs.length} opération(s) · ${nPointees} pointée(s) ·
+        solde du jour <strong style="color:${solde>=0?'var(--green)':'var(--red)'}">
+        ${solde>=0?'+':'−'}${fmtCur(Math.abs(solde),dev).replace('−','')}</strong>
+      </div>
+      <div class="tx-table"><table>
+        <thead><tr><th></th><th>Libellé</th><th>Catégorie</th><th class="num">Montant</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>`;
+  }
+  $("#jourModal").classList.add("show");
+}
+// "2026-07-13" -> "lundi 13 juillet 2026"
+function frDateLong(iso){
+  const [y,m,d]=iso.split("-").map(Number);
+  const dt=new Date(Date.UTC(y,m-1,d));
+  const jours=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const mois=["janvier","février","mars","avril","mai","juin",
+              "juillet","août","septembre","octobre","novembre","décembre"];
+  return `${jours[dt.getUTCDay()]} ${d} ${mois[m-1]} ${y}`;
+}
+
+function openHistorique(accId){
+  const acc=state.comptes.find(c=>c.id===accId);
+  if(!acc)return;
+  const dev=acc.devise||"EUR";
+  $("#histTitle").textContent=`Historique — ${acc.nom}`;
+  // uniquement les transactions liquidées (pointées), les plus récentes d'abord
+  const txs=state.transactions.filter(t=>t.compte_id===accId && t.pointe)
+    .sort((a,b)=>b.date.localeCompare(a.date)||0);
+  const body=$("#histBody");
+  if(!txs.length){
+    body.innerHTML=`<div style="padding:30px;text-align:center;color:var(--ink-faint)">Aucune transaction liquidée pour ce compte.</div>`;
+  }else{
+    // total liquidé (signé)
+    const total=txs.reduce((s,t)=>s+signed(t),0);
+    const rows=txs.map(t=>{
+      const v=signed(t);
+      const rec=t.recur_id?`<span class="recur-badge">⟳</span>`:"";
+      const vir=t.virement_id?`<span class="recur-badge">⇄</span>`:"";
+      const cred=t.credit_ech!=null?`<span class="recur-badge">crédit</span>`:"";
+      return `<tr>
+        <td class="date">${frDate(t.date)}</td>
+        <td>${esc(t.libelle)||"<span style='color:var(--ink-faint)'>—</span>"}${rec}${vir}${cred}</td>
+        <td>${t.categorie?`<span class="cat-tag">${esc(t.categorie)}</span>`:""}</td>
+        <td class="num ${v>=0?'pos':'neg'}">${v>=0?'+':'−'}${fmtCur(Math.abs(t.montant),dev).replace('−','')}</td>
+      </tr>`;
+    }).join("");
+    body.innerHTML=`
+      <div style="font-size:12px;color:var(--ink-soft);font-family:var(--mono);margin-bottom:10px">
+        ${txs.length} transaction(s) liquidée(s) · cumul ${v_sign(total)}${fmtCur(Math.abs(total),dev).replace('−','')}
+      </div>
+      <div class="tx-table"><table>
+        <thead><tr><th style="width:90px">Date</th><th>Libellé</th><th>Catégorie</th><th class="num">Montant</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>`;
+  }
+  $("#histModal").classList.add("show");
+}
+function v_sign(n){return n>=0?'+':'−';}
+
+/* ============================================================
+   MODALES
+   ============================================================ */
+let txType="depense";
+function openTxModal(editId=null){
+  editingTxId = (typeof editId==="string") ? editId : null;
+  $("#txAccount").innerHTML=state.comptes.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join("");
+
+  if(editingTxId){
+    const t=state.transactions.find(x=>x.id===editingTxId);
+    $("#txModalTitle").textContent = t.recur_id ? "Modifier l'occurrence" : "Modifier la transaction";
+    $("#txAccount").value=t.compte_id;
+    $("#txLabel").value=t.libelle||"";
+    $("#txAmount").value=t.montant;
+    $("#txDate").value=t.date;
+    $("#txCategory").value=t.categorie||"";
+    $("#txCleared").checked=t.pointe;
+    setTxType(t.type);
+    // l'édition ne touche pas à la règle de récurrence : on masque le bloc récurrence
+    $("#txRecur").checked=false;
+    $("#recurFields").classList.remove("show");
+    $("#txRecur").closest(".field").style.display = t.recur_id ? "none" : "block";
+    $("#txSave").textContent="Enregistrer";
+  }else{
+    $("#txModalTitle").textContent="Nouvelle transaction";
+    $("#txAccount").value=selectedAccountId||state.comptes[0].id;
+    $("#txLabel").value="";$("#txAmount").value="";$("#txDate").value=todayISO();
+    $("#txCategory").value="";$("#txRecur").checked=false;$("#txCleared").checked=false;
+    $("#recurFields").classList.remove("show");
+    $("#txRecur").closest(".field").style.display="block";
+    setTxType("depense");
+    $("#txSave").textContent="Ajouter";
+  }
+  $("#txModal").classList.add("show");$("#txLabel").focus();
+  updateTxAmountLabel();
+}
+function updateTxAmountLabel(){
+  const acc=state.comptes.find(c=>c.id===$("#txAccount").value);
+  const dev=acc?.devise||"EUR";
+  const sym=DEVISES[dev]?.symbole||"€";
+  $("#txAmountLabel").textContent = txType==="virement"
+    ? `Montant débité (${sym})`
+    : `Montant (${sym})`;
+  if(txType==="virement") updateXferHint();
+}
+// montant crédité sur la destination, converti si les devises diffèrent
+function xferDestAmount(srcAmount){
+  const src=state.comptes.find(c=>c.id===$("#txAccount").value);
+  const dst=state.comptes.find(c=>c.id===$("#txDestAccount").value);
+  if(!src||!dst)return srcAmount;
+  if((src.devise||"EUR")===(dst.devise||"EUR")) return srcAmount;
+  // convertir via l'euro : src -> EUR -> dst
+  const inEur = toEur(srcAmount, src.devise||"EUR");
+  return fromEur(inEur, dst.devise||"EUR");
+}
+// convertit un montant en euros vers une devise donnée
+function fromEur(nEur, devise){
+  if(!devise || devise==="EUR") return nEur;
+  const r=rates[devise];
+  return r ? nEur/r : nEur;
+}
+function updateXferHint(){
+  const hint=$("#txDestHint");
+  const src=state.comptes.find(c=>c.id===$("#txAccount").value);
+  const dst=state.comptes.find(c=>c.id===$("#txDestAccount").value);
+  if(!src||!dst){hint.style.display="none";return;}
+  if(src.id===dst.id){
+    hint.style.display="block";
+    hint.innerHTML=`<span style="color:var(--amber)">La source et la destination doivent être différentes.</span>`;
+    return;
+  }
+  if((src.devise||"EUR")!==(dst.devise||"EUR")){
+    const amt=parseFloat($("#txAmount").value)||0;
+    const credited=xferDestAmount(amt);
+    hint.style.display="block";
+    hint.textContent = `Devises différentes : ${fmtCur(amt,src.devise||"EUR")} débité → ${fmtCur(credited,dst.devise||"EUR")} crédité (taux du jour).`;
+  }else{
+    hint.style.display="none";
+  }
+}
+function setTxType(t){
+  txType=t;
+  document.querySelectorAll("#txTypeSeg button").forEach(b=>{
+    const on=b.dataset.type===t;
+    b.classList.toggle("on",on);
+    b.classList.toggle("exp",on&&t==="depense");
+    b.classList.toggle("xfer",on&&t==="virement");
+  });
+  const isXfer=t==="virement";
+  // en mode virement : destination visible, catégorie + récurrence masquées
+  $("#txDestField").style.display=isXfer?"block":"none";
+  $("#txCategoryField").style.display=isXfer?"none":"block";
+  $("#txRecurField").style.display=isXfer?"none":"block";
+  $("#txAccountLabel").textContent=isXfer?"Depuis le compte":"Compte";
+  if(isXfer){
+    // peupler la destination (exclut le compte source par défaut au rendu du hint)
+    $("#txDestAccount").innerHTML=state.comptes.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join("");
+    // sélectionner par défaut un compte différent de la source
+    const srcId=$("#txAccount").value;
+    const other=state.comptes.find(c=>c.id!==srcId);
+    if(other)$("#txDestAccount").value=other.id;
+    $("#txLabel").placeholder="ex. Virement épargne, Provision…";
+  }else{
+    $("#txLabel").placeholder="ex. Courses, Salaire…";
+  }
+  updateTxAmountLabel();
+}
+
+function saveTx(){
+  const amount=parseFloat($("#txAmount").value);
+  if(!(amount>0)){toast("Montant invalide",true);return;}
+  const compte_id=$("#txAccount").value;
+  const date=$("#txDate").value||todayISO();
+  const libelle=$("#txLabel").value.trim();
+  const categorie=$("#txCategory").value.trim();
+  registerCategory(categorie);
+  const pointe=$("#txCleared").checked;
+
+  if(editingTxId){
+    // --- ÉDITION ---
+    const t=state.transactions.find(x=>x.id===editingTxId);
+    Object.assign(t,{compte_id,date,montant:amount,libelle,categorie,type:txType,pointe});
+    editingTxId=null;
+    $("#txModal").classList.remove("show");markDirty();render();
+    toast("Transaction modifiée");
+    return;
+  }
+
+  // --- CRÉATION ---
+  if(txType==="virement"){
+    const srcId=$("#txAccount").value;
+    const dstId=$("#txDestAccount").value;
+    if(srcId===dstId){toast("Source et destination identiques",true);return;}
+    const src=state.comptes.find(c=>c.id===srcId);
+    const dst=state.comptes.find(c=>c.id===dstId);
+    const credited=xferDestAmount(amount);
+    const vid=uid();
+    const lib=libelle||`Virement ${src.nom.split("—")[0].trim()} → ${dst.nom.split("—")[0].trim()}`;
+    // débit sur la source
+    state.transactions.push({id:uid(),compte_id:srcId,date,montant:amount,
+      libelle:lib,categorie:"Virement",type:"depense",pointe,recur_id:null,virement_id:vid,virement_sens:"debit"});
+    // crédit sur la destination
+    state.transactions.push({id:uid(),compte_id:dstId,date,montant:credited,
+      libelle:lib,categorie:"Virement",type:"revenu",pointe,recur_id:null,virement_id:vid,virement_sens:"credit"});
+    $("#txModal").classList.remove("show");markDirty();render();
+    toast("Virement enregistré");
+    return;
+  }
+  if($("#txRecur").checked){
+    const r={id:uid(),compte_id,montant:amount,type:txType,libelle,categorie,
+      freq:$("#txFreq").value,date_debut:date,prochaine_date:date,
+      date_fin:$("#txRecurEnd").value||null};
+    state.recurrences.push(r);
+    materializeRecurrences();
+    if(pointe){const first=state.transactions.find(t=>t.recur_id===r.id&&t.date===date);if(first)first.pointe=true;}
+  }else{
+    state.transactions.push({id:uid(),compte_id,date,montant:amount,libelle,categorie,type:txType,pointe,recur_id:null});
+  }
+  $("#txModal").classList.remove("show");markDirty();render();
+  toast("Transaction ajoutée");
+}
+
+let editingAccId=null;
+function openAccModal(editId=null){
+  editingAccId=(typeof editId==="string")?editId:null;
+  // (re)construire la liste des devises disponibles
+  $("#accDevise").innerHTML = Object.entries(DEVISES)
+    .map(([code,d])=>`<option value="${code}">${d.nom} (${d.symbole})</option>`).join("");
+  if(editingAccId){
+    const c=state.comptes.find(x=>x.id===editingAccId);
+    $("#accModalTitle").textContent="Modifier le compte";
+    $("#accName").value=c.nom;
+    $("#accType").value=c.type;
+    $("#accDevise").value=c.devise||"EUR";
+    $("#accInitial").value=c.solde_initial;
+    $("#accPrev").checked=!!c.previsionnel;
+    $("#accIndic").checked=!!c.indicatif;
+    $("#accSave").textContent="Enregistrer";
+    $("#accDelete").style.display="inline-block";
+  }else{
+    $("#accModalTitle").textContent="Nouveau compte";
+    $("#accName").value="";$("#accInitial").value="0";$("#accType").value="courant";$("#accDevise").value="EUR";
+    $("#accPrev").checked=true;   // un nouveau compte courant suit le prévisionnel par défaut
+    $("#accIndic").checked=false;
+    $("#accSave").textContent="Créer";
+    $("#accDelete").style.display="none";
+  }
+  updateAccInitialLabel();
+  $("#accModal").classList.add("show");$("#accName").focus();
+}
+function updateAccInitialLabel(){
+  const dev=$("#accDevise").value;
+  const sym = DEVISES[dev]?.symbole || "€";
+  $("#accInitialLabel").textContent = `Solde initial (${sym})`;
+}
+function saveAcc(){
+  const nom=$("#accName").value.trim();if(!nom){toast("Nom requis",true);return;}
+  const data={
+    nom, type:$("#accType").value,
+    devise:$("#accDevise").value,
+    solde_initial:parseFloat($("#accInitial").value)||0,
+    previsionnel:$("#accPrev").checked,
+    indicatif:$("#accIndic").checked
+  };
+  const newDevise = data.devise;
+  if(editingAccId){
+    Object.assign(state.comptes.find(x=>x.id===editingAccId),data);
+    toast("Compte modifié");
+  }else{
+    state.comptes.push({id:uid(),...data});
+    toast("Compte créé");
+  }
+  editingAccId=null;
+  $("#accModal").classList.remove("show");markDirty();
+  // devise étrangère dont le taux n'est pas encore connu : on va le chercher
+  if(newDevise && newDevise!=="EUR" && !rates[newDevise]){
+    refreshRates().then(()=>render());
+  }
+  render();
+}
+function deleteAccount(accId){
+  const id = accId || editingAccId;
+  if(!id)return;
+  const c=state.comptes.find(x=>x.id===id);
+  if(!c)return;
+
+  // --- Recensement de tout ce qui sera touché ---
+  const txs   = state.transactions.filter(t=>t.compte_id===id);
+  const recs  = state.recurrences.filter(r=>r.compte_id===id);
+  // Virements : l'autre écriture vit sur un AUTRE compte. Supprimer un seul côté
+  // laisserait une écriture orpheline ; on supprime donc les deux côtés.
+  const virIds = new Set(txs.filter(t=>t.virement_id).map(t=>t.virement_id));
+  const contreparties = state.transactions.filter(
+    t=>t.virement_id && virIds.has(t.virement_id) && t.compte_id!==id);
+  // Crédit : ce compte est-il le payeur ?
+  // Crédits : ce compte en paie-t-il ?
+  const creditsPayes = (state.credits||[]).filter(c=>c.compte_id===id);
+
+  // --- Message de confirmation détaillé ---
+  let msg=`Supprimer le compte « ${c.nom} » ?\n`;
+  const details=[];
+  if(txs.length)  details.push(`• ${txs.length} transaction(s) de ce compte`);
+  if(recs.length) details.push(`• ${recs.length} récurrence(s) de ce compte`);
+  if(contreparties.length)
+    details.push(`• ${contreparties.length} écriture(s) de virement sur d'autres comptes (contrepartie)`);
+  if(creditsPayes.length)
+    details.push(`• ${creditsPayes.length} crédit(s) seront déliés : ${creditsPayes.map(c=>c.nom).join(", ")}`);
+  if(details.length) msg += `\nSeront également supprimés ou modifiés :\n` + details.join("\n");
+  msg += `\n\nCette action est irréversible.`;
+  if(!confirm(msg))return;
+
+  // --- Suppression ---
+  // 1) les deux côtés des virements impliquant ce compte
+  state.transactions=state.transactions.filter(t=>!(t.virement_id && virIds.has(t.virement_id)));
+  // 2) les transactions et récurrences du compte
+  state.transactions=state.transactions.filter(t=>t.compte_id!==id);
+  state.recurrences=state.recurrences.filter(r=>r.compte_id!==id);
+  // 3) le compte lui-même
+  state.comptes=state.comptes.filter(x=>x.id!==id);
+  // 4) délier les crédits payés depuis ce compte, puis resynchroniser
+  for(const cr of creditsPayes) cr.compte_id=null;
+  syncCreditTransactions();
+
+  if(selectedAccountId===id) selectedAccountId=state.comptes[0]?.id||null;
+  editingAccId=null;
+  $("#accModal").classList.remove("show");
+  markDirty();render();
+  toast(`Compte « ${c.nom} » supprimé`);
+}
+
+/* ============================================================
+   GESTION DES RÉCURRENCES
+   ============================================================ */
+const FREQ_LABEL={mensuel:"mensuelle",hebdo:"hebdomadaire",trimestriel:"trimestrielle",annuel:"annuelle"};
+let editingRecurId=null;
+
+function openRecurList(){
+  renderRecurList();
+  $("#recurListModal").classList.add("show");
+}
+function renderRecurList(){
+  const body=$("#recurListBody");
+  if(!state.recurrences.length){
+    body.innerHTML=`<div class="recur-empty">Aucune transaction récurrente.<br>
+      <span style="font-size:12px">Crée-en une en cochant « récurrente » lors de l'ajout d'une transaction.</span></div>`;
+    return;
+  }
+  // regrouper par compte, dans l'ordre des comptes ; les récurrences d'un compte
+  // supprimé sont rassemblées dans une dernière section.
+  const parCompte=new Map();               // compte_id -> [récurrences]
+  for(const r of state.recurrences){
+    const key=state.comptes.some(c=>c.id===r.compte_id)?r.compte_id:"__orphan__";
+    if(!parCompte.has(key))parCompte.set(key,[]);
+    parCompte.get(key).push(r);
+  }
+  // ordre des sections : celui des comptes, puis les orphelines
+  const ordre=state.comptes.map(c=>c.id).filter(id=>parCompte.has(id));
+  if(parCompte.has("__orphan__"))ordre.push("__orphan__");
+
+  const itemHtml=r=>{
+    const sign=r.type==="revenu"?"+":"−";
+    const cls=r.type==="revenu"?"pos":"neg";
+    const fin=r.date_fin?` · jusqu'au ${frDate(r.date_fin)}`:"";
+    const cat=r.categorie?` · ${esc(r.categorie)}`:"";
+    return `<div class="recur-item">
+      <div class="meta">
+        <div class="lib">${esc(r.libelle)||"<span style='color:var(--ink-faint)'>(sans libellé)</span>"}</div>
+        <div class="det"><span class="freq">${FREQ_LABEL[r.freq]||r.freq}</span>${cat}${fin}</div>
+      </div>
+      <div class="amt ${cls}">${sign}${fmt(r.montant).replace('−','')}</div>
+      <div class="acts">
+        <button class="tiny ghost re-edit" data-id="${r.id}" title="Modifier">✎</button>
+        <button class="tiny ghost danger re-del" data-id="${r.id}" title="Supprimer">✕</button>
+      </div>
+    </div>`;
+  };
+
+  body.innerHTML=ordre.map(key=>{
+    const acc=state.comptes.find(c=>c.id===key);
+    const titre=acc?esc(acc.nom):"Compte supprimé";
+    // tri alphabétique par libellé (fr, insensible à la casse/accents)
+    const items=parCompte.get(key)
+      .slice()
+      .sort((a,b)=>(a.libelle||"").localeCompare(b.libelle||"","fr",{sensitivity:"base"}))
+      .map(itemHtml).join("");
+    return `<div class="recur-section">
+      <div class="recur-section-head">${titre}</div>
+      <div class="recur-list">${items}</div>
+    </div>`;
+  }).join("");
+
+  body.querySelectorAll(".re-edit").forEach(b=>b.onclick=()=>openRecurEdit(b.dataset.id));
+  body.querySelectorAll(".re-del").forEach(b=>b.onclick=()=>deleteRecur(b.dataset.id));
+}
+
+let reType="depense";
+function setReType(t){reType=t;document.querySelectorAll("#reTypeSeg button").forEach(b=>{
+  const on=b.dataset.type===t;b.classList.toggle("on",on);b.classList.toggle("exp",on&&t==="depense");});}
+
+function openRecurEdit(id){
+  editingRecurId=id;
+  const r=state.recurrences.find(x=>x.id===id);
+  $("#reAccount").innerHTML=state.comptes.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join("");
+  $("#reAccount").value=r.compte_id;
+  $("#reLabel").value=r.libelle||"";
+  $("#reAmount").value=r.montant;
+  $("#reFreq").value=r.freq;
+  $("#reCategory").value=r.categorie||"";
+  $("#reStart").value=r.date_debut;
+  $("#reEnd").value=r.date_fin||"";
+  setReType(r.type);
+  $("#recurEditModal").classList.add("show");
+}
+function saveRecurEdit(){
+  const r=state.recurrences.find(x=>x.id===editingRecurId);
+  if(!r)return;
+  const amount=parseFloat($("#reAmount").value);
+  if(!(amount>0)){toast("Montant invalide",true);return;}
+  const start=$("#reStart").value||r.date_debut;
+  registerCategory($("#reCategory").value.trim());
+  Object.assign(r,{
+    compte_id:$("#reAccount").value,
+    libelle:$("#reLabel").value.trim(),
+    montant:amount,
+    freq:$("#reFreq").value,
+    categorie:$("#reCategory").value.trim(),
+    type:reType,
+    date_debut:start,
+    date_fin:$("#reEnd").value||null
+  });
+  regenerateRecurrence(r.id);
+  editingRecurId=null;
+  $("#recurEditModal").classList.remove("show");
+  render();renderRecurList();
+  toast("Récurrence modifiée");
+}
+function deleteRecur(id){
+  const r=state.recurrences.find(x=>x.id===id);
+  if(!r)return;
+  const occ=state.transactions.filter(t=>t.recur_id===id);
+  const futureUnpointed=occ.filter(t=>!t.pointe && t.date>=todayISO()).length;
+  let msg=`Supprimer la récurrence « ${r.libelle||"sans libellé"} » ?`;
+  let removeFuture=false;
+  if(futureUnpointed>0){
+    removeFuture=confirm(
+      `${msg}\n\nCliquez OK pour supprimer la règle ET ses ${futureUnpointed} échéance(s) à venir non pointée(s).\n`+
+      `Cliquez Annuler pour ne supprimer que la règle (les échéances déjà générées restent comme transactions normales).`);
+    // si l'utilisateur ferme la boîte, confirm renvoie false → on garde les occurrences
+    // mais il faut distinguer "annuler tout". On redemande une confirmation simple pour la règle seule.
+    if(!removeFuture){
+      if(!confirm("Supprimer uniquement la règle de récurrence (en conservant les échéances déjà inscrites) ?"))return;
+    }
+  }else{
+    if(!confirm(msg))return;
+  }
+  if(removeFuture){
+    state.transactions=state.transactions.filter(t=>!(t.recur_id===id && !t.pointe && t.date>=todayISO()));
+  }
+  // les occurrences conservées deviennent des transactions normales (on coupe le lien)
+  state.transactions.forEach(t=>{if(t.recur_id===id)t.recur_id=null;});
+  state.recurrences=state.recurrences.filter(x=>x.id!==id);
+  markDirty();render();renderRecurList();
+  toast("Récurrence supprimée");
+}
+
+/* ============================================================
+   FICHIER
+   ============================================================ */
+function markDirty(){dirty=true;state.meta.derniere_maj=new Date().toISOString();$("#btnSave").style.display="inline-block";$("#fileState").textContent="● modifié — pense à enregistrer";}
+async function writeFile(){
+  if(!fileHandle){toast("Aucun fichier lié",true);return;}
+  try{
+    const w=await fileHandle.createWritable();
+    await w.write(JSON.stringify(state,null,2));await w.close();
+    dirty=false;$("#btnSave").style.display="none";
+    $("#fileState").textContent="✓ enregistré · "+new Date().toLocaleTimeString("fr-FR");
+    toast("Enregistré dans Dropbox");
+  }catch(e){toast("Échec de l'écriture : "+e.message,true);}
+}
+async function readFile(handle){
+  const f=await handle.getFile();const txt=await f.text();
+  const data=JSON.parse(txt);
+  if(!data.comptes)throw new Error("Format non reconnu");
+  return migrate(data);
+}
+function startApp(){
+  $("#welcome").style.display="none";$("#app").style.display="block";$("#btnReconnect").style.display="none";
+  document.body.classList.add("app-ready");   // active le menu latéral
+  ["btnSearch","btnRecurrences","btnCategories","btnBackup","btnRestore","btnAddAccount","btnDelAccount"].forEach(id=>$("#"+id).style.display="inline-block");
+  const added=materializeRecurrences();
+  syncCreditTransactions();   // inscrit les échéances de crédit (payées + à venir) sur le compte payeur
+  // signaler une éventuelle réparation d'échéances futures marquées payées
+  if(state._repaired){
+    const n=state._repaired;
+    delete state._repaired;
+    markDirty();
+    setTimeout(()=>toast(`${n} échéance(s) future(s) marquée(s) payée(s) par erreur ont été corrigées`,true),900);
+  }
+  selectedAccountId=state.comptes[0]?.id||null;
+  // charge d'abord les taux en cache (affichage immédiat), puis rafraîchit en ligne
+  if(state?.meta?.rates){ rates={EUR:1,...state.meta.rates}; ratesDate=state.meta.rates_date||null; ratesLive=false; }
+  // devises suivies dans la section "Cours des devises" (cache, sinon USD+EGP par défaut)
+  if(Array.isArray(state?.meta?.fx_tracked)) fxTracked=[...state.meta.fx_tracked];
+  if(state?.meta?.fx_history) fxHistory={...state.meta.fx_history};
+  render();
+  if(added)toast(`${added} échéance(s) récurrente(s) générée(s)`);
+  // taux du jour : nécessaires dès qu'un compte étranger OU une devise suivie existe
+  if(hasForeignAccount() || fxTracked.length){
+    refreshRates().then(ok=>{
+      render();
+      if(ok && hasForeignAccount())toast("Taux de change mis à jour");
+      else if(!ok && Object.keys(rates).length<=1)toast("Taux de change indisponibles (réseau)",true);
+    });
+  }
+  // historique 6 mois de la section "Cours des devises"
+  if(fxTracked.length) loadFxHistory();
+}
+
+async function createNew(){
+  try{
+    fileHandle=await window.showSaveFilePicker({suggestedName:"comptes.json",
+      types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+    state=defaultState();
+    await idb.set("fileHandle",fileHandle);
+    $("#fileState").textContent=fileHandle.name;
+    startApp();await writeFile();
+  }catch(e){if(e.name!=="AbortError")toast("Erreur : "+e.message,true);}
+}
+async function openExisting(){
+  try{
+    [fileHandle]=await window.showOpenFilePicker({types:[{description:"JSON",accept:{"application/json":[".json"]}}]});
+    state=await readFile(fileHandle);
+    if(!state.meta)state.meta={schema:SCHEMA};
+    if(!state.recurrences)state.recurrences=[];
+    await idb.set("fileHandle",fileHandle);
+    $("#fileState").textContent=fileHandle.name;
+    startApp();
+  }catch(e){if(e.name!=="AbortError")toast("Erreur : "+e.message,true);}
+}
+
+/* ---- Sauvegardes datées ---- */
+function backupName(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,"0");
+  return `comptes_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}h${p(d.getMinutes())}.json`;
+}
+async function backupNow(){
+  if(!state){toast("Aucune donnée à sauvegarder",true);return;}
+  try{
+    const handle=await window.showSaveFilePicker({
+      suggestedName:backupName(),
+      types:[{description:"Sauvegarde JSON",accept:{"application/json":[".json"]}}]
+    });
+    const payload={...state, meta:{...state.meta, sauvegarde_le:new Date().toISOString()}};
+    const w=await handle.createWritable();
+    await w.write(JSON.stringify(payload,null,2));await w.close();
+    toast("Sauvegarde enregistrée : "+handle.name);
+  }catch(e){if(e.name!=="AbortError")toast("Échec de la sauvegarde : "+e.message,true);}
+}
+async function restoreBackup(){
+  try{
+    const [h]=await window.showOpenFilePicker({types:[{description:"Sauvegarde JSON",accept:{"application/json":[".json"]}}]});
+    const restored=await readFile(h);   // valide le format + migre
+    const nC=restored.comptes.length, nT=(restored.transactions||[]).length;
+    const quand=restored.meta?.sauvegarde_le
+      ? new Date(restored.meta.sauvegarde_le).toLocaleString("fr-FR")
+      : "date inconnue";
+    if(!confirm(
+      `Restaurer cette sauvegarde ?\n\n`+
+      `Fichier : ${h.name}\nCréée le : ${quand}\nContenu : ${nC} compte(s), ${nT} transaction(s)\n\n`+
+      `⚠ Les données actuelles seront remplacées. Le fichier de travail (${fileHandle?fileHandle.name:'—'}) sera écrasé après confirmation d'un enregistrement.`))
+      return;
+    state=restored;
+    if(!state.recurrences)state.recurrences=[];
+    selectedAccountId=state.comptes[0]?.id||null;
+    materializeRecurrences();
+    render();
+    markDirty();   // l'utilisateur doit enregistrer pour écrire dans le fichier de travail
+    toast("Sauvegarde chargée — pensez à enregistrer");
+  }catch(e){if(e.name!=="AbortError")toast("Restauration impossible : "+e.message,true);}
+}
+async function reconnect(){
+  try{
+    const perm=await fileHandle.requestPermission({mode:"readwrite"});
+    if(perm!=="granted"){toast("Autorisation refusée",true);return;}
+    state=await readFile(fileHandle);
+    if(!state.recurrences)state.recurrences=[];
+    $("#fileState").textContent=fileHandle.name;
+    startApp();
+  }catch(e){toast("Reconnexion impossible : "+e.message,true);}
+}
+
+/* ---- Au chargement : tenter de retrouver le handle ---- */
+(async function init(){
+  if(!window.showOpenFilePicker){
+    $("#welcome").innerHTML=`<h1>Navigateur non compatible</h1>
+      <p>Cette application nécessite <b>Chrome</b> ou <b>Edge</b> (API d'accès aux fichiers).<br>
+      Firefox et Safari ne sont pas encore supportés.</p>`;
+    return;
+  }
+  const saved=await idb.get("fileHandle");
+  if(saved){
+    fileHandle=saved;
+    const perm=await saved.queryPermission({mode:"readwrite"});
+    if(perm==="granted"){
+      try{state=await readFile(saved);if(!state.recurrences)state.recurrences=[];
+        $("#fileState").textContent=saved.name;startApp();return;}catch(e){}
+    }
+    // permission à re-confirmer
+    $("#welcome").style.display="none";$("#app").style.display="none";
+    $("#btnReconnect").style.display="inline-block";
+    $("#fileState").textContent=saved.name+" — clic pour reconnecter";
+    document.body.insertAdjacentHTML("beforeend",
+      `<div class="welcome"><h1>Bon retour</h1><p>Ton fichier <code>${esc(saved.name)}</code> est mémorisé.</p>
+       <div class="btns"><button class="primary" id="btnRe2">Reconnecter en un clic</button>
+       <button id="btnFresh">Ouvrir un autre fichier</button></div></div>`);
+    $("#btnRe2").onclick=()=>{document.querySelector(".welcome:last-child").remove();reconnect();};
+    $("#btnFresh").onclick=()=>{document.querySelector(".welcome:last-child").remove();openExisting();};
+  }
+})();
+
+/* ---- Listeners ---- */
+$("#btnCreate").onclick=createNew;
+$("#btnOpen").onclick=openExisting;
+$("#btnReconnect").onclick=reconnect;
+$("#btnSave").onclick=writeFile;
+$("#btnAddTx").onclick=()=>openTxModal();
+$("#btnHistorique").onclick=()=>{if(selectedAccountId)openHistorique(selectedAccountId);};
+$("#histClose").onclick=()=>$("#histModal").classList.remove("show");
+$("#jourClose").onclick=()=>$("#jourModal").classList.remove("show");
+
+/* ---- Menu latéral de navigation ---- */
+const sidenavLinks=[...document.querySelectorAll(".sidenav-link")];
+function closeSidenav(){ $("#sidenav").classList.remove("open"); $("#sidenavBackdrop").classList.remove("open"); }
+function openSidenav(){ $("#sidenav").classList.add("open"); $("#sidenavBackdrop").classList.add("open"); }
+sidenavLinks.forEach(a=>a.onclick=e=>{
+  e.preventDefault();
+  const el=document.getElementById(a.dataset.target);
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  closeSidenav();   // referme le tiroir sur petit écran
+});
+$("#sidenavToggle").onclick=openSidenav;
+$("#sidenavClose").onclick=closeSidenav;
+$("#sidenavBackdrop").onclick=closeSidenav;
+// surlignage de la section en cours de lecture (scroll-spy)
+// Surlignage de la section en cours de lecture.
+// On choisit la dernière section dont le haut est passé sous la barre supérieure ;
+// et si on est tout en bas de page, la dernière section.
+const SIDENAV_SECTIONS=["sec-synthese","detail","projection","fxSection","creditSection","repartSection"];
+function updateSidenavActive(){
+  const seuil=90;  // hauteur sous la barre où l'on considère qu'une section "commence"
+  let courant=SIDENAV_SECTIONS[0];
+  for(const id of SIDENAV_SECTIONS){
+    const el=document.getElementById(id);
+    if(!el)continue;
+    if(el.getBoundingClientRect().top<=seuil) courant=id;
+  }
+  // tout en bas de page : forcer la dernière section
+  if(window.innerHeight+window.scrollY >= document.body.scrollHeight-4){
+    const dernier=[...SIDENAV_SECTIONS].reverse().find(id=>document.getElementById(id));
+    if(dernier) courant=dernier;
+  }
+  sidenavLinks.forEach(a=>a.classList.toggle("active", a.dataset.target===courant));
+}
+let sidenavTick=false;
+window.addEventListener("scroll",()=>{
+  if(sidenavTick)return;
+  sidenavTick=true;
+  requestAnimationFrame(()=>{ updateSidenavActive(); sidenavTick=false; });
+});
+window.addEventListener("resize",updateSidenavActive);
+updateSidenavActive();
+
+// --- Horizon prévisionnel ---
+function setHorizon(iso){
+  horizonDate=iso||null;
+  render();
+}
+$("#horizonDate").onchange=e=>setHorizon(e.target.value||null);
+document.querySelectorAll("#horizonChips .chip").forEach(chip=>chip.onclick=()=>{
+  const d=chip.dataset.days;
+  if(d==="all"){setHorizon(null);}
+  else{
+    const dt=new Date(todayISO()+"T00:00:00Z");dt.setUTCDate(dt.getUTCDate()+parseInt(d,10));
+    setHorizon(dt.toISOString().slice(0,10));
+  }
+});
+$("#btnAddAccount").onclick=openAccModal;
+// recherche globale (barre du haut)
+$("#btnSearch").onclick=openGlobalSearch;
+$("#gsInput").addEventListener("input",e=>{ gsQuery=e.target.value; renderGlobalSearch(); });
+$("#gsClear").onclick=()=>{ gsQuery=""; $("#gsInput").value=""; renderGlobalSearch(); $("#gsInput").focus(); };
+$("#gsClose").onclick=()=>$("#searchModal").classList.remove("show");
+// recherche d'opérations dans le compte affiché
+$("#txSearchInput").addEventListener("input",e=>{ txQuery=e.target.value; renderDetail(); });
+$("#txSearchClear").onclick=()=>{ txQuery=""; $("#txSearchInput").value=""; renderDetail(); $("#txSearchInput").focus(); };
+$("#btnDelAccount").onclick=()=>{
+  const acc=state.comptes.find(c=>c.id===selectedAccountId);
+  if(!acc){ toast("Sélectionnez d'abord un compte (dans le tableau)",true); return; }
+  deleteAccount(acc.id);
+};
+$("#txCancel").onclick=()=>{editingTxId=null;$("#txModal").classList.remove("show");};
+$("#txSave").onclick=saveTx;
+$("#txAccount").onchange=()=>{updateTxAmountLabel(); if(txType==="virement")updateXferHint();};
+$("#txDestAccount").onchange=updateXferHint;
+$("#txAmount").addEventListener("input",()=>{if(txType==="virement")updateXferHint();});
+$("#accCancel").onclick=()=>{editingAccId=null;$("#accModal").classList.remove("show");};
+$("#accSave").onclick=saveAcc;
+$("#accDevise").onchange=updateAccInitialLabel;
+$("#accDelete").onclick=()=>deleteAccount(editingAccId);
+$("#btnRecurrences").onclick=openRecurList;
+// --- Répartition des dépenses ---
+document.querySelectorAll("#repChips .chip").forEach(chip=>chip.onclick=()=>{
+  document.querySelectorAll("#repChips .chip").forEach(c=>c.classList.toggle("on",c===chip));
+  repPreset = chip.dataset.p==="ytd" ? "ytd" : Number(chip.dataset.p);
+  repDuIso=repAuIso=null;      // le préréglage reprend la main sur les dates saisies
+  renderRepartition();
+});
+["#repDu","#repAu"].forEach(sel=>$(sel).onchange=()=>{
+  const du=$("#repDu").value, au=$("#repAu").value;
+  if(du && au && du<=au){
+    repDuIso=du; repAuIso=au;
+    document.querySelectorAll("#repChips .chip").forEach(c=>c.classList.remove("on"));
+    renderRepartition();
+  }else if(du && au && du>au){
+    toast("La date de début doit précéder la date de fin",true);
+  }
+});
+$("#repExclVir").onchange=renderRepartition;
+$("#repExclCred").onchange=renderRepartition;
+$("#btnCategories").onclick=openCatModal;
+$("#catClose").onclick=()=>$("#catModal").classList.remove("show");
+$("#catAdd").onclick=()=>{
+  const n=$("#catNew").value.trim();
+  if(!n){toast("Nom requis",true);return;}
+  if(state.categories.some(c=>catSort(c,n)===0)){toast("Cette catégorie existe déjà",true);return;}
+  registerCategory(n); markDirty();
+  $("#catNew").value="";
+  renderCatList(); render();
+  toast(`Catégorie « ${n} » ajoutée`);
+};
+$("#catNew").addEventListener("keydown",e=>{if(e.key==="Enter")$("#catAdd").click();});
+$("#btnBackup").onclick=backupNow;
+$("#btnRestore").onclick=restoreBackup;
+// --- Sélection, création et suppression de crédits ---
+$("#creditSelect").onchange=e=>{ selectedCreditId=e.target.value; renderCredit(); };
+// --- Cours des devises : ajouter une devise à suivre ---
+$("#fxAddBtn").onclick=()=>{
+  const code=$("#fxAddSelect").value;
+  if(!code || fxTracked.includes(code))return;
+  fxTracked.push(code);
+  if(state){ state.meta.fx_tracked=[...fxTracked]; markDirty(); }
+  renderFx();
+  loadFxHistory();   // récupérer l'historique de la nouvelle devise
+};
+$("#btnCreditDelete").onclick=()=>{ const cr=currentCredit(); if(cr) deleteCredit(cr.id); };
+
+let cnMode="manuel", cnPendingPdf=null;
+$("#btnCreditNew").onclick=()=>{
+  cnMode="manuel"; cnPendingPdf=null;
+  document.querySelectorAll("#creditNewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.mode==="manuel"));
+  $("#cnManuel").style.display="block"; $("#cnPdf").style.display="none";
+  $("#cnNom").value=""; $("#cnMontant").value=""; $("#cnDuree").value="";
+  $("#cnTaux").value=""; $("#cnRef").value=""; $("#cnDebut").value=todayISO();
+  $("#cnPdfInput").value=""; $("#cnPdfStatus").textContent=""; $("#cnPdfPreview").style.display="none";
+  $("#cnApercu").textContent="L'application calculera l'échéancier complet (mensualités constantes).";
+  const courants=state.comptes.filter(c=>c.type==="courant");
+  $("#cnCompte").innerHTML=`<option value="">— aucun —</option>`+
+    courants.map(c=>`<option value="${c.id}">${esc(c.nom)}</option>`).join("");
+  $("#creditNewModal").classList.add("show");
+  $("#cnNom").focus();
+};
+document.querySelectorAll("#creditNewSeg button").forEach(b=>b.onclick=()=>{
+  cnMode=b.dataset.mode;
+  document.querySelectorAll("#creditNewSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#cnManuel").style.display = cnMode==="manuel" ? "block":"none";
+  $("#cnPdf").style.display    = cnMode==="pdf"    ? "block":"none";
+});
+// aperçu live de la mensualité en saisie manuelle
+["#cnMontant","#cnDuree","#cnTaux"].forEach(sel=>$(sel).addEventListener("input",()=>{
+  const m=parseFloat($("#cnMontant").value), d=parseInt($("#cnDuree").value,10), t=parseFloat($("#cnTaux").value);
+  if(m>0 && d>0 && t>=0){
+    const g=genererEcheancier(m,d,t,$("#cnDebut").value||todayISO());
+    const ti=g.echeances.reduce((s,e)=>s+e.interet,0);
+    $("#cnApercu").innerHTML=`Mensualité calculée : <b>${fmt(g.mensualite)}</b> · coût total des intérêts ≈ ${fmt(ti)}`;
+  }else{
+    $("#cnApercu").textContent="L'application calculera l'échéancier complet (mensualités constantes).";
+  }
+}));
+// import PDF dans la modale de création
+$("#cnPdfInput").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  $("#cnPdfStatus").textContent="Lecture du PDF…";
+  $("#cnPdfPreview").style.display="none"; cnPendingPdf=null;
+  try{
+    const text=await extractPdfText(file);
+    const parsed=parseAmortPdf(text);
+    if(!parsed.rows.length){
+      $("#cnPdfStatus").innerHTML=`<span style="color:var(--amber)">Aucune échéance reconnue dans ce PDF.</span>`;
+      return;
+    }
+    cnPendingPdf=parsed;
+    const r0=parsed.rows[0], rN=parsed.rows[parsed.rows.length-1];
+    $("#cnPdfStatus").innerHTML=`<span style="color:var(--green)">✓ ${parsed.rows.length} échéances reconnues.</span>`;
+    $("#cnPdfPreview").style.display="block";
+    $("#cnPdfPreview").innerHTML=`<div style="font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.7">
+      Réf : ${esc(parsed.meta.ref||"—")}<br>
+      ${parsed.meta.montant?fmt(parsed.meta.montant):"—"} · ${parsed.meta.taux??"—"}% · ${parsed.meta.duree??parsed.rows.length} mois<br>
+      Première : #${r0.n} ${frDate(r0.date)}<br>
+      Dernière : #${rN.n} ${frDate(rN.date)}</div>`;
+    if(!$("#cnNom").value && parsed.meta.ref) $("#cnNom").value=`Crédit ${parsed.meta.ref}`;
+  }catch(err){
+    $("#cnPdfStatus").innerHTML=`<span style="color:var(--red)">Échec de lecture : ${esc(err.message||String(err))}</span>`;
+  }
+};
+$("#cnCancel").onclick=()=>$("#creditNewModal").classList.remove("show");
+$("#cnSave").onclick=()=>{
+  const nom=$("#cnNom").value.trim();
+  if(!nom){toast("Donnez un nom au crédit",true);return;}
+  const compte_id=$("#cnCompte").value||null;
+  let cr;
+  if(cnMode==="manuel"){
+    const montant=parseFloat($("#cnMontant").value);
+    const duree=parseInt($("#cnDuree").value,10);
+    const taux=parseFloat($("#cnTaux").value);
+    const debut=$("#cnDebut").value||todayISO();
+    if(!(montant>0)){toast("Montant invalide",true);return;}
+    if(!(duree>0)){toast("Durée invalide",true);return;}
+    if(!(taux>=0)){toast("Taux invalide",true);return;}
+    const g=genererEcheancier(montant,duree,taux,debut);
+    cr={id:uid(), nom, ref:$("#cnRef").value.trim()||"—", montant, duree, taux,
+        mensualite:g.mensualite, compte_id, echeances:g.echeances};
+  }else{
+    if(!cnPendingPdf){toast("Choisissez un PDF valide",true);return;}
+    const p=cnPendingPdf;
+    const today=todayISO();
+    cr={id:uid(), nom,
+        ref:p.meta.ref||"—",
+        montant:p.meta.montant??0,
+        duree:p.meta.duree??p.rows.length,
+        taux:p.meta.taux??0,
+        mensualite:p.rows[0].mensualite,
+        compte_id,
+        echeances:p.rows.map(r=>({n:r.n,date:r.date,capital:r.capital,interet:r.interet,
+                                  reste:r.reste, paye:false}))};
+  }
+  addCredit(cr);
+  $("#creditNewModal").classList.remove("show");
+  toast(`Crédit « ${nom} » créé`);
+};
+
+$("#creditAccount").onchange=e=>{
+  const cr=currentCredit();
+  if(cr){
+    cr.compte_id=e.target.value||null;
+    syncCreditTransactions();   // inscrit (ou retire) les échéances sur le compte choisi
+    markDirty(); render();
+    toast(e.target.value?"Échéances inscrites sur le compte payeur":"Compte payeur retiré");
+  }
+};
+
+// --- Modale d'ajustement ---
+let creditAdjMode="solde";
+$("#btnCreditEdit").onclick=()=>{
+  const cr=currentCredit(); if(!cr)return;
+  // pré-remplir avec le capital restant actuel
+  const paid=cr.echeances.filter(e=>e.paye);
+  const reste = paid.length ? paid[paid.length-1].reste : (cr.echeances[0].reste+cr.echeances[0].capital);
+  $("#creditNewSolde").value=reste.toFixed(2);
+  $("#creditLastPaid").value = paid.length ? paid[paid.length-1].n : 0;
+  creditAdjMode="solde";
+  document.querySelectorAll("#creditAdjSeg button").forEach(b=>b.classList.toggle("on",b.dataset.mode==="solde"));
+  $("#creditAdjSolde").style.display="block"; $("#creditAdjEch").style.display="none";
+  $("#creditEditModal").classList.add("show");
+};
+document.querySelectorAll("#creditAdjSeg button").forEach(b=>b.onclick=()=>{
+  creditAdjMode=b.dataset.mode;
+  document.querySelectorAll("#creditAdjSeg button").forEach(x=>x.classList.toggle("on",x===b));
+  $("#creditAdjSolde").style.display = creditAdjMode==="solde" ? "block":"none";
+  $("#creditAdjEch").style.display = creditAdjMode==="echeance" ? "block":"none";
+});
+$("#creditEditCancel").onclick=()=>$("#creditEditModal").classList.remove("show");
+$("#creditEditSave").onclick=()=>{
+  if(creditAdjMode==="solde"){
+    const v=parseFloat($("#creditNewSolde").value);
+    if(!(v>=0)){toast("Montant invalide",true);return;}
+    setResteCapital(v);
+  }else{
+    const n=parseInt($("#creditLastPaid").value,10);
+    if(isNaN(n)||n<0){toast("Numéro invalide",true);return;}
+    setLastPaidEcheance(n);
+    toast(`Échéances ≤ ${n} marquées payées`);
+  }
+  $("#creditEditModal").classList.remove("show");
+};
+
+// --- Modale d'import PDF ---
+let pendingImport=null;
+$("#btnCreditImport").onclick=()=>{
+  $("#creditPdfInput").value="";
+  $("#creditImportStatus").textContent="";
+  $("#creditImportPreview").style.display="none";
+  $("#creditImportApply").style.display="none";
+  pendingImport=null;
+  $("#creditImportModal").classList.add("show");
+};
+$("#creditImportCancel").onclick=()=>$("#creditImportModal").classList.remove("show");
+$("#creditPdfInput").onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  $("#creditImportStatus").textContent="Lecture du PDF…";
+  $("#creditImportApply").style.display="none";
+  $("#creditImportPreview").style.display="none";
+  try{
+    const text=await extractPdfText(file);
+    const parsed=parseAmortPdf(text);
+    if(!parsed.rows.length){
+      $("#creditImportStatus").innerHTML=`<span style="color:var(--amber)">Aucune échéance reconnue. Le format du PDF n'est peut-être pas pris en charge.</span>`;
+      return;
+    }
+    // contrôles de cohérence
+    let warn=0;
+    for(const r of parsed.rows) if(Math.abs(r.capital+r.interet-r.mensualite)>0.05)warn++;
+    pendingImport=parsed;
+    const r0=parsed.rows[0], rN=parsed.rows[parsed.rows.length-1];
+    const _c=currentCredit();
+    const paidKept=_c?_c.echeances.filter(x=>x.paye).length:0;
+    $("#creditImportStatus").innerHTML=`<span style="color:var(--green)">✓ ${parsed.rows.length} échéances reconnues.</span>`;
+    $("#creditImportPreview").style.display="block";
+    $("#creditImportPreview").innerHTML=`
+      <div style="font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.7">
+        Réf : ${esc(parsed.meta.ref||"—")}<br>
+        Montant : ${parsed.meta.montant?fmt(parsed.meta.montant):"—"} · ${parsed.meta.taux??"—"}% · ${parsed.meta.duree??parsed.rows.length} mois<br>
+        Première : #${r0.n} ${frDate(r0.date)} — reste ${fmt(r0.reste)}<br>
+        Dernière : #${rN.n} ${frDate(rN.date)} — reste ${fmt(rN.reste)}<br>
+        ${warn?`<span style="color:var(--amber)">⚠ ${warn} ligne(s) avec un écart capital+intérêt ≠ mensualité</span><br>`:""}
+        ${paidKept?`${paidKept} échéance(s) déjà payée(s) seront conservées.`:""}
+      </div>`;
+    $("#creditImportApply").style.display="inline-block";
+  }catch(err){
+    $("#creditImportStatus").innerHTML=`<span style="color:var(--red)">Échec de lecture : ${esc(err.message||String(err))}</span>`;
+  }
+};
+$("#creditImportApply").onclick=()=>{
+  if(!pendingImport)return;
+  applyImportedSchedule(pendingImport);
+  $("#creditImportModal").classList.remove("show");
+  toast("Échéancier remplacé");
+};
+document.querySelectorAll("#projRange .chip").forEach(chip=>chip.onclick=()=>{
+  projMonths=parseInt(chip.dataset.m,10);
+  renderProjection();
+});
+$("#recurListClose").onclick=()=>$("#recurListModal").classList.remove("show");
+$("#reCancel").onclick=()=>{editingRecurId=null;$("#recurEditModal").classList.remove("show");};
+$("#reSave").onclick=saveRecurEdit;
+document.querySelectorAll("#reTypeSeg button").forEach(b=>b.onclick=()=>setReType(b.dataset.type));
+$("#txRecur").onchange=e=>$("#recurFields").classList.toggle("show",e.target.checked);
+document.querySelectorAll("#txTypeSeg button").forEach(b=>b.onclick=()=>setTxType(b.dataset.type));
+document.querySelectorAll(".modal-bg").forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("show")});
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape")document.querySelectorAll(".modal-bg.show").forEach(m=>m.classList.remove("show"));
+  if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();if(dirty)writeFile();}
+});
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
+</script>
+</body>
+</html>

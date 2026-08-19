@@ -1,0 +1,4935 @@
+{
+ "meta": {
+  "schema": 2,
+  "derniere_maj": "2026-07-13T09:42:00Z",
+  "egp_eur": 0.0182,
+  "egp_eur_date": "2026-07-13"
+ },
+ "comptes": [
+  {
+   "id": "c_ing",
+   "nom": "ING — Compte joint",
+   "type": "courant",
+   "solde_initial": 9400.0,
+   "indicatif": false,
+   "previsionnel": true,
+   "devise": "EUR"
+  },
+  {
+   "id": "c_bpo",
+   "nom": "BPost — Courant",
+   "type": "courant",
+   "solde_initial": 3200.0,
+   "indicatif": false,
+   "previsionnel": true,
+   "devise": "EUR"
+  },
+  {
+   "id": "c_liv1",
+   "nom": "Livret A — Camille",
+   "type": "epargne",
+   "solde_initial": 14200.0,
+   "indicatif": false,
+   "previsionnel": false,
+   "devise": "EUR"
+  },
+  {
+   "id": "c_liv2",
+   "nom": "Livret A — Dominique",
+   "type": "epargne",
+   "solde_initial": 9800.0,
+   "indicatif": false,
+   "previsionnel": false,
+   "devise": "EUR"
+  },
+  {
+   "id": "c_ldds",
+   "nom": "LDDS — Réserve",
+   "type": "epargne",
+   "solde_initial": 5300.0,
+   "indicatif": false,
+   "previsionnel": false,
+   "devise": "EUR"
+  },
+  {
+   "id": "c_egp",
+   "nom": "Compte Le Caire",
+   "type": "epargne",
+   "solde_initial": 380000.0,
+   "indicatif": false,
+   "previsionnel": false,
+   "devise": "EGP"
+  },
+  {
+   "id": "c_enf",
+   "nom": "Livret — Noa",
+   "type": "epargne",
+   "solde_initial": 1850.0,
+   "indicatif": true,
+   "previsionnel": false,
+   "devise": "EUR"
+  }
+ ],
+ "transactions": [
+  {
+   "id": "t0013",
+   "compte_id": "c_ing",
+   "date": "2026-01-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0014",
+   "compte_id": "c_ing",
+   "date": "2026-02-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0015",
+   "compte_id": "c_ing",
+   "date": "2026-03-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0016",
+   "compte_id": "c_ing",
+   "date": "2026-04-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0017",
+   "compte_id": "c_ing",
+   "date": "2026-05-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0018",
+   "compte_id": "c_ing",
+   "date": "2026-06-27",
+   "montant": 2850.0,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0001"
+  },
+  {
+   "id": "t0019",
+   "compte_id": "c_bpo",
+   "date": "2026-01-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0020",
+   "compte_id": "c_bpo",
+   "date": "2026-02-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0021",
+   "compte_id": "c_bpo",
+   "date": "2026-03-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0022",
+   "compte_id": "c_bpo",
+   "date": "2026-04-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0023",
+   "compte_id": "c_bpo",
+   "date": "2026-05-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0024",
+   "compte_id": "c_bpo",
+   "date": "2026-06-28",
+   "montant": 2380.0,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": "r0002"
+  },
+  {
+   "id": "t0025",
+   "compte_id": "c_ing",
+   "date": "2026-01-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0026",
+   "compte_id": "c_ing",
+   "date": "2026-02-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0027",
+   "compte_id": "c_ing",
+   "date": "2026-03-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0028",
+   "compte_id": "c_ing",
+   "date": "2026-04-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0029",
+   "compte_id": "c_ing",
+   "date": "2026-05-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0030",
+   "compte_id": "c_ing",
+   "date": "2026-06-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0031",
+   "compte_id": "c_ing",
+   "date": "2026-07-05",
+   "montant": 185.0,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0003"
+  },
+  {
+   "id": "t0032",
+   "compte_id": "c_ing",
+   "date": "2026-01-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0033",
+   "compte_id": "c_ing",
+   "date": "2026-02-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0034",
+   "compte_id": "c_ing",
+   "date": "2026-03-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0035",
+   "compte_id": "c_ing",
+   "date": "2026-04-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0036",
+   "compte_id": "c_ing",
+   "date": "2026-05-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0037",
+   "compte_id": "c_ing",
+   "date": "2026-06-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0038",
+   "compte_id": "c_ing",
+   "date": "2026-07-08",
+   "montant": 42.0,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0004"
+  },
+  {
+   "id": "t0039",
+   "compte_id": "c_ing",
+   "date": "2026-01-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0040",
+   "compte_id": "c_ing",
+   "date": "2026-02-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0041",
+   "compte_id": "c_ing",
+   "date": "2026-03-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0042",
+   "compte_id": "c_ing",
+   "date": "2026-04-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0043",
+   "compte_id": "c_ing",
+   "date": "2026-05-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0044",
+   "compte_id": "c_ing",
+   "date": "2026-06-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0045",
+   "compte_id": "c_ing",
+   "date": "2026-07-10",
+   "montant": 68.0,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0005"
+  },
+  {
+   "id": "t0046",
+   "compte_id": "c_ing",
+   "date": "2026-01-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0047",
+   "compte_id": "c_ing",
+   "date": "2026-02-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0048",
+   "compte_id": "c_ing",
+   "date": "2026-03-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0049",
+   "compte_id": "c_ing",
+   "date": "2026-04-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0050",
+   "compte_id": "c_ing",
+   "date": "2026-05-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0051",
+   "compte_id": "c_ing",
+   "date": "2026-06-15",
+   "montant": 118.0,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0006"
+  },
+  {
+   "id": "t0052",
+   "compte_id": "c_bpo",
+   "date": "2026-01-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0053",
+   "compte_id": "c_bpo",
+   "date": "2026-02-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0054",
+   "compte_id": "c_bpo",
+   "date": "2026-03-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0055",
+   "compte_id": "c_bpo",
+   "date": "2026-04-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0056",
+   "compte_id": "c_bpo",
+   "date": "2026-05-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0057",
+   "compte_id": "c_bpo",
+   "date": "2026-06-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0058",
+   "compte_id": "c_bpo",
+   "date": "2026-07-03",
+   "montant": 74.0,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0007"
+  },
+  {
+   "id": "t0059",
+   "compte_id": "c_bpo",
+   "date": "2026-01-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0060",
+   "compte_id": "c_bpo",
+   "date": "2026-02-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0061",
+   "compte_id": "c_bpo",
+   "date": "2026-03-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0062",
+   "compte_id": "c_bpo",
+   "date": "2026-04-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0063",
+   "compte_id": "c_bpo",
+   "date": "2026-05-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0064",
+   "compte_id": "c_bpo",
+   "date": "2026-06-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0065",
+   "compte_id": "c_bpo",
+   "date": "2026-07-12",
+   "montant": 14.99,
+   "libelle": "Streaming",
+   "categorie": "Abonnements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0008"
+  },
+  {
+   "id": "t0066",
+   "compte_id": "c_bpo",
+   "date": "2026-01-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0067",
+   "compte_id": "c_bpo",
+   "date": "2026-02-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0068",
+   "compte_id": "c_bpo",
+   "date": "2026-03-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0069",
+   "compte_id": "c_bpo",
+   "date": "2026-04-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0070",
+   "compte_id": "c_bpo",
+   "date": "2026-05-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0071",
+   "compte_id": "c_bpo",
+   "date": "2026-06-20",
+   "montant": 29.0,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0009"
+  },
+  {
+   "id": "t0072",
+   "compte_id": "c_bpo",
+   "date": "2026-01-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0073",
+   "compte_id": "c_bpo",
+   "date": "2026-02-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0074",
+   "compte_id": "c_bpo",
+   "date": "2026-03-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0075",
+   "compte_id": "c_bpo",
+   "date": "2026-04-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0076",
+   "compte_id": "c_bpo",
+   "date": "2026-05-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0077",
+   "compte_id": "c_bpo",
+   "date": "2026-06-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0078",
+   "compte_id": "c_bpo",
+   "date": "2026-07-04",
+   "montant": 240.0,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0010"
+  },
+  {
+   "id": "t0079",
+   "compte_id": "c_ing",
+   "date": "2026-01-15",
+   "montant": 35.0,
+   "libelle": "Frais de tenue de compte",
+   "categorie": "Frais bancaires",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0011"
+  },
+  {
+   "id": "t0080",
+   "compte_id": "c_ing",
+   "date": "2026-04-15",
+   "montant": 35.0,
+   "libelle": "Frais de tenue de compte",
+   "categorie": "Frais bancaires",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": "r0011"
+  },
+  {
+   "id": "t0081",
+   "compte_id": "c_ing",
+   "date": "2026-01-03",
+   "montant": 102.08,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0082",
+   "compte_id": "c_ing",
+   "date": "2026-01-03",
+   "montant": 43.21,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0083",
+   "compte_id": "c_ing",
+   "date": "2026-01-07",
+   "montant": 110.55,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0084",
+   "compte_id": "c_bpo",
+   "date": "2026-01-07",
+   "montant": 59.46,
+   "libelle": "Parking",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0085",
+   "compte_id": "c_ing",
+   "date": "2026-01-10",
+   "montant": 82.94,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0086",
+   "compte_id": "c_bpo",
+   "date": "2026-01-10",
+   "montant": 88.78,
+   "libelle": "Restaurant",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0087",
+   "compte_id": "c_ing",
+   "date": "2026-01-12",
+   "montant": 136.76,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0088",
+   "compte_id": "c_ing",
+   "date": "2026-01-14",
+   "montant": 50.57,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0089",
+   "compte_id": "c_ing",
+   "date": "2026-01-17",
+   "montant": 123.51,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0090",
+   "compte_id": "c_ing",
+   "date": "2026-01-17",
+   "montant": 63.88,
+   "libelle": "Livre",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0091",
+   "compte_id": "c_ing",
+   "date": "2026-01-21",
+   "montant": 120.87,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0092",
+   "compte_id": "c_bpo",
+   "date": "2026-01-21",
+   "montant": 59.92,
+   "libelle": "Péage",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0093",
+   "compte_id": "c_ing",
+   "date": "2026-01-24",
+   "montant": 94.25,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0094",
+   "compte_id": "c_bpo",
+   "date": "2026-01-24",
+   "montant": 25.02,
+   "libelle": "Restaurant",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0095",
+   "compte_id": "c_ing",
+   "date": "2026-01-26",
+   "montant": 64.96,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0096",
+   "compte_id": "c_ing",
+   "date": "2026-01-28",
+   "montant": 89.37,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0097",
+   "compte_id": "c_bpo",
+   "date": "2026-01-30",
+   "montant": 48.93,
+   "libelle": "Jardinerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0098",
+   "compte_id": "c_ing",
+   "date": "2026-01-31",
+   "montant": 139.79,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0099",
+   "compte_id": "c_bpo",
+   "date": "2026-01-31",
+   "montant": 38.18,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0100",
+   "compte_id": "c_bpo",
+   "date": "2026-01-31",
+   "montant": 33.14,
+   "libelle": "Jardinerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0101",
+   "compte_id": "c_ing",
+   "date": "2026-02-02",
+   "montant": 76.53,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0102",
+   "compte_id": "c_bpo",
+   "date": "2026-02-03",
+   "montant": 83.14,
+   "libelle": "Pharmacie parapharm.",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0103",
+   "compte_id": "c_ing",
+   "date": "2026-02-04",
+   "montant": 85.86,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0104",
+   "compte_id": "c_ing",
+   "date": "2026-02-07",
+   "montant": 31.83,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0105",
+   "compte_id": "c_bpo",
+   "date": "2026-02-07",
+   "montant": 58.94,
+   "libelle": "Carburant",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0106",
+   "compte_id": "c_ing",
+   "date": "2026-02-11",
+   "montant": 140.11,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0107",
+   "compte_id": "c_ing",
+   "date": "2026-02-14",
+   "montant": 92.13,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0108",
+   "compte_id": "c_bpo",
+   "date": "2026-02-14",
+   "montant": 65.47,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0109",
+   "compte_id": "c_bpo",
+   "date": "2026-02-14",
+   "montant": 69.11,
+   "libelle": "Animalerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0110",
+   "compte_id": "c_ing",
+   "date": "2026-02-16",
+   "montant": 71.58,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0111",
+   "compte_id": "c_ing",
+   "date": "2026-02-17",
+   "montant": 63.56,
+   "libelle": "Pharmacie parapharm.",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0112",
+   "compte_id": "c_ing",
+   "date": "2026-02-18",
+   "montant": 137.09,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0113",
+   "compte_id": "c_ing",
+   "date": "2026-02-21",
+   "montant": 85.92,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0114",
+   "compte_id": "c_bpo",
+   "date": "2026-02-21",
+   "montant": 70.46,
+   "libelle": "Parking",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0115",
+   "compte_id": "c_ing",
+   "date": "2026-02-25",
+   "montant": 88.89,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0116",
+   "compte_id": "c_ing",
+   "date": "2026-02-28",
+   "montant": 81.45,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0117",
+   "compte_id": "c_bpo",
+   "date": "2026-02-28",
+   "montant": 34.54,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0118",
+   "compte_id": "c_ing",
+   "date": "2026-03-02",
+   "montant": 91.75,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0119",
+   "compte_id": "c_ing",
+   "date": "2026-03-04",
+   "montant": 55.59,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0120",
+   "compte_id": "c_ing",
+   "date": "2026-03-07",
+   "montant": 71.15,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0121",
+   "compte_id": "c_bpo",
+   "date": "2026-03-07",
+   "montant": 33.91,
+   "libelle": "Restaurant",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0122",
+   "compte_id": "c_bpo",
+   "date": "2026-03-07",
+   "montant": 83.32,
+   "libelle": "Parking",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0123",
+   "compte_id": "c_ing",
+   "date": "2026-03-11",
+   "montant": 57.91,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0124",
+   "compte_id": "c_ing",
+   "date": "2026-03-14",
+   "montant": 124.69,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0125",
+   "compte_id": "c_ing",
+   "date": "2026-03-14",
+   "montant": 26.94,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0126",
+   "compte_id": "c_ing",
+   "date": "2026-03-16",
+   "montant": 34.3,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0127",
+   "compte_id": "c_ing",
+   "date": "2026-03-17",
+   "montant": 73.95,
+   "libelle": "Quincaillerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0128",
+   "compte_id": "c_ing",
+   "date": "2026-03-18",
+   "montant": 55.28,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0129",
+   "compte_id": "c_ing",
+   "date": "2026-03-21",
+   "montant": 60.68,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0130",
+   "compte_id": "c_bpo",
+   "date": "2026-03-21",
+   "montant": 82.64,
+   "libelle": "Concert",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0131",
+   "compte_id": "c_bpo",
+   "date": "2026-03-21",
+   "montant": 88.69,
+   "libelle": "Péage",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0132",
+   "compte_id": "c_ing",
+   "date": "2026-03-25",
+   "montant": 43.16,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0133",
+   "compte_id": "c_ing",
+   "date": "2026-03-28",
+   "montant": 131.4,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0134",
+   "compte_id": "c_bpo",
+   "date": "2026-03-28",
+   "montant": 46.57,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0135",
+   "compte_id": "c_ing",
+   "date": "2026-03-30",
+   "montant": 30.21,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0136",
+   "compte_id": "c_ing",
+   "date": "2026-04-01",
+   "montant": 78.36,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0137",
+   "compte_id": "c_ing",
+   "date": "2026-04-04",
+   "montant": 82.37,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0138",
+   "compte_id": "c_bpo",
+   "date": "2026-04-04",
+   "montant": 32.97,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0139",
+   "compte_id": "c_ing",
+   "date": "2026-04-06",
+   "montant": 55.55,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0140",
+   "compte_id": "c_bpo",
+   "date": "2026-04-07",
+   "montant": 47.4,
+   "libelle": "Parking",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0141",
+   "compte_id": "c_ing",
+   "date": "2026-04-08",
+   "montant": 131.2,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0142",
+   "compte_id": "c_ing",
+   "date": "2026-04-11",
+   "montant": 34.24,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0143",
+   "compte_id": "c_ing",
+   "date": "2026-04-15",
+   "montant": 68.21,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0144",
+   "compte_id": "c_ing",
+   "date": "2026-04-18",
+   "montant": 95.93,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0145",
+   "compte_id": "c_ing",
+   "date": "2026-04-20",
+   "montant": 134.79,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0146",
+   "compte_id": "c_bpo",
+   "date": "2026-04-21",
+   "montant": 88.29,
+   "libelle": "Péage",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0147",
+   "compte_id": "c_ing",
+   "date": "2026-04-22",
+   "montant": 68.25,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0148",
+   "compte_id": "c_ing",
+   "date": "2026-04-25",
+   "montant": 80.7,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0149",
+   "compte_id": "c_bpo",
+   "date": "2026-04-27",
+   "montant": 79.08,
+   "libelle": "Animalerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0150",
+   "compte_id": "c_ing",
+   "date": "2026-04-29",
+   "montant": 105.56,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0151",
+   "compte_id": "c_ing",
+   "date": "2026-05-02",
+   "montant": 89.17,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0152",
+   "compte_id": "c_bpo",
+   "date": "2026-05-02",
+   "montant": 58.14,
+   "libelle": "Concert",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0153",
+   "compte_id": "c_ing",
+   "date": "2026-05-04",
+   "montant": 91.21,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0154",
+   "compte_id": "c_ing",
+   "date": "2026-05-06",
+   "montant": 115.11,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0155",
+   "compte_id": "c_bpo",
+   "date": "2026-05-07",
+   "montant": 89.37,
+   "libelle": "Transports en commun",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0156",
+   "compte_id": "c_ing",
+   "date": "2026-05-09",
+   "montant": 138.6,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0157",
+   "compte_id": "c_ing",
+   "date": "2026-05-09",
+   "montant": 69.8,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0158",
+   "compte_id": "c_ing",
+   "date": "2026-05-13",
+   "montant": 134.79,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0159",
+   "compte_id": "c_ing",
+   "date": "2026-05-16",
+   "montant": 112.65,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0160",
+   "compte_id": "c_bpo",
+   "date": "2026-05-16",
+   "montant": 82.87,
+   "libelle": "Livre",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0161",
+   "compte_id": "c_ing",
+   "date": "2026-05-18",
+   "montant": 141.42,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0162",
+   "compte_id": "c_ing",
+   "date": "2026-05-20",
+   "montant": 129.87,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0163",
+   "compte_id": "c_bpo",
+   "date": "2026-05-21",
+   "montant": 74.75,
+   "libelle": "Train",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0164",
+   "compte_id": "c_ing",
+   "date": "2026-05-23",
+   "montant": 53.04,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0165",
+   "compte_id": "c_bpo",
+   "date": "2026-05-23",
+   "montant": 79.89,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0166",
+   "compte_id": "c_ing",
+   "date": "2026-05-27",
+   "montant": 125.79,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0167",
+   "compte_id": "c_ing",
+   "date": "2026-05-28",
+   "montant": 61.35,
+   "libelle": "Jardinerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0168",
+   "compte_id": "c_ing",
+   "date": "2026-05-30",
+   "montant": 117.24,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0169",
+   "compte_id": "c_ing",
+   "date": "2026-05-30",
+   "montant": 39.08,
+   "libelle": "Cinéma",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0170",
+   "compte_id": "c_ing",
+   "date": "2026-06-03",
+   "montant": 52.14,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0171",
+   "compte_id": "c_ing",
+   "date": "2026-06-03",
+   "montant": 19.78,
+   "libelle": "Jardinerie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0172",
+   "compte_id": "c_ing",
+   "date": "2026-06-06",
+   "montant": 105.44,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0173",
+   "compte_id": "c_bpo",
+   "date": "2026-06-06",
+   "montant": 57.63,
+   "libelle": "Restaurant",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0174",
+   "compte_id": "c_bpo",
+   "date": "2026-06-07",
+   "montant": 70.6,
+   "libelle": "Péage",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0175",
+   "compte_id": "c_ing",
+   "date": "2026-06-08",
+   "montant": 142.58,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0176",
+   "compte_id": "c_ing",
+   "date": "2026-06-10",
+   "montant": 90.14,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0177",
+   "compte_id": "c_bpo",
+   "date": "2026-06-10",
+   "montant": 75.17,
+   "libelle": "Pharmacie parapharm.",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0178",
+   "compte_id": "c_ing",
+   "date": "2026-06-11",
+   "montant": 25.43,
+   "libelle": "Pharmacie parapharm.",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0179",
+   "compte_id": "c_ing",
+   "date": "2026-06-13",
+   "montant": 78.24,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0180",
+   "compte_id": "c_ing",
+   "date": "2026-06-17",
+   "montant": 46.37,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0181",
+   "compte_id": "c_ing",
+   "date": "2026-06-20",
+   "montant": 35.59,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0182",
+   "compte_id": "c_ing",
+   "date": "2026-06-20",
+   "montant": 81.25,
+   "libelle": "Livre",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0183",
+   "compte_id": "c_bpo",
+   "date": "2026-06-21",
+   "montant": 55.66,
+   "libelle": "Train",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0184",
+   "compte_id": "c_ing",
+   "date": "2026-06-22",
+   "montant": 104.0,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0185",
+   "compte_id": "c_ing",
+   "date": "2026-06-24",
+   "montant": 88.68,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0186",
+   "compte_id": "c_ing",
+   "date": "2026-06-27",
+   "montant": 91.18,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0187",
+   "compte_id": "c_bpo",
+   "date": "2026-06-27",
+   "montant": 86.97,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0188",
+   "compte_id": "c_ing",
+   "date": "2026-07-01",
+   "montant": 41.63,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0189",
+   "compte_id": "c_ing",
+   "date": "2026-07-04",
+   "montant": 61.6,
+   "libelle": "Boucherie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0190",
+   "compte_id": "c_ing",
+   "date": "2026-07-06",
+   "montant": 138.5,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0191",
+   "compte_id": "c_bpo",
+   "date": "2026-07-06",
+   "montant": 62.15,
+   "libelle": "Pharmacie parapharm.",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0192",
+   "compte_id": "c_bpo",
+   "date": "2026-07-07",
+   "montant": 48.92,
+   "libelle": "Transports en commun",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0193",
+   "compte_id": "c_ing",
+   "date": "2026-07-08",
+   "montant": 63.91,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0194",
+   "compte_id": "c_bpo",
+   "date": "2026-07-08",
+   "montant": 86.36,
+   "libelle": "Papeterie",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0195",
+   "compte_id": "c_ing",
+   "date": "2026-07-11",
+   "montant": 82.41,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0196",
+   "compte_id": "c_ing",
+   "date": "2026-07-11",
+   "montant": 93.35,
+   "libelle": "Café",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0197",
+   "compte_id": "c_ing",
+   "date": "2026-07-15",
+   "montant": 81.79,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0198",
+   "compte_id": "c_ing",
+   "date": "2026-07-18",
+   "montant": 135.85,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0199",
+   "compte_id": "c_ing",
+   "date": "2026-07-18",
+   "montant": 24.53,
+   "libelle": "Restaurant",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0200",
+   "compte_id": "c_ing",
+   "date": "2026-07-20",
+   "montant": 62.01,
+   "libelle": "Marché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0201",
+   "compte_id": "c_bpo",
+   "date": "2026-07-21",
+   "montant": 82.43,
+   "libelle": "Péage",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0202",
+   "compte_id": "c_ing",
+   "date": "2026-07-22",
+   "montant": 33.49,
+   "libelle": "Épicerie bio",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0203",
+   "compte_id": "c_ing",
+   "date": "2026-07-25",
+   "montant": 67.47,
+   "libelle": "Boulangerie",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0204",
+   "compte_id": "c_bpo",
+   "date": "2026-07-25",
+   "montant": 37.83,
+   "libelle": "Livre",
+   "categorie": "Loisirs",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0205",
+   "compte_id": "c_ing",
+   "date": "2026-07-29",
+   "montant": 41.25,
+   "libelle": "Supermarché",
+   "categorie": "Alimentation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0206",
+   "compte_id": "c_ing",
+   "date": "2026-02-14",
+   "montant": 320.0,
+   "libelle": "Chaudière — entretien annuel",
+   "categorie": "Logement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0207",
+   "compte_id": "c_ing",
+   "date": "2026-03-02",
+   "montant": 189.9,
+   "libelle": "Lunettes Noa",
+   "categorie": "Santé",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0208",
+   "compte_id": "c_bpo",
+   "date": "2026-03-21",
+   "montant": 640.0,
+   "libelle": "Réparation voiture",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0209",
+   "compte_id": "c_ing",
+   "date": "2026-04-11",
+   "montant": 245.0,
+   "libelle": "Vêtements printemps",
+   "categorie": "Vêtements",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0210",
+   "compte_id": "c_ing",
+   "date": "2026-04-28",
+   "montant": 128.5,
+   "libelle": "Anniversaire — cadeau",
+   "categorie": "Cadeaux",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0211",
+   "compte_id": "c_ing",
+   "date": "2026-05-09",
+   "montant": 1450.0,
+   "libelle": "Acompte location été",
+   "categorie": "Vacances",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0212",
+   "compte_id": "c_bpo",
+   "date": "2026-05-23",
+   "montant": 96.0,
+   "libelle": "Dentiste",
+   "categorie": "Santé",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0213",
+   "compte_id": "c_ing",
+   "date": "2026-06-06",
+   "montant": 415.0,
+   "libelle": "Stage de voile Noa",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0214",
+   "compte_id": "c_ing",
+   "date": "2026-06-19",
+   "montant": 289.0,
+   "libelle": "Électroménager",
+   "categorie": "Achats divers",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0215",
+   "compte_id": "c_bpo",
+   "date": "2026-07-04",
+   "montant": 173.0,
+   "libelle": "Pneus",
+   "categorie": "Transports",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0216",
+   "compte_id": "c_ing",
+   "date": "2026-07-24",
+   "montant": 980.0,
+   "libelle": "Solde location été",
+   "categorie": "Vacances",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0217",
+   "compte_id": "c_ing",
+   "date": "2026-07-30",
+   "montant": 210.0,
+   "libelle": "Rentrée scolaire",
+   "categorie": "Éducation",
+   "type": "depense",
+   "pointe": false,
+   "recur_id": null
+  },
+  {
+   "id": "t0218",
+   "compte_id": "c_egp",
+   "date": "2026-02-18",
+   "montant": 12500,
+   "libelle": "Frais de gestion",
+   "categorie": "Frais bancaires",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0219",
+   "compte_id": "c_egp",
+   "date": "2026-05-12",
+   "montant": 30000,
+   "libelle": "Intérêts annuels",
+   "categorie": "Salaires",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0220",
+   "compte_id": "c_enf",
+   "date": "2026-01-15",
+   "montant": 50.0,
+   "libelle": "Versement mensuel",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0221",
+   "compte_id": "c_enf",
+   "date": "2026-04-15",
+   "montant": 150.0,
+   "libelle": "Cadeau anniversaire",
+   "categorie": "Cadeaux",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null
+  },
+  {
+   "id": "t0223",
+   "compte_id": "c_ing",
+   "date": "2026-01-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0222",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0224",
+   "compte_id": "c_liv1",
+   "date": "2026-01-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0222",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0226",
+   "compte_id": "c_ing",
+   "date": "2026-02-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0225",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0227",
+   "compte_id": "c_liv1",
+   "date": "2026-02-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0225",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0229",
+   "compte_id": "c_ing",
+   "date": "2026-03-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0228",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0230",
+   "compte_id": "c_liv1",
+   "date": "2026-03-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0228",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0232",
+   "compte_id": "c_ing",
+   "date": "2026-04-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0231",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0233",
+   "compte_id": "c_liv1",
+   "date": "2026-04-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0231",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0235",
+   "compte_id": "c_ing",
+   "date": "2026-05-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0234",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0236",
+   "compte_id": "c_liv1",
+   "date": "2026-05-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0234",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0238",
+   "compte_id": "c_ing",
+   "date": "2026-06-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0237",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0239",
+   "compte_id": "c_liv1",
+   "date": "2026-06-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0237",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0241",
+   "compte_id": "c_ing",
+   "date": "2026-07-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0240",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0242",
+   "compte_id": "c_liv1",
+   "date": "2026-07-02",
+   "montant": 400.0,
+   "libelle": "Épargne mensuelle",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0240",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0244",
+   "compte_id": "c_bpo",
+   "date": "2026-03-12",
+   "montant": 1200.0,
+   "libelle": "Mise en réserve",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0243",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0245",
+   "compte_id": "c_ldds",
+   "date": "2026-03-12",
+   "montant": 1200.0,
+   "libelle": "Mise en réserve",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0243",
+   "virement_sens": "credit"
+  },
+  {
+   "id": "t0247",
+   "compte_id": "c_liv2",
+   "date": "2026-06-25",
+   "montant": 800.0,
+   "libelle": "Renfort compte joint",
+   "categorie": "Virement",
+   "type": "depense",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0246",
+   "virement_sens": "debit"
+  },
+  {
+   "id": "t0248",
+   "compte_id": "c_ing",
+   "date": "2026-06-25",
+   "montant": 800.0,
+   "libelle": "Renfort compte joint",
+   "categorie": "Virement",
+   "type": "revenu",
+   "pointe": true,
+   "recur_id": null,
+   "virement_id": "v0246",
+   "virement_sens": "credit"
+  }
+ ],
+ "recurrences": [
+  {
+   "id": "r0001",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-27",
+   "prochaine_date": "2026-01-27",
+   "montant": 2850.0,
+   "type": "revenu",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Salaire Camille",
+   "categorie": "Salaires"
+  },
+  {
+   "id": "r0002",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-01-28",
+   "prochaine_date": "2026-01-28",
+   "montant": 2380.0,
+   "type": "revenu",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Salaire Dominique",
+   "categorie": "Salaires"
+  },
+  {
+   "id": "r0003",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-05",
+   "prochaine_date": "2026-01-05",
+   "montant": 185.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Électricité & gaz",
+   "categorie": "Charges mensuelles"
+  },
+  {
+   "id": "r0004",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-08",
+   "prochaine_date": "2026-01-08",
+   "montant": 42.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Internet + mobile",
+   "categorie": "Charges mensuelles"
+  },
+  {
+   "id": "r0005",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-10",
+   "prochaine_date": "2026-01-10",
+   "montant": 68.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Eau",
+   "categorie": "Charges mensuelles"
+  },
+  {
+   "id": "r0006",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-15",
+   "prochaine_date": "2026-01-15",
+   "montant": 118.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Assurance habitation",
+   "categorie": "Assurances"
+  },
+  {
+   "id": "r0007",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-01-03",
+   "prochaine_date": "2026-01-03",
+   "montant": 74.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Assurance auto",
+   "categorie": "Assurances"
+  },
+  {
+   "id": "r0008",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-01-12",
+   "prochaine_date": "2026-01-12",
+   "montant": 14.99,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Streaming",
+   "categorie": "Abonnements"
+  },
+  {
+   "id": "r0009",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-01-20",
+   "prochaine_date": "2026-01-20",
+   "montant": 29.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Salle de sport",
+   "categorie": "Loisirs"
+  },
+  {
+   "id": "r0010",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-01-04",
+   "prochaine_date": "2026-01-04",
+   "montant": 240.0,
+   "type": "depense",
+   "freq": "mensuel",
+   "date_fin": null,
+   "libelle": "Crèche / garderie",
+   "categorie": "Éducation"
+  },
+  {
+   "id": "r0011",
+   "compte_id": "c_ing",
+   "date_debut": "2026-01-15",
+   "prochaine_date": "2026-01-15",
+   "montant": 35.0,
+   "type": "depense",
+   "freq": "trimestriel",
+   "date_fin": null,
+   "libelle": "Frais de tenue de compte",
+   "categorie": "Frais bancaires"
+  },
+  {
+   "id": "r0012",
+   "compte_id": "c_bpo",
+   "date_debut": "2026-11-20",
+   "prochaine_date": "2026-11-20",
+   "montant": 310.0,
+   "type": "depense",
+   "freq": "annuel",
+   "date_fin": null,
+   "libelle": "Taxe habitation",
+   "categorie": "Logement"
+  }
+ ],
+ "categories": [
+  "Abonnements",
+  "Achats divers",
+  "Alimentation",
+  "Assurances",
+  "Cadeaux",
+  "Charges mensuelles",
+  "Crédit",
+  "Frais bancaires",
+  "Logement",
+  "Loisirs",
+  "Salaires",
+  "Santé",
+  "Transports",
+  "Vacances",
+  "Virement",
+  "Vêtements",
+  "Éducation"
+ ],
+ "credits": [
+  {
+   "id": "cr_immo",
+   "nom": "Crédit immobilier",
+   "ref": "HYP-4471902",
+   "montant": 198500,
+   "duree": 222,
+   "taux": 2.85,
+   "mensualite": 1151.52,
+   "compte_id": "c_ing",
+   "echeances": [
+    {
+     "n": 1,
+     "date": "2026-01-05",
+     "capital": 680.08,
+     "interet": 471.44,
+     "reste": 197819.92,
+     "paye": true
+    },
+    {
+     "n": 2,
+     "date": "2026-02-05",
+     "capital": 681.7,
+     "interet": 469.82,
+     "reste": 197138.22,
+     "paye": true
+    },
+    {
+     "n": 3,
+     "date": "2026-03-05",
+     "capital": 683.32,
+     "interet": 468.2,
+     "reste": 196454.91,
+     "paye": true
+    },
+    {
+     "n": 4,
+     "date": "2026-04-05",
+     "capital": 684.94,
+     "interet": 466.58,
+     "reste": 195769.97,
+     "paye": true
+    },
+    {
+     "n": 5,
+     "date": "2026-05-05",
+     "capital": 686.56,
+     "interet": 464.95,
+     "reste": 195083.4,
+     "paye": true
+    },
+    {
+     "n": 6,
+     "date": "2026-06-05",
+     "capital": 688.2,
+     "interet": 463.32,
+     "reste": 194395.21,
+     "paye": true
+    },
+    {
+     "n": 7,
+     "date": "2026-07-05",
+     "capital": 689.83,
+     "interet": 461.69,
+     "reste": 193705.38,
+     "paye": true
+    },
+    {
+     "n": 8,
+     "date": "2026-08-05",
+     "capital": 691.47,
+     "interet": 460.05,
+     "reste": 193013.91,
+     "paye": false
+    },
+    {
+     "n": 9,
+     "date": "2026-09-05",
+     "capital": 693.11,
+     "interet": 458.41,
+     "reste": 192320.8,
+     "paye": false
+    },
+    {
+     "n": 10,
+     "date": "2026-10-05",
+     "capital": 694.76,
+     "interet": 456.76,
+     "reste": 191626.04,
+     "paye": false
+    },
+    {
+     "n": 11,
+     "date": "2026-11-05",
+     "capital": 696.41,
+     "interet": 455.11,
+     "reste": 190929.64,
+     "paye": false
+    },
+    {
+     "n": 12,
+     "date": "2026-12-05",
+     "capital": 698.06,
+     "interet": 453.46,
+     "reste": 190231.58,
+     "paye": false
+    },
+    {
+     "n": 13,
+     "date": "2027-01-05",
+     "capital": 699.72,
+     "interet": 451.8,
+     "reste": 189531.86,
+     "paye": false
+    },
+    {
+     "n": 14,
+     "date": "2027-02-05",
+     "capital": 701.38,
+     "interet": 450.14,
+     "reste": 188830.48,
+     "paye": false
+    },
+    {
+     "n": 15,
+     "date": "2027-03-05",
+     "capital": 703.05,
+     "interet": 448.47,
+     "reste": 188127.43,
+     "paye": false
+    },
+    {
+     "n": 16,
+     "date": "2027-04-05",
+     "capital": 704.72,
+     "interet": 446.8,
+     "reste": 187422.72,
+     "paye": false
+    },
+    {
+     "n": 17,
+     "date": "2027-05-05",
+     "capital": 706.39,
+     "interet": 445.13,
+     "reste": 186716.33,
+     "paye": false
+    },
+    {
+     "n": 18,
+     "date": "2027-06-05",
+     "capital": 708.07,
+     "interet": 443.45,
+     "reste": 186008.26,
+     "paye": false
+    },
+    {
+     "n": 19,
+     "date": "2027-07-05",
+     "capital": 709.75,
+     "interet": 441.77,
+     "reste": 185298.51,
+     "paye": false
+    },
+    {
+     "n": 20,
+     "date": "2027-08-05",
+     "capital": 711.43,
+     "interet": 440.08,
+     "reste": 184587.08,
+     "paye": false
+    },
+    {
+     "n": 21,
+     "date": "2027-09-05",
+     "capital": 713.12,
+     "interet": 438.39,
+     "reste": 183873.95,
+     "paye": false
+    },
+    {
+     "n": 22,
+     "date": "2027-10-05",
+     "capital": 714.82,
+     "interet": 436.7,
+     "reste": 183159.13,
+     "paye": false
+    },
+    {
+     "n": 23,
+     "date": "2027-11-05",
+     "capital": 716.52,
+     "interet": 435.0,
+     "reste": 182442.62,
+     "paye": false
+    },
+    {
+     "n": 24,
+     "date": "2027-12-05",
+     "capital": 718.22,
+     "interet": 433.3,
+     "reste": 181724.4,
+     "paye": false
+    },
+    {
+     "n": 25,
+     "date": "2028-01-05",
+     "capital": 719.92,
+     "interet": 431.6,
+     "reste": 181004.48,
+     "paye": false
+    },
+    {
+     "n": 26,
+     "date": "2028-02-05",
+     "capital": 721.63,
+     "interet": 429.89,
+     "reste": 180282.85,
+     "paye": false
+    },
+    {
+     "n": 27,
+     "date": "2028-03-05",
+     "capital": 723.35,
+     "interet": 428.17,
+     "reste": 179559.5,
+     "paye": false
+    },
+    {
+     "n": 28,
+     "date": "2028-04-05",
+     "capital": 725.06,
+     "interet": 426.45,
+     "reste": 178834.43,
+     "paye": false
+    },
+    {
+     "n": 29,
+     "date": "2028-05-05",
+     "capital": 726.79,
+     "interet": 424.73,
+     "reste": 178107.65,
+     "paye": false
+    },
+    {
+     "n": 30,
+     "date": "2028-06-05",
+     "capital": 728.51,
+     "interet": 423.01,
+     "reste": 177379.13,
+     "paye": false
+    },
+    {
+     "n": 31,
+     "date": "2028-07-05",
+     "capital": 730.24,
+     "interet": 421.28,
+     "reste": 176648.89,
+     "paye": false
+    },
+    {
+     "n": 32,
+     "date": "2028-08-05",
+     "capital": 731.98,
+     "interet": 419.54,
+     "reste": 175916.91,
+     "paye": false
+    },
+    {
+     "n": 33,
+     "date": "2028-09-05",
+     "capital": 733.72,
+     "interet": 417.8,
+     "reste": 175183.2,
+     "paye": false
+    },
+    {
+     "n": 34,
+     "date": "2028-10-05",
+     "capital": 735.46,
+     "interet": 416.06,
+     "reste": 174447.74,
+     "paye": false
+    },
+    {
+     "n": 35,
+     "date": "2028-11-05",
+     "capital": 737.21,
+     "interet": 414.31,
+     "reste": 173710.53,
+     "paye": false
+    },
+    {
+     "n": 36,
+     "date": "2028-12-05",
+     "capital": 738.96,
+     "interet": 412.56,
+     "reste": 172971.58,
+     "paye": false
+    },
+    {
+     "n": 37,
+     "date": "2029-01-05",
+     "capital": 740.71,
+     "interet": 410.81,
+     "reste": 172230.87,
+     "paye": false
+    },
+    {
+     "n": 38,
+     "date": "2029-02-05",
+     "capital": 742.47,
+     "interet": 409.05,
+     "reste": 171488.4,
+     "paye": false
+    },
+    {
+     "n": 39,
+     "date": "2029-03-05",
+     "capital": 744.23,
+     "interet": 407.28,
+     "reste": 170744.16,
+     "paye": false
+    },
+    {
+     "n": 40,
+     "date": "2029-04-05",
+     "capital": 746.0,
+     "interet": 405.52,
+     "reste": 169998.16,
+     "paye": false
+    },
+    {
+     "n": 41,
+     "date": "2029-05-05",
+     "capital": 747.77,
+     "interet": 403.75,
+     "reste": 169250.39,
+     "paye": false
+    },
+    {
+     "n": 42,
+     "date": "2029-06-05",
+     "capital": 749.55,
+     "interet": 401.97,
+     "reste": 168500.84,
+     "paye": false
+    },
+    {
+     "n": 43,
+     "date": "2029-07-05",
+     "capital": 751.33,
+     "interet": 400.19,
+     "reste": 167749.51,
+     "paye": false
+    },
+    {
+     "n": 44,
+     "date": "2029-08-05",
+     "capital": 753.11,
+     "interet": 398.41,
+     "reste": 166996.4,
+     "paye": false
+    },
+    {
+     "n": 45,
+     "date": "2029-09-05",
+     "capital": 754.9,
+     "interet": 396.62,
+     "reste": 166241.5,
+     "paye": false
+    },
+    {
+     "n": 46,
+     "date": "2029-10-05",
+     "capital": 756.69,
+     "interet": 394.82,
+     "reste": 165484.8,
+     "paye": false
+    },
+    {
+     "n": 47,
+     "date": "2029-11-05",
+     "capital": 758.49,
+     "interet": 393.03,
+     "reste": 164726.31,
+     "paye": false
+    },
+    {
+     "n": 48,
+     "date": "2029-12-05",
+     "capital": 760.29,
+     "interet": 391.22,
+     "reste": 163966.02,
+     "paye": false
+    },
+    {
+     "n": 49,
+     "date": "2030-01-05",
+     "capital": 762.1,
+     "interet": 389.42,
+     "reste": 163203.92,
+     "paye": false
+    },
+    {
+     "n": 50,
+     "date": "2030-02-05",
+     "capital": 763.91,
+     "interet": 387.61,
+     "reste": 162440.01,
+     "paye": false
+    },
+    {
+     "n": 51,
+     "date": "2030-03-05",
+     "capital": 765.72,
+     "interet": 385.8,
+     "reste": 161674.28,
+     "paye": false
+    },
+    {
+     "n": 52,
+     "date": "2030-04-05",
+     "capital": 767.54,
+     "interet": 383.98,
+     "reste": 160906.74,
+     "paye": false
+    },
+    {
+     "n": 53,
+     "date": "2030-05-05",
+     "capital": 769.36,
+     "interet": 382.15,
+     "reste": 160137.38,
+     "paye": false
+    },
+    {
+     "n": 54,
+     "date": "2030-06-05",
+     "capital": 771.19,
+     "interet": 380.33,
+     "reste": 159366.18,
+     "paye": false
+    },
+    {
+     "n": 55,
+     "date": "2030-07-05",
+     "capital": 773.02,
+     "interet": 378.49,
+     "reste": 158593.16,
+     "paye": false
+    },
+    {
+     "n": 56,
+     "date": "2030-08-05",
+     "capital": 774.86,
+     "interet": 376.66,
+     "reste": 157818.3,
+     "paye": false
+    },
+    {
+     "n": 57,
+     "date": "2030-09-05",
+     "capital": 776.7,
+     "interet": 374.82,
+     "reste": 157041.6,
+     "paye": false
+    },
+    {
+     "n": 58,
+     "date": "2030-10-05",
+     "capital": 778.54,
+     "interet": 372.97,
+     "reste": 156263.06,
+     "paye": false
+    },
+    {
+     "n": 59,
+     "date": "2030-11-05",
+     "capital": 780.39,
+     "interet": 371.12,
+     "reste": 155482.66,
+     "paye": false
+    },
+    {
+     "n": 60,
+     "date": "2030-12-05",
+     "capital": 782.25,
+     "interet": 369.27,
+     "reste": 154700.42,
+     "paye": false
+    },
+    {
+     "n": 61,
+     "date": "2031-01-05",
+     "capital": 784.11,
+     "interet": 367.41,
+     "reste": 153916.31,
+     "paye": false
+    },
+    {
+     "n": 62,
+     "date": "2031-02-05",
+     "capital": 785.97,
+     "interet": 365.55,
+     "reste": 153130.34,
+     "paye": false
+    },
+    {
+     "n": 63,
+     "date": "2031-03-05",
+     "capital": 787.83,
+     "interet": 363.68,
+     "reste": 152342.51,
+     "paye": false
+    },
+    {
+     "n": 64,
+     "date": "2031-04-05",
+     "capital": 789.71,
+     "interet": 361.81,
+     "reste": 151552.8,
+     "paye": false
+    },
+    {
+     "n": 65,
+     "date": "2031-05-05",
+     "capital": 791.58,
+     "interet": 359.94,
+     "reste": 150761.22,
+     "paye": false
+    },
+    {
+     "n": 66,
+     "date": "2031-06-05",
+     "capital": 793.46,
+     "interet": 358.06,
+     "reste": 149967.76,
+     "paye": false
+    },
+    {
+     "n": 67,
+     "date": "2031-07-05",
+     "capital": 795.35,
+     "interet": 356.17,
+     "reste": 149172.42,
+     "paye": false
+    },
+    {
+     "n": 68,
+     "date": "2031-08-05",
+     "capital": 797.23,
+     "interet": 354.28,
+     "reste": 148375.18,
+     "paye": false
+    },
+    {
+     "n": 69,
+     "date": "2031-09-05",
+     "capital": 799.13,
+     "interet": 352.39,
+     "reste": 147576.06,
+     "paye": false
+    },
+    {
+     "n": 70,
+     "date": "2031-10-05",
+     "capital": 801.03,
+     "interet": 350.49,
+     "reste": 146775.03,
+     "paye": false
+    },
+    {
+     "n": 71,
+     "date": "2031-11-05",
+     "capital": 802.93,
+     "interet": 348.59,
+     "reste": 145972.1,
+     "paye": false
+    },
+    {
+     "n": 72,
+     "date": "2031-12-05",
+     "capital": 804.83,
+     "interet": 346.68,
+     "reste": 145167.27,
+     "paye": false
+    },
+    {
+     "n": 73,
+     "date": "2032-01-05",
+     "capital": 806.75,
+     "interet": 344.77,
+     "reste": 144360.52,
+     "paye": false
+    },
+    {
+     "n": 74,
+     "date": "2032-02-05",
+     "capital": 808.66,
+     "interet": 342.86,
+     "reste": 143551.86,
+     "paye": false
+    },
+    {
+     "n": 75,
+     "date": "2032-03-05",
+     "capital": 810.58,
+     "interet": 340.94,
+     "reste": 142741.28,
+     "paye": false
+    },
+    {
+     "n": 76,
+     "date": "2032-04-05",
+     "capital": 812.51,
+     "interet": 339.01,
+     "reste": 141928.77,
+     "paye": false
+    },
+    {
+     "n": 77,
+     "date": "2032-05-05",
+     "capital": 814.44,
+     "interet": 337.08,
+     "reste": 141114.33,
+     "paye": false
+    },
+    {
+     "n": 78,
+     "date": "2032-06-05",
+     "capital": 816.37,
+     "interet": 335.15,
+     "reste": 140297.96,
+     "paye": false
+    },
+    {
+     "n": 79,
+     "date": "2032-07-05",
+     "capital": 818.31,
+     "interet": 333.21,
+     "reste": 139479.65,
+     "paye": false
+    },
+    {
+     "n": 80,
+     "date": "2032-08-05",
+     "capital": 820.25,
+     "interet": 331.26,
+     "reste": 138659.39,
+     "paye": false
+    },
+    {
+     "n": 81,
+     "date": "2032-09-05",
+     "capital": 822.2,
+     "interet": 329.32,
+     "reste": 137837.19,
+     "paye": false
+    },
+    {
+     "n": 82,
+     "date": "2032-10-05",
+     "capital": 824.16,
+     "interet": 327.36,
+     "reste": 137013.04,
+     "paye": false
+    },
+    {
+     "n": 83,
+     "date": "2032-11-05",
+     "capital": 826.11,
+     "interet": 325.41,
+     "reste": 136186.92,
+     "paye": false
+    },
+    {
+     "n": 84,
+     "date": "2032-12-05",
+     "capital": 828.07,
+     "interet": 323.44,
+     "reste": 135358.85,
+     "paye": false
+    },
+    {
+     "n": 85,
+     "date": "2033-01-05",
+     "capital": 830.04,
+     "interet": 321.48,
+     "reste": 134528.81,
+     "paye": false
+    },
+    {
+     "n": 86,
+     "date": "2033-02-05",
+     "capital": 832.01,
+     "interet": 319.51,
+     "reste": 133696.8,
+     "paye": false
+    },
+    {
+     "n": 87,
+     "date": "2033-03-05",
+     "capital": 833.99,
+     "interet": 317.53,
+     "reste": 132862.81,
+     "paye": false
+    },
+    {
+     "n": 88,
+     "date": "2033-04-05",
+     "capital": 835.97,
+     "interet": 315.55,
+     "reste": 132026.84,
+     "paye": false
+    },
+    {
+     "n": 89,
+     "date": "2033-05-05",
+     "capital": 837.95,
+     "interet": 313.56,
+     "reste": 131188.88,
+     "paye": false
+    },
+    {
+     "n": 90,
+     "date": "2033-06-05",
+     "capital": 839.94,
+     "interet": 311.57,
+     "reste": 130348.94,
+     "paye": false
+    },
+    {
+     "n": 91,
+     "date": "2033-07-05",
+     "capital": 841.94,
+     "interet": 309.58,
+     "reste": 129507.0,
+     "paye": false
+    },
+    {
+     "n": 92,
+     "date": "2033-08-05",
+     "capital": 843.94,
+     "interet": 307.58,
+     "reste": 128663.06,
+     "paye": false
+    },
+    {
+     "n": 93,
+     "date": "2033-09-05",
+     "capital": 845.94,
+     "interet": 305.57,
+     "reste": 127817.12,
+     "paye": false
+    },
+    {
+     "n": 94,
+     "date": "2033-10-05",
+     "capital": 847.95,
+     "interet": 303.57,
+     "reste": 126969.16,
+     "paye": false
+    },
+    {
+     "n": 95,
+     "date": "2033-11-05",
+     "capital": 849.97,
+     "interet": 301.55,
+     "reste": 126119.2,
+     "paye": false
+    },
+    {
+     "n": 96,
+     "date": "2033-12-05",
+     "capital": 851.99,
+     "interet": 299.53,
+     "reste": 125267.21,
+     "paye": false
+    },
+    {
+     "n": 97,
+     "date": "2034-01-05",
+     "capital": 854.01,
+     "interet": 297.51,
+     "reste": 124413.2,
+     "paye": false
+    },
+    {
+     "n": 98,
+     "date": "2034-02-05",
+     "capital": 856.04,
+     "interet": 295.48,
+     "reste": 123557.16,
+     "paye": false
+    },
+    {
+     "n": 99,
+     "date": "2034-03-05",
+     "capital": 858.07,
+     "interet": 293.45,
+     "reste": 122699.09,
+     "paye": false
+    },
+    {
+     "n": 100,
+     "date": "2034-04-05",
+     "capital": 860.11,
+     "interet": 291.41,
+     "reste": 121838.99,
+     "paye": false
+    },
+    {
+     "n": 101,
+     "date": "2034-05-05",
+     "capital": 862.15,
+     "interet": 289.37,
+     "reste": 120976.84,
+     "paye": false
+    },
+    {
+     "n": 102,
+     "date": "2034-06-05",
+     "capital": 864.2,
+     "interet": 287.32,
+     "reste": 120112.64,
+     "paye": false
+    },
+    {
+     "n": 103,
+     "date": "2034-07-05",
+     "capital": 866.25,
+     "interet": 285.27,
+     "reste": 119246.39,
+     "paye": false
+    },
+    {
+     "n": 104,
+     "date": "2034-08-05",
+     "capital": 868.31,
+     "interet": 283.21,
+     "reste": 118378.08,
+     "paye": false
+    },
+    {
+     "n": 105,
+     "date": "2034-09-05",
+     "capital": 870.37,
+     "interet": 281.15,
+     "reste": 117507.71,
+     "paye": false
+    },
+    {
+     "n": 106,
+     "date": "2034-10-05",
+     "capital": 872.44,
+     "interet": 279.08,
+     "reste": 116635.27,
+     "paye": false
+    },
+    {
+     "n": 107,
+     "date": "2034-11-05",
+     "capital": 874.51,
+     "interet": 277.01,
+     "reste": 115760.76,
+     "paye": false
+    },
+    {
+     "n": 108,
+     "date": "2034-12-05",
+     "capital": 876.59,
+     "interet": 274.93,
+     "reste": 114884.17,
+     "paye": false
+    },
+    {
+     "n": 109,
+     "date": "2035-01-05",
+     "capital": 878.67,
+     "interet": 272.85,
+     "reste": 114005.5,
+     "paye": false
+    },
+    {
+     "n": 110,
+     "date": "2035-02-05",
+     "capital": 880.76,
+     "interet": 270.76,
+     "reste": 113124.75,
+     "paye": false
+    },
+    {
+     "n": 111,
+     "date": "2035-03-05",
+     "capital": 882.85,
+     "interet": 268.67,
+     "reste": 112241.9,
+     "paye": false
+    },
+    {
+     "n": 112,
+     "date": "2035-04-05",
+     "capital": 884.94,
+     "interet": 266.57,
+     "reste": 111356.96,
+     "paye": false
+    },
+    {
+     "n": 113,
+     "date": "2035-05-05",
+     "capital": 887.05,
+     "interet": 264.47,
+     "reste": 110469.91,
+     "paye": false
+    },
+    {
+     "n": 114,
+     "date": "2035-06-05",
+     "capital": 889.15,
+     "interet": 262.37,
+     "reste": 109580.76,
+     "paye": false
+    },
+    {
+     "n": 115,
+     "date": "2035-07-05",
+     "capital": 891.26,
+     "interet": 260.25,
+     "reste": 108689.5,
+     "paye": false
+    },
+    {
+     "n": 116,
+     "date": "2035-08-05",
+     "capital": 893.38,
+     "interet": 258.14,
+     "reste": 107796.11,
+     "paye": false
+    },
+    {
+     "n": 117,
+     "date": "2035-09-05",
+     "capital": 895.5,
+     "interet": 256.02,
+     "reste": 106900.61,
+     "paye": false
+    },
+    {
+     "n": 118,
+     "date": "2035-10-05",
+     "capital": 897.63,
+     "interet": 253.89,
+     "reste": 106002.98,
+     "paye": false
+    },
+    {
+     "n": 119,
+     "date": "2035-11-05",
+     "capital": 899.76,
+     "interet": 251.76,
+     "reste": 105103.22,
+     "paye": false
+    },
+    {
+     "n": 120,
+     "date": "2035-12-05",
+     "capital": 901.9,
+     "interet": 249.62,
+     "reste": 104201.32,
+     "paye": false
+    },
+    {
+     "n": 121,
+     "date": "2036-01-05",
+     "capital": 904.04,
+     "interet": 247.48,
+     "reste": 103297.28,
+     "paye": false
+    },
+    {
+     "n": 122,
+     "date": "2036-02-05",
+     "capital": 906.19,
+     "interet": 245.33,
+     "reste": 102391.09,
+     "paye": false
+    },
+    {
+     "n": 123,
+     "date": "2036-03-05",
+     "capital": 908.34,
+     "interet": 243.18,
+     "reste": 101482.76,
+     "paye": false
+    },
+    {
+     "n": 124,
+     "date": "2036-04-05",
+     "capital": 910.5,
+     "interet": 241.02,
+     "reste": 100572.26,
+     "paye": false
+    },
+    {
+     "n": 125,
+     "date": "2036-05-05",
+     "capital": 912.66,
+     "interet": 238.86,
+     "reste": 99659.6,
+     "paye": false
+    },
+    {
+     "n": 126,
+     "date": "2036-06-05",
+     "capital": 914.83,
+     "interet": 236.69,
+     "reste": 98744.77,
+     "paye": false
+    },
+    {
+     "n": 127,
+     "date": "2036-07-05",
+     "capital": 917.0,
+     "interet": 234.52,
+     "reste": 97827.77,
+     "paye": false
+    },
+    {
+     "n": 128,
+     "date": "2036-08-05",
+     "capital": 919.18,
+     "interet": 232.34,
+     "reste": 96908.59,
+     "paye": false
+    },
+    {
+     "n": 129,
+     "date": "2036-09-05",
+     "capital": 921.36,
+     "interet": 230.16,
+     "reste": 95987.23,
+     "paye": false
+    },
+    {
+     "n": 130,
+     "date": "2036-10-05",
+     "capital": 923.55,
+     "interet": 227.97,
+     "reste": 95063.69,
+     "paye": false
+    },
+    {
+     "n": 131,
+     "date": "2036-11-05",
+     "capital": 925.74,
+     "interet": 225.78,
+     "reste": 94137.94,
+     "paye": false
+    },
+    {
+     "n": 132,
+     "date": "2036-12-05",
+     "capital": 927.94,
+     "interet": 223.58,
+     "reste": 93210.0,
+     "paye": false
+    },
+    {
+     "n": 133,
+     "date": "2037-01-05",
+     "capital": 930.14,
+     "interet": 221.37,
+     "reste": 92279.86,
+     "paye": false
+    },
+    {
+     "n": 134,
+     "date": "2037-02-05",
+     "capital": 932.35,
+     "interet": 219.16,
+     "reste": 91347.5,
+     "paye": false
+    },
+    {
+     "n": 135,
+     "date": "2037-03-05",
+     "capital": 934.57,
+     "interet": 216.95,
+     "reste": 90412.94,
+     "paye": false
+    },
+    {
+     "n": 136,
+     "date": "2037-04-05",
+     "capital": 936.79,
+     "interet": 214.73,
+     "reste": 89476.15,
+     "paye": false
+    },
+    {
+     "n": 137,
+     "date": "2037-05-05",
+     "capital": 939.01,
+     "interet": 212.51,
+     "reste": 88537.14,
+     "paye": false
+    },
+    {
+     "n": 138,
+     "date": "2037-06-05",
+     "capital": 941.24,
+     "interet": 210.28,
+     "reste": 87595.89,
+     "paye": false
+    },
+    {
+     "n": 139,
+     "date": "2037-07-05",
+     "capital": 943.48,
+     "interet": 208.04,
+     "reste": 86652.41,
+     "paye": false
+    },
+    {
+     "n": 140,
+     "date": "2037-08-05",
+     "capital": 945.72,
+     "interet": 205.8,
+     "reste": 85706.7,
+     "paye": false
+    },
+    {
+     "n": 141,
+     "date": "2037-09-05",
+     "capital": 947.97,
+     "interet": 203.55,
+     "reste": 84758.73,
+     "paye": false
+    },
+    {
+     "n": 142,
+     "date": "2037-10-05",
+     "capital": 950.22,
+     "interet": 201.3,
+     "reste": 83808.51,
+     "paye": false
+    },
+    {
+     "n": 143,
+     "date": "2037-11-05",
+     "capital": 952.47,
+     "interet": 199.05,
+     "reste": 82856.04,
+     "paye": false
+    },
+    {
+     "n": 144,
+     "date": "2037-12-05",
+     "capital": 954.74,
+     "interet": 196.78,
+     "reste": 81901.3,
+     "paye": false
+    },
+    {
+     "n": 145,
+     "date": "2038-01-05",
+     "capital": 957.0,
+     "interet": 194.52,
+     "reste": 80944.3,
+     "paye": false
+    },
+    {
+     "n": 146,
+     "date": "2038-02-05",
+     "capital": 959.28,
+     "interet": 192.24,
+     "reste": 79985.03,
+     "paye": false
+    },
+    {
+     "n": 147,
+     "date": "2038-03-05",
+     "capital": 961.55,
+     "interet": 189.96,
+     "reste": 79023.47,
+     "paye": false
+    },
+    {
+     "n": 148,
+     "date": "2038-04-05",
+     "capital": 963.84,
+     "interet": 187.68,
+     "reste": 78059.63,
+     "paye": false
+    },
+    {
+     "n": 149,
+     "date": "2038-05-05",
+     "capital": 966.13,
+     "interet": 185.39,
+     "reste": 77093.51,
+     "paye": false
+    },
+    {
+     "n": 150,
+     "date": "2038-06-05",
+     "capital": 968.42,
+     "interet": 183.1,
+     "reste": 76125.09,
+     "paye": false
+    },
+    {
+     "n": 151,
+     "date": "2038-07-05",
+     "capital": 970.72,
+     "interet": 180.8,
+     "reste": 75154.36,
+     "paye": false
+    },
+    {
+     "n": 152,
+     "date": "2038-08-05",
+     "capital": 973.03,
+     "interet": 178.49,
+     "reste": 74181.34,
+     "paye": false
+    },
+    {
+     "n": 153,
+     "date": "2038-09-05",
+     "capital": 975.34,
+     "interet": 176.18,
+     "reste": 73206.0,
+     "paye": false
+    },
+    {
+     "n": 154,
+     "date": "2038-10-05",
+     "capital": 977.65,
+     "interet": 173.86,
+     "reste": 72228.35,
+     "paye": false
+    },
+    {
+     "n": 155,
+     "date": "2038-11-05",
+     "capital": 979.98,
+     "interet": 171.54,
+     "reste": 71248.37,
+     "paye": false
+    },
+    {
+     "n": 156,
+     "date": "2038-12-05",
+     "capital": 982.3,
+     "interet": 169.21,
+     "reste": 70266.07,
+     "paye": false
+    },
+    {
+     "n": 157,
+     "date": "2039-01-05",
+     "capital": 984.64,
+     "interet": 166.88,
+     "reste": 69281.43,
+     "paye": false
+    },
+    {
+     "n": 158,
+     "date": "2039-02-05",
+     "capital": 986.98,
+     "interet": 164.54,
+     "reste": 68294.45,
+     "paye": false
+    },
+    {
+     "n": 159,
+     "date": "2039-03-05",
+     "capital": 989.32,
+     "interet": 162.2,
+     "reste": 67305.14,
+     "paye": false
+    },
+    {
+     "n": 160,
+     "date": "2039-04-05",
+     "capital": 991.67,
+     "interet": 159.85,
+     "reste": 66313.47,
+     "paye": false
+    },
+    {
+     "n": 161,
+     "date": "2039-05-05",
+     "capital": 994.02,
+     "interet": 157.49,
+     "reste": 65319.44,
+     "paye": false
+    },
+    {
+     "n": 162,
+     "date": "2039-06-05",
+     "capital": 996.38,
+     "interet": 155.13,
+     "reste": 64323.06,
+     "paye": false
+    },
+    {
+     "n": 163,
+     "date": "2039-07-05",
+     "capital": 998.75,
+     "interet": 152.77,
+     "reste": 63324.31,
+     "paye": false
+    },
+    {
+     "n": 164,
+     "date": "2039-08-05",
+     "capital": 1001.12,
+     "interet": 150.4,
+     "reste": 62323.18,
+     "paye": false
+    },
+    {
+     "n": 165,
+     "date": "2039-09-05",
+     "capital": 1003.5,
+     "interet": 148.02,
+     "reste": 61319.68,
+     "paye": false
+    },
+    {
+     "n": 166,
+     "date": "2039-10-05",
+     "capital": 1005.88,
+     "interet": 145.63,
+     "reste": 60313.8,
+     "paye": false
+    },
+    {
+     "n": 167,
+     "date": "2039-11-05",
+     "capital": 1008.27,
+     "interet": 143.25,
+     "reste": 59305.52,
+     "paye": false
+    },
+    {
+     "n": 168,
+     "date": "2039-12-05",
+     "capital": 1010.67,
+     "interet": 140.85,
+     "reste": 58294.86,
+     "paye": false
+    },
+    {
+     "n": 169,
+     "date": "2040-01-05",
+     "capital": 1013.07,
+     "interet": 138.45,
+     "reste": 57281.79,
+     "paye": false
+    },
+    {
+     "n": 170,
+     "date": "2040-02-05",
+     "capital": 1015.47,
+     "interet": 136.04,
+     "reste": 56266.31,
+     "paye": false
+    },
+    {
+     "n": 171,
+     "date": "2040-03-05",
+     "capital": 1017.89,
+     "interet": 133.63,
+     "reste": 55248.43,
+     "paye": false
+    },
+    {
+     "n": 172,
+     "date": "2040-04-05",
+     "capital": 1020.3,
+     "interet": 131.22,
+     "reste": 54228.12,
+     "paye": false
+    },
+    {
+     "n": 173,
+     "date": "2040-05-05",
+     "capital": 1022.73,
+     "interet": 128.79,
+     "reste": 53205.4,
+     "paye": false
+    },
+    {
+     "n": 174,
+     "date": "2040-06-05",
+     "capital": 1025.16,
+     "interet": 126.36,
+     "reste": 52180.24,
+     "paye": false
+    },
+    {
+     "n": 175,
+     "date": "2040-07-05",
+     "capital": 1027.59,
+     "interet": 123.93,
+     "reste": 51152.65,
+     "paye": false
+    },
+    {
+     "n": 176,
+     "date": "2040-08-05",
+     "capital": 1030.03,
+     "interet": 121.49,
+     "reste": 50122.62,
+     "paye": false
+    },
+    {
+     "n": 177,
+     "date": "2040-09-05",
+     "capital": 1032.48,
+     "interet": 119.04,
+     "reste": 49090.14,
+     "paye": false
+    },
+    {
+     "n": 178,
+     "date": "2040-10-05",
+     "capital": 1034.93,
+     "interet": 116.59,
+     "reste": 48055.21,
+     "paye": false
+    },
+    {
+     "n": 179,
+     "date": "2040-11-05",
+     "capital": 1037.39,
+     "interet": 114.13,
+     "reste": 47017.83,
+     "paye": false
+    },
+    {
+     "n": 180,
+     "date": "2040-12-05",
+     "capital": 1039.85,
+     "interet": 111.67,
+     "reste": 45977.98,
+     "paye": false
+    },
+    {
+     "n": 181,
+     "date": "2041-01-05",
+     "capital": 1042.32,
+     "interet": 109.2,
+     "reste": 44935.65,
+     "paye": false
+    },
+    {
+     "n": 182,
+     "date": "2041-02-05",
+     "capital": 1044.8,
+     "interet": 106.72,
+     "reste": 43890.86,
+     "paye": false
+    },
+    {
+     "n": 183,
+     "date": "2041-03-05",
+     "capital": 1047.28,
+     "interet": 104.24,
+     "reste": 42843.58,
+     "paye": false
+    },
+    {
+     "n": 184,
+     "date": "2041-04-05",
+     "capital": 1049.76,
+     "interet": 101.75,
+     "reste": 41793.82,
+     "paye": false
+    },
+    {
+     "n": 185,
+     "date": "2041-05-05",
+     "capital": 1052.26,
+     "interet": 99.26,
+     "reste": 40741.56,
+     "paye": false
+    },
+    {
+     "n": 186,
+     "date": "2041-06-05",
+     "capital": 1054.76,
+     "interet": 96.76,
+     "reste": 39686.8,
+     "paye": false
+    },
+    {
+     "n": 187,
+     "date": "2041-07-05",
+     "capital": 1057.26,
+     "interet": 94.26,
+     "reste": 38629.54,
+     "paye": false
+    },
+    {
+     "n": 188,
+     "date": "2041-08-05",
+     "capital": 1059.77,
+     "interet": 91.75,
+     "reste": 37569.76,
+     "paye": false
+    },
+    {
+     "n": 189,
+     "date": "2041-09-05",
+     "capital": 1062.29,
+     "interet": 89.23,
+     "reste": 36507.47,
+     "paye": false
+    },
+    {
+     "n": 190,
+     "date": "2041-10-05",
+     "capital": 1064.81,
+     "interet": 86.71,
+     "reste": 35442.66,
+     "paye": false
+    },
+    {
+     "n": 191,
+     "date": "2041-11-05",
+     "capital": 1067.34,
+     "interet": 84.18,
+     "reste": 34375.32,
+     "paye": false
+    },
+    {
+     "n": 192,
+     "date": "2041-12-05",
+     "capital": 1069.88,
+     "interet": 81.64,
+     "reste": 33305.44,
+     "paye": false
+    },
+    {
+     "n": 193,
+     "date": "2042-01-05",
+     "capital": 1072.42,
+     "interet": 79.1,
+     "reste": 32233.02,
+     "paye": false
+    },
+    {
+     "n": 194,
+     "date": "2042-02-05",
+     "capital": 1074.97,
+     "interet": 76.55,
+     "reste": 31158.06,
+     "paye": false
+    },
+    {
+     "n": 195,
+     "date": "2042-03-05",
+     "capital": 1077.52,
+     "interet": 74.0,
+     "reste": 30080.54,
+     "paye": false
+    },
+    {
+     "n": 196,
+     "date": "2042-04-05",
+     "capital": 1080.08,
+     "interet": 71.44,
+     "reste": 29000.46,
+     "paye": false
+    },
+    {
+     "n": 197,
+     "date": "2042-05-05",
+     "capital": 1082.64,
+     "interet": 68.88,
+     "reste": 27917.82,
+     "paye": false
+    },
+    {
+     "n": 198,
+     "date": "2042-06-05",
+     "capital": 1085.21,
+     "interet": 66.3,
+     "reste": 26832.61,
+     "paye": false
+    },
+    {
+     "n": 199,
+     "date": "2042-07-05",
+     "capital": 1087.79,
+     "interet": 63.73,
+     "reste": 25744.82,
+     "paye": false
+    },
+    {
+     "n": 200,
+     "date": "2042-08-05",
+     "capital": 1090.37,
+     "interet": 61.14,
+     "reste": 24654.44,
+     "paye": false
+    },
+    {
+     "n": 201,
+     "date": "2042-09-05",
+     "capital": 1092.96,
+     "interet": 58.55,
+     "reste": 23561.48,
+     "paye": false
+    },
+    {
+     "n": 202,
+     "date": "2042-10-05",
+     "capital": 1095.56,
+     "interet": 55.96,
+     "reste": 22465.92,
+     "paye": false
+    },
+    {
+     "n": 203,
+     "date": "2042-11-05",
+     "capital": 1098.16,
+     "interet": 53.36,
+     "reste": 21367.76,
+     "paye": false
+    },
+    {
+     "n": 204,
+     "date": "2042-12-05",
+     "capital": 1100.77,
+     "interet": 50.75,
+     "reste": 20266.99,
+     "paye": false
+    },
+    {
+     "n": 205,
+     "date": "2043-01-05",
+     "capital": 1103.38,
+     "interet": 48.13,
+     "reste": 19163.6,
+     "paye": false
+    },
+    {
+     "n": 206,
+     "date": "2043-02-05",
+     "capital": 1106.0,
+     "interet": 45.51,
+     "reste": 18057.6,
+     "paye": false
+    },
+    {
+     "n": 207,
+     "date": "2043-03-05",
+     "capital": 1108.63,
+     "interet": 42.89,
+     "reste": 16948.96,
+     "paye": false
+    },
+    {
+     "n": 208,
+     "date": "2043-04-05",
+     "capital": 1111.26,
+     "interet": 40.25,
+     "reste": 15837.7,
+     "paye": false
+    },
+    {
+     "n": 209,
+     "date": "2043-05-05",
+     "capital": 1113.9,
+     "interet": 37.61,
+     "reste": 14723.8,
+     "paye": false
+    },
+    {
+     "n": 210,
+     "date": "2043-06-05",
+     "capital": 1116.55,
+     "interet": 34.97,
+     "reste": 13607.25,
+     "paye": false
+    },
+    {
+     "n": 211,
+     "date": "2043-07-05",
+     "capital": 1119.2,
+     "interet": 32.32,
+     "reste": 12488.05,
+     "paye": false
+    },
+    {
+     "n": 212,
+     "date": "2043-08-05",
+     "capital": 1121.86,
+     "interet": 29.66,
+     "reste": 11366.19,
+     "paye": false
+    },
+    {
+     "n": 213,
+     "date": "2043-09-05",
+     "capital": 1124.52,
+     "interet": 26.99,
+     "reste": 10241.66,
+     "paye": false
+    },
+    {
+     "n": 214,
+     "date": "2043-10-05",
+     "capital": 1127.19,
+     "interet": 24.32,
+     "reste": 9114.47,
+     "paye": false
+    },
+    {
+     "n": 215,
+     "date": "2043-11-05",
+     "capital": 1129.87,
+     "interet": 21.65,
+     "reste": 7984.6,
+     "paye": false
+    },
+    {
+     "n": 216,
+     "date": "2043-12-05",
+     "capital": 1132.56,
+     "interet": 18.96,
+     "reste": 6852.04,
+     "paye": false
+    },
+    {
+     "n": 217,
+     "date": "2044-01-05",
+     "capital": 1135.24,
+     "interet": 16.27,
+     "reste": 5716.8,
+     "paye": false
+    },
+    {
+     "n": 218,
+     "date": "2044-02-05",
+     "capital": 1137.94,
+     "interet": 13.58,
+     "reste": 4578.85,
+     "paye": false
+    },
+    {
+     "n": 219,
+     "date": "2044-03-05",
+     "capital": 1140.64,
+     "interet": 10.87,
+     "reste": 3438.21,
+     "paye": false
+    },
+    {
+     "n": 220,
+     "date": "2044-04-05",
+     "capital": 1143.35,
+     "interet": 8.17,
+     "reste": 2294.86,
+     "paye": false
+    },
+    {
+     "n": 221,
+     "date": "2044-05-05",
+     "capital": 1146.07,
+     "interet": 5.45,
+     "reste": 1148.79,
+     "paye": false
+    },
+    {
+     "n": 222,
+     "date": "2044-06-05",
+     "capital": 1148.79,
+     "interet": 2.73,
+     "reste": 0.0,
+     "paye": false
+    }
+   ]
+  },
+  {
+   "id": "cr_auto",
+   "nom": "Prêt auto",
+   "ref": "AUTO-2025-118",
+   "montant": 14200,
+   "duree": 45,
+   "taux": 4.2,
+   "mensualite": 341.61,
+   "compte_id": "c_bpo",
+   "echeances": [
+    {
+     "n": 1,
+     "date": "2026-01-10",
+     "capital": 291.91,
+     "interet": 49.7,
+     "reste": 13908.09,
+     "paye": true
+    },
+    {
+     "n": 2,
+     "date": "2026-02-10",
+     "capital": 292.93,
+     "interet": 48.68,
+     "reste": 13615.16,
+     "paye": true
+    },
+    {
+     "n": 3,
+     "date": "2026-03-10",
+     "capital": 293.96,
+     "interet": 47.65,
+     "reste": 13321.21,
+     "paye": true
+    },
+    {
+     "n": 4,
+     "date": "2026-04-10",
+     "capital": 294.98,
+     "interet": 46.62,
+     "reste": 13026.22,
+     "paye": true
+    },
+    {
+     "n": 5,
+     "date": "2026-05-10",
+     "capital": 296.02,
+     "interet": 45.59,
+     "reste": 12730.21,
+     "paye": true
+    },
+    {
+     "n": 6,
+     "date": "2026-06-10",
+     "capital": 297.05,
+     "interet": 44.56,
+     "reste": 12433.15,
+     "paye": true
+    },
+    {
+     "n": 7,
+     "date": "2026-07-10",
+     "capital": 298.09,
+     "interet": 43.52,
+     "reste": 12135.06,
+     "paye": true
+    },
+    {
+     "n": 8,
+     "date": "2026-08-10",
+     "capital": 299.14,
+     "interet": 42.47,
+     "reste": 11835.92,
+     "paye": false
+    },
+    {
+     "n": 9,
+     "date": "2026-09-10",
+     "capital": 300.18,
+     "interet": 41.43,
+     "reste": 11535.74,
+     "paye": false
+    },
+    {
+     "n": 10,
+     "date": "2026-10-10",
+     "capital": 301.23,
+     "interet": 40.38,
+     "reste": 11234.51,
+     "paye": false
+    },
+    {
+     "n": 11,
+     "date": "2026-11-10",
+     "capital": 302.29,
+     "interet": 39.32,
+     "reste": 10932.22,
+     "paye": false
+    },
+    {
+     "n": 12,
+     "date": "2026-12-10",
+     "capital": 303.35,
+     "interet": 38.26,
+     "reste": 10628.88,
+     "paye": false
+    },
+    {
+     "n": 13,
+     "date": "2027-01-10",
+     "capital": 304.41,
+     "interet": 37.2,
+     "reste": 10324.47,
+     "paye": false
+    },
+    {
+     "n": 14,
+     "date": "2027-02-10",
+     "capital": 305.47,
+     "interet": 36.14,
+     "reste": 10019.0,
+     "paye": false
+    },
+    {
+     "n": 15,
+     "date": "2027-03-10",
+     "capital": 306.54,
+     "interet": 35.07,
+     "reste": 9712.45,
+     "paye": false
+    },
+    {
+     "n": 16,
+     "date": "2027-04-10",
+     "capital": 307.61,
+     "interet": 33.99,
+     "reste": 9404.84,
+     "paye": false
+    },
+    {
+     "n": 17,
+     "date": "2027-05-10",
+     "capital": 308.69,
+     "interet": 32.92,
+     "reste": 9096.15,
+     "paye": false
+    },
+    {
+     "n": 18,
+     "date": "2027-06-10",
+     "capital": 309.77,
+     "interet": 31.84,
+     "reste": 8786.38,
+     "paye": false
+    },
+    {
+     "n": 19,
+     "date": "2027-07-10",
+     "capital": 310.86,
+     "interet": 30.75,
+     "reste": 8475.52,
+     "paye": false
+    },
+    {
+     "n": 20,
+     "date": "2027-08-10",
+     "capital": 311.94,
+     "interet": 29.66,
+     "reste": 8163.58,
+     "paye": false
+    },
+    {
+     "n": 21,
+     "date": "2027-09-10",
+     "capital": 313.04,
+     "interet": 28.57,
+     "reste": 7850.54,
+     "paye": false
+    },
+    {
+     "n": 22,
+     "date": "2027-10-10",
+     "capital": 314.13,
+     "interet": 27.48,
+     "reste": 7536.41,
+     "paye": false
+    },
+    {
+     "n": 23,
+     "date": "2027-11-10",
+     "capital": 315.23,
+     "interet": 26.38,
+     "reste": 7221.18,
+     "paye": false
+    },
+    {
+     "n": 24,
+     "date": "2027-12-10",
+     "capital": 316.33,
+     "interet": 25.27,
+     "reste": 6904.84,
+     "paye": false
+    },
+    {
+     "n": 25,
+     "date": "2028-01-10",
+     "capital": 317.44,
+     "interet": 24.17,
+     "reste": 6587.4,
+     "paye": false
+    },
+    {
+     "n": 26,
+     "date": "2028-02-10",
+     "capital": 318.55,
+     "interet": 23.06,
+     "reste": 6268.85,
+     "paye": false
+    },
+    {
+     "n": 27,
+     "date": "2028-03-10",
+     "capital": 319.67,
+     "interet": 21.94,
+     "reste": 5949.18,
+     "paye": false
+    },
+    {
+     "n": 28,
+     "date": "2028-04-10",
+     "capital": 320.79,
+     "interet": 20.82,
+     "reste": 5628.4,
+     "paye": false
+    },
+    {
+     "n": 29,
+     "date": "2028-05-10",
+     "capital": 321.91,
+     "interet": 19.7,
+     "reste": 5306.49,
+     "paye": false
+    },
+    {
+     "n": 30,
+     "date": "2028-06-10",
+     "capital": 323.04,
+     "interet": 18.57,
+     "reste": 4983.45,
+     "paye": false
+    },
+    {
+     "n": 31,
+     "date": "2028-07-10",
+     "capital": 324.17,
+     "interet": 17.44,
+     "reste": 4659.29,
+     "paye": false
+    },
+    {
+     "n": 32,
+     "date": "2028-08-10",
+     "capital": 325.3,
+     "interet": 16.31,
+     "reste": 4333.98,
+     "paye": false
+    },
+    {
+     "n": 33,
+     "date": "2028-09-10",
+     "capital": 326.44,
+     "interet": 15.17,
+     "reste": 4007.54,
+     "paye": false
+    },
+    {
+     "n": 34,
+     "date": "2028-10-10",
+     "capital": 327.58,
+     "interet": 14.03,
+     "reste": 3679.96,
+     "paye": false
+    },
+    {
+     "n": 35,
+     "date": "2028-11-10",
+     "capital": 328.73,
+     "interet": 12.88,
+     "reste": 3351.23,
+     "paye": false
+    },
+    {
+     "n": 36,
+     "date": "2028-12-10",
+     "capital": 329.88,
+     "interet": 11.73,
+     "reste": 3021.36,
+     "paye": false
+    },
+    {
+     "n": 37,
+     "date": "2029-01-10",
+     "capital": 331.03,
+     "interet": 10.57,
+     "reste": 2690.32,
+     "paye": false
+    },
+    {
+     "n": 38,
+     "date": "2029-02-10",
+     "capital": 332.19,
+     "interet": 9.42,
+     "reste": 2358.13,
+     "paye": false
+    },
+    {
+     "n": 39,
+     "date": "2029-03-10",
+     "capital": 333.35,
+     "interet": 8.25,
+     "reste": 2024.77,
+     "paye": false
+    },
+    {
+     "n": 40,
+     "date": "2029-04-10",
+     "capital": 334.52,
+     "interet": 7.09,
+     "reste": 1690.25,
+     "paye": false
+    },
+    {
+     "n": 41,
+     "date": "2029-05-10",
+     "capital": 335.69,
+     "interet": 5.92,
+     "reste": 1354.56,
+     "paye": false
+    },
+    {
+     "n": 42,
+     "date": "2029-06-10",
+     "capital": 336.87,
+     "interet": 4.74,
+     "reste": 1017.69,
+     "paye": false
+    },
+    {
+     "n": 43,
+     "date": "2029-07-10",
+     "capital": 338.05,
+     "interet": 3.56,
+     "reste": 679.65,
+     "paye": false
+    },
+    {
+     "n": 44,
+     "date": "2029-08-10",
+     "capital": 339.23,
+     "interet": 2.38,
+     "reste": 340.42,
+     "paye": false
+    },
+    {
+     "n": 45,
+     "date": "2029-09-10",
+     "capital": 340.42,
+     "interet": 1.19,
+     "reste": 0.0,
+     "paye": false
+    }
+   ]
+  }
+ ]
+}
